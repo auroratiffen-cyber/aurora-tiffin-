@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#E07B24" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Aurora Tiffin Service · Lucknow</title>
+<style>
+  :root {
+    --saffron: #E07B24;
+    --saffron-dark: #C2651A;
+    --emerald: #0E7A5F;
+    --emerald-dark: #0A5C48;
+    --cream: #FFF8EC;
+    --cream-deep: #FBEED6;
+    --ink: #2C2A26;
+    --muted: #7A746B;
+    --amber: #E8A33D;
+    --danger: #C6462F;
+    --white: #FFFFFF;
+    --shadow: 0 6px 22px rgba(44, 42, 38, 0.10);
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Header ---------- */
+  header.site-header {
+    background: linear-gradient(135deg, var(--saffron) 0%, var(--saffron-dark) 60%, var(--emerald) 130%);
+    color: var(--white);
+    padding: 22px 16px 18px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--saffron-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.5);
+  }
+
+  header h1 { margin: 0; font-size: 1.35rem; letter-spacing: .3px; font-weight: 700; }
+  header .tagline { margin: 6px 0 0; font-size: .85rem; opacity: .92; }
+
+  /* ---------- Layout ---------- */
+  main { max-width: 780px; margin: 0 auto; padding: 0 16px 48px; }
+
+  main > .panel {
+    background: var(--white);
+    border: 1px solid var(--cream-deep);
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 22px 16px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  h2.section-title {
+    margin: 22px 0 6px;
+    font-size: 1.12rem;
+    color: var(--emerald-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h2.section-title:first-child { margin-top: 4px; }
+  h2.section-title .emoji { font-size: 1.2rem; }
+
+  .section-sub { margin: 0 0 16px; color: var(--muted); font-size: .87rem; }
+
+  /* ---------- Menu cards ---------- */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--cream-deep);
+    border-left: 5px solid var(--saffron);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 12px rgba(44,42,38,.07);
+  }
+  .menu-card { border-left-color: var(--emerald); }
+
+  .menu-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .meal-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    background: rgba(14,122,95,.12);
+    color: var(--emerald-dark);
+  }
+  .meal-pill.dinner { background: rgba(224,123,36,.14); color: var(--saffron-dark); }
+  .menu-date { font-size: .8rem; color: var(--muted); }
+  .menu-items { margin: 10px 0 0; font-size: 1rem; color: var(--ink); font-weight: 600; line-height: 1.55; }
+
+  /* ---------- Thali pricing cards ---------- */
+  .thali-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 560px) { .thali-grid { grid-template-columns: 1fr; } }
+
+  .thali-card {
+    position: relative;
+    background: var(--cream);
+    border: 2px solid var(--cream-deep);
+    border-radius: var(--radius);
+    padding: 15px 14px;
+    transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+
+  .thali-card .thali-name {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--emerald-dark);
+    margin: 0 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .thali-card .thali-items {
+    margin: 0 0 11px;
+    font-size: .83rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding: 6px 0;
+    border-top: 1px dashed #E2D6C2;
+    font-size: .82rem;
+    color: var(--muted);
+  }
+
+  .price-row .amt { font-weight: 800; color: var(--ink); font-size: 1.02rem; white-space: nowrap; }
+  .price-row .amt small { font-weight: 600; font-size: .72rem; color: var(--muted); }
+
+  .thali-card.selected {
+    border-color: var(--emerald);
+    background: linear-gradient(160deg, #F2FBF7, var(--cream));
+    box-shadow: 0 6px 18px rgba(14,122,95,.16);
+  }
+
+  .thali-card.selected .thali-name { color: var(--emerald-dark); }
+
+  .thali-tag {
+    position: absolute;
+    top: -10px;
+    right: 12px;
+    background: var(--emerald);
+    color: #fff;
+    font-size: .66rem;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+    display: none;
+    box-shadow: 0 3px 8px rgba(14,122,95,.3);
+  }
+  .thali-card.selected .thali-tag { display: block; }
+
+  /* ---------- Form ---------- */
+  form.book-form {
+    background: var(--cream);
+    border: 2px dashed var(--saffron);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    margin-top: 8px;
+  }
+
+  .field { margin-bottom: 14px; }
+
+  /* Direct-child only, so nested chip / slot labels keep their own look. */
+  .field > label,
+  .field > .sub-label {
+    display: block;
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--emerald-dark);
+    margin-bottom: 6px;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 12px 13px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--ink);
+    background: var(--white);
+    border: 1.5px solid #E2D6C2;
+    border-radius: 10px;
+    transition: border-color .15s ease;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus { border-color: var(--saffron); outline: none; }
+  .field textarea { resize: vertical; min-height: 76px; }
+
+  .phone-wrap { display: flex; gap: 8px; }
+  .phone-code {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    background: var(--cream-deep);
+    border: 1.5px solid #E2D6C2;
+    border-radius: 10px;
+    font-weight: 700;
+    color: var(--emerald-dark);
+    font-size: 1rem;
+  }
+  .phone-wrap input { flex: 1; min-width: 0; }
+
+  .hint { font-size: .78rem; color: var(--muted); margin-top: 5px; }
+  .hint strong { color: var(--saffron-dark); }
+
+  /* ---------- Choice chips (thali / order type) ---------- */
+  .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .choice-grid.three { grid-template-columns: repeat(3, 1fr); }
+
+  @media (max-width: 480px) {
+    .choice-grid, .choice-grid.three { grid-template-columns: 1fr; }
+  }
+
+  .choice { position: relative; display: block; }
+
+  .choice input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .choice .choice-face {
+    display: block;
+    padding: 12px 11px;
+    background: var(--white);
+    border: 1.5px solid #E2D6C2;
+    border-radius: 12px;
+    text-align: center;
+    transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+    pointer-events: none;
+  }
+
+  .choice .choice-name { display: block; font-size: .95rem; font-weight: 800; color: var(--ink); }
+  .choice .choice-sub { display: block; font-size: .73rem; font-weight: 600; color: var(--muted); margin-top: 3px; }
+
+  .choice input:checked + .choice-face {
+    background: linear-gradient(135deg, #FFF3E0, #FFE7C4);
+    border-color: var(--saffron);
+    box-shadow: 0 4px 14px rgba(224,123,36,.26);
+  }
+  .choice input:checked + .choice-face .choice-name { color: var(--saffron-dark); }
+  .choice input:checked + .choice-face .choice-sub { color: var(--saffron-dark); }
+
+  .choice.emerald input:checked + .choice-face {
+    background: linear-gradient(135deg, #E3F5EE, #CDEDE1);
+    border-color: var(--emerald);
+    box-shadow: 0 4px 14px rgba(14,122,95,.24);
+  }
+  .choice.emerald input:checked + .choice-face .choice-name,
+  .choice.emerald input:checked + .choice-face .choice-sub { color: var(--emerald-dark); }
+
+  .choice input:focus-visible + .choice-face {
+    outline: 3px solid rgba(224,123,36,.55);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Date range + day chips ---------- */
+  .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 420px) { .date-row { grid-template-columns: 1fr; } }
+
+  .sub-label {
+    display: block;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    color: var(--emerald-dark);
+    margin-bottom: 8px;
+  }
+
+  .day-chips {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+    gap: 7px;
+  }
+
+  .day-chip { position: relative; display: block; }
+
+  .day-chip input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .day-chip .chip-face {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    padding: 9px 4px;
+    background: var(--white);
+    border: 1.5px solid #E2D6C2;
+    border-radius: 10px;
+    text-align: center;
+    transition: background .15s ease, border-color .15s ease, transform .1s ease;
+    pointer-events: none;
+  }
+
+  .day-chip .chip-dow {
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .day-chip .chip-num { font-size: .95rem; font-weight: 700; color: var(--ink); line-height: 1.1; }
+
+  .day-chip input:checked + .chip-face {
+    background: linear-gradient(135deg, #12906F, var(--emerald-dark));
+    border-color: var(--emerald);
+    box-shadow: 0 4px 12px rgba(14,122,95,.30);
+  }
+  .day-chip input:checked + .chip-face .chip-dow { color: rgba(255,255,255,.85); }
+  .day-chip input:checked + .chip-face .chip-num { color: var(--white); }
+  .day-chip input:active + .chip-face { transform: scale(.96); }
+  .day-chip input:focus-visible + .chip-face { outline: 3px solid rgba(224,123,36,.55); outline-offset: 2px; }
+
+  .day-chip input:disabled + .chip-face {
+    background: #F3EEE6;
+    border-color: #EAE1D2;
+    opacity: .6;
+  }
+
+  .month-preview {
+    margin-top: 10px;
+    padding: 12px 13px;
+    background: var(--white);
+    border: 1.5px dashed var(--emerald);
+    border-radius: 10px;
+    font-size: .86rem;
+    color: var(--emerald-dark);
+    font-weight: 600;
+    line-height: 1.55;
+  }
+
+  /* ---------- Add-on steppers ---------- */
+  .addon-list { display: grid; gap: 8px; }
+
+  .addon-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    border: 1.5px solid #E2D6C2;
+    border-radius: 12px;
+    padding: 9px 11px;
+  }
+
+  .addon-info { flex: 1; min-width: 0; }
+  .addon-name { display: block; font-size: .92rem; font-weight: 700; color: var(--ink); }
+  .addon-price { display: block; font-size: .74rem; color: var(--muted); font-weight: 600; }
+
+  .stepper { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+
+  .stepper button {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1.5px solid var(--emerald);
+    background: var(--cream);
+    color: var(--emerald-dark);
+    font-size: 1.15rem;
+    font-weight: 800;
+    font-family: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .12s ease, transform .08s ease;
+  }
+  .stepper button:hover { background: #E3F5EE; }
+  .stepper button:active { transform: scale(.93); }
+  .stepper button:disabled { opacity: .4; cursor: not-allowed; }
+
+  .stepper .qty {
+    min-width: 34px;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .addon-row.on { border-color: var(--emerald); background: #F7FCFA; }
+
+  /* ---------- Bill ---------- */
+  .bill {
+    background: var(--white);
+    border: 2px solid var(--emerald);
+    border-radius: var(--radius);
+    padding: 14px 15px;
+    margin-top: 4px;
+  }
+
+  .bill-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: .86rem;
+    color: var(--muted);
+    padding: 5px 0;
+  }
+  .bill-row .amt { font-weight: 700; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .bill-row.total {
+    border-top: 2px solid var(--cream-deep);
+    margin-top: 7px;
+    padding-top: 11px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--emerald-dark);
+  }
+  .bill-row.total .amt { font-size: 1.6rem; font-weight: 800; color: var(--emerald-dark); }
+
+  .bill-note { margin: 9px 0 0; font-size: .76rem; color: var(--muted); line-height: 1.5; }
+
+  /* ---------- Payment ---------- */
+  .pay-panel {
+    background: var(--white);
+    border: 1.5px solid #E2D6C2;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 10px;
+  }
+
+  .qr-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .qr-wrap img {
+    width: 208px;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--cream-deep);
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  .upi-id-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--cream);
+    border: 1.5px dashed var(--saffron);
+    border-radius: 10px;
+    padding: 8px 10px;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .upi-id-row code {
+    flex: 1;
+    min-width: 0;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--emerald-dark);
+    word-break: break-all;
+    text-align: left;
+  }
+
+  .btn-copy {
+    flex: 0 0 auto;
+    padding: 6px 11px;
+    font-size: .76rem;
+    font-weight: 800;
+    font-family: inherit;
+    border: none;
+    border-radius: 8px;
+    background: var(--emerald);
+    color: #fff;
+    cursor: pointer;
+    transition: background .15s ease;
+  }
+  .btn-copy:hover { background: var(--emerald-dark); }
+
+  .payee-line { font-size: .78rem; color: var(--muted); }
+  .payee-line strong { color: var(--ink); }
+
+  .btn-upi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    max-width: 340px;
+    padding: 13px;
+    background: linear-gradient(135deg, #12906F, var(--emerald-dark));
+    color: #fff;
+    font-size: .95rem;
+    font-weight: 800;
+    font-family: inherit;
+    text-decoration: none;
+    border-radius: 11px;
+    box-shadow: 0 5px 16px rgba(14,122,95,.28);
+    transition: transform .08s ease, opacity .15s ease;
+  }
+  .btn-upi:active { transform: translateY(1px); }
+  .btn-upi:hover { opacity: .94; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 18px;
+    font-size: .92rem;
+    font-weight: 700;
+    font-family: inherit;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform .08s ease, opacity .15s ease, background .15s ease;
+    text-decoration: none;
+    line-height: 1.2;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .55; cursor: not-allowed; }
+
+  .btn-primary { background: var(--saffron); color: var(--white); width: 100%; padding: 14px; font-size: 1rem; }
+  .btn-primary:hover { background: var(--saffron-dark); }
+
+  .btn-ghost {
+    background: var(--cream-deep);
+    color: var(--emerald-dark);
+    border: 1.5px solid var(--emerald);
+  }
+  .btn-ghost:hover { background: #F6E3C6; }
+
+  /* ---------- Alerts ---------- */
+  .alert {
+    display: none;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: .9rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .alert.show { display: block; }
+  .alert.success { background: #E4F5EE; color: var(--emerald-dark); border: 1px solid #A9DCC9; }
+  .alert.error { background: #FBE7E3; color: var(--danger); border: 1px solid #F0BCB2; }
+  .alert.info { background: #FFF3E0; color: var(--saffron-dark); border: 1px solid #F3D3A4; }
+
+  .empty-state {
+    text-align: center;
+    padding: 30px 18px;
+    background: var(--cream);
+    border-radius: var(--radius);
+    color: var(--muted);
+    border: 1px dashed #E2D6C2;
+  }
+  .empty-state .big { font-size: 2rem; display: block; margin-bottom: 6px; }
+  .empty-state p { margin: 4px 0; font-size: .95rem; }
+
+  /* ---------- Skip box ---------- */
+  .skip-box {
+    background: var(--white);
+    border: 2px dashed var(--emerald);
+    border-radius: var(--radius);
+    padding: 17px 16px;
+    margin-top: 8px;
+  }
+
+  .skip-note {
+    background: #FFF3E0;
+    border: 1px solid #F3D3A4;
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: .84rem;
+    color: var(--saffron-dark);
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+  .skip-note strong { color: var(--danger); }
+
+  .skip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-items: end; }
+  @media (max-width: 560px) { .skip-grid { grid-template-columns: 1fr; } }
+  .skip-grid .field { margin-bottom: 0; }
+  .skip-grid .btn { height: 46px; }
+
+  /* ---------- Hygiene & quality trust strip ---------- */
+  .trust-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 16px 0 14px;
+  }
+  @media (max-width: 640px) { .trust-strip { grid-template-columns: 1fr; } }
+
+  .trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--white);
+    border: 1.5px solid #E2D6C2;
+    border-radius: 14px;
+    padding: 11px 12px;
+    box-shadow: 0 3px 12px rgba(44,42,38,.06);
+  }
+  .trust-badge .tb-ico {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(14,122,95,.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+  }
+  .trust-badge .tb-text { font-size: .79rem; font-weight: 700; color: var(--ink); line-height: 1.35; }
+
+  /* ---------- 7-day weekly menu viewer ---------- */
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 12px;
+  }
+  .week-grid .empty-state { grid-column: 1 / -1; }
+
+  .week-card {
+    background: var(--white);
+    border: 1.5px solid var(--cream-deep);
+    border-radius: var(--radius);
+    padding: 13px 14px;
+    box-shadow: 0 3px 12px rgba(44,42,38,.07);
+  }
+  .week-card.today {
+    border: 2px solid var(--saffron);
+    background: linear-gradient(160deg, #FFF7E9, #FFEED4);
+    box-shadow: 0 6px 18px rgba(224,123,36,.22);
+  }
+  .week-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .week-day { font-size: .97rem; font-weight: 800; color: var(--emerald-dark); }
+  .week-card.today .week-day { color: var(--saffron-dark); }
+  .today-tag {
+    display: none;
+    font-size: .65rem;
+    font-weight: 800;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    background: var(--amber);
+    color: var(--white);
+    padding: 3px 9px;
+    border-radius: 999px;
+    box-shadow: 0 3px 8px rgba(232,163,61,.45);
+  }
+  .week-card.today .today-tag { display: inline-block; }
+
+  .week-meal {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 7px 0;
+    border-top: 1px dashed #E7DCC9;
+  }
+  .week-meal .meal-pill { flex: 0 0 auto; }
+  .week-meal p { margin: 0; font-size: .85rem; font-weight: 600; color: var(--ink); line-height: 1.5; }
+
+  /* ---------- Skip + Check-plan side by side ---------- */
+  .dual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: start;
+    margin-top: 4px;
+  }
+  @media (max-width: 860px) { .dual-grid { grid-template-columns: 1fr; } }
+
+  .check-box {
+    background: var(--white);
+    border: 2px dashed var(--saffron);
+    border-radius: var(--radius);
+    padding: 17px 16px;
+    margin-top: 8px;
+  }
+  .check-row { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }
+  .check-row .field { flex: 1 1 170px; margin-bottom: 0; }
+  .check-row .btn { height: 46px; }
+  .check-row .btn-primary { width: auto; padding: 13px 18px; font-size: .92rem; }
+
+  /* ---------- Plan result cards ---------- */
+  .plan-card {
+    background: var(--white);
+    border: 1.5px solid var(--cream-deep);
+    border-radius: 12px;
+    padding: 13px;
+    margin-top: 13px;
+    box-shadow: 0 3px 10px rgba(44,42,38,.07);
+  }
+  .plan-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .plan-head .pname { font-size: .97rem; font-weight: 800; color: var(--ink); }
+  .plan-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill {
+    font-size: .71rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pill.ok { background: #DCF5EA; color: var(--emerald-dark); border: 1px solid #A9DCC9; }
+  .pill.warn { background: #FDF0D6; color: #A4710F; border: 1px solid #F0D094; }
+  .pill.blue { background: #E7EEFB; color: #2B4C8C; border: 1px solid #B9CCF0; }
+
+  .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 420px) { .plan-grid { grid-template-columns: 1fr; } }
+  .plan-cell { background: var(--cream); border-radius: 9px; padding: 8px 10px; }
+  .plan-cell .k {
+    display: block;
+    font-size: .68rem;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .plan-cell .v { font-size: .87rem; font-weight: 700; color: var(--ink); word-break: break-word; line-height: 1.4; }
+  .plan-cell .v.due { color: var(--danger); }
+  .plan-cell .v.good { color: var(--emerald-dark); }
+
+  /* ---------- WhatsApp order receipt ---------- */
+  .wa-receipt {
+    display: none;
+    margin-top: 14px;
+    background: #E4F5EE;
+    border: 1.5px solid #A9DCC9;
+    border-radius: var(--radius);
+    padding: 15px 16px;
+    text-align: center;
+  }
+  .wa-receipt.show { display: block; }
+  .wa-receipt p { margin: 0 0 11px; font-size: .9rem; font-weight: 700; color: var(--emerald-dark); }
+  .btn-wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 13px 20px;
+    background: #25D366;
+    color: var(--white);
+    font-size: .95rem;
+    font-weight: 800;
+    font-family: inherit;
+    border: none;
+    border-radius: 11px;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 5px 16px rgba(37,211,102,.30);
+    transition: background .15s ease, transform .08s ease;
+  }
+  .btn-wa:hover { background: #1EB757; }
+  .btn-wa:active { transform: translateY(1px); }
+
+  /* ---------- Loader ---------- */
+  .loader {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 26px;
+    color: var(--muted);
+    font-size: .92rem;
+    font-weight: 600;
+  }
+  .loader.show { display: flex; }
+
+  .spinner {
+    width: 22px;
+    height: 22px;
+    border: 3px solid var(--cream-deep);
+    border-top-color: var(--saffron);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  footer.site-footer {
+    text-align: center;
+    padding: 22px 16px 30px;
+    color: var(--muted);
+    font-size: .8rem;
+    background: var(--cream-deep);
+  }
+  footer.site-footer strong { color: var(--saffron-dark); }
+
+  [hidden] { display: none !important; }
+
+  @media (max-width: 560px) {
+    header h1 { font-size: 1.15rem; }
+    .day-chips { grid-template-columns: repeat(4, 1fr); }
+    .bill-row.total .amt { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand-row">
+    <div class="brand-mark">A</div>
+    <div>
+      <h1>Aurora Tiffin Service</h1>
+      <p class="tagline">Fresh, homely meals delivered across Lucknow 🍛</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HYGIENE & QUALITY TRUST STRIP ============ -->
+  <div class="trust-strip" aria-label="Hygiene and quality promises">
+    <div class="trust-badge">
+      <span class="tb-ico" aria-hidden="true">🌾</span>
+      <span class="tb-text">100% Fresh Chakki Atta</span>
+    </div>
+    <div class="trust-badge">
+      <span class="tb-ico" aria-hidden="true">💧</span>
+      <span class="tb-text">RO Water &amp; Branded Oil</span>
+    </div>
+    <div class="trust-badge">
+      <span class="tb-ico" aria-hidden="true">📦</span>
+      <span class="tb-text">Hygienic Leak-Proof Packaging</span>
+    </div>
+  </div>
+
+  <div id="global-alert" class="alert" role="status" aria-live="polite"></div>
+
+  <div class="loader" id="loader">
+    <div class="spinner" aria-hidden="true"></div>
+    <span>Fresh from the kitchen…</span>
+  </div>
+
+  <section class="panel">
+
+    <h2 class="section-title"><span class="emoji">📅</span> 7-Day Weekly Menu · Lunch &amp; Dinner</h2>
+    <p class="section-sub">Aurora's Mon–Sun rotation, updated fresh every day — today's special is highlighted in saffron.</p>
+    <div id="menu-list" class="week-grid" aria-live="polite"></div>
+
+    <h2 class="section-title"><span class="emoji">🍛</span> Thali Varieties &amp; Pricing</h2>
+    <p class="section-sub">Choose your thali — then pick days (Daily) or a full month below.</p>
+
+    <div class="thali-grid">
+      <div class="thali-card" id="thali-card-medium">
+        <span class="thali-tag">Selected</span>
+        <p class="thali-name">🟡 Medium Thali</p>
+        <p class="thali-items">4 Roti, Rice, Sabji, Dal</p>
+        <div class="price-row">
+          <span>Per meal · Day-wise</span>
+          <span class="amt">₹79 <small>/ meal</small></span>
+        </div>
+        <div class="price-row">
+          <span>Monthly · 1 meal/day × 30 days</span>
+          <span class="amt">₹2,099 <small>/ month</small></span>
+        </div>
+      </div>
+
+      <div class="thali-card" id="thali-card-large">
+        <span class="thali-tag">Selected</span>
+        <p class="thali-name">🔴 Large Thali</p>
+        <p class="thali-items">6 Roti, Rice, Sabji, Dal, 1 Sweet of the Day, Raita</p>
+        <div class="price-row">
+          <span>Per meal · Day-wise</span>
+          <span class="amt">₹109 <small>/ meal</small></span>
+        </div>
+        <div class="price-row">
+          <span>Monthly · 1 meal/day × 30 days</span>
+          <span class="amt">₹2,999 <small>/ month</small></span>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title"><span class="emoji">📝</span> Book New Tiffin / Subscribe</h2>
+    <p class="section-sub">Pick your thali, days and meal slot — we'll start delivering from your first selected day.</p>
+
+    <div id="form-alert" class="alert" role="status" aria-live="polite"></div>
+
+    <form id="book-form" class="book-form" novalidate>
+
+      <div class="field">
+        <label for="f-name">Customer Name</label>
+        <input type="text" id="f-name" name="name" placeholder="e.g. Rahul Verma" autocomplete="name" required />
+      </div>
+
+      <div class="field">
+        <label for="f-phone">Phone Number</label>
+        <div class="phone-wrap">
+          <span class="phone-code" aria-hidden="true">+91</span>
+          <input type="tel" id="f-phone" name="phone" inputmode="numeric" maxlength="10"
+                 placeholder="10-digit mobile number" autocomplete="tel-national" required />
+        </div>
+        <p class="hint">We use this number only for delivery &amp; payment updates.</p>
+      </div>
+
+      <!-- Thali size -->
+      <div class="field">
+        <span class="sub-label">Thali Size</span>
+        <div class="choice-grid">
+          <label class="choice emerald">
+            <input type="radio" name="thali" id="thali-medium" value="Medium" checked />
+            <span class="choice-face">
+              <span class="choice-name">🟡 Medium Thali</span>
+              <span class="choice-sub">₹79 / meal · ₹2,099 / month</span>
+            </span>
+          </label>
+          <label class="choice emerald">
+            <input type="radio" name="thali" id="thali-large" value="Large" />
+            <span class="choice-face">
+              <span class="choice-name">🔴 Large Thali</span>
+              <span class="choice-sub">₹109 / meal · ₹2,999 / month</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Order type -->
+      <div class="field">
+        <span class="sub-label">Order Type</span>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="radio" name="otype" id="otype-daily" value="Daily" checked />
+            <span class="choice-face">
+              <span class="choice-name">📅 Day-wise</span>
+              <span class="choice-sub">Pick exact delivery days</span>
+            </span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="otype" id="otype-monthly" value="Monthly" />
+            <span class="choice-face">
+              <span class="choice-name">🗓️ Monthly Subscription</span>
+              <span class="choice-sub">30 days, skip &amp; extend +1</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Meal slot -->
+      <div class="field">
+        <span class="sub-label">Meal Slot</span>
+        <div class="choice-grid">
+          <label class="choice emerald">
+            <input type="checkbox" id="f-lunch" checked />
+            <span class="choice-face">
+              <span class="choice-name">🥗 Lunch</span>
+              <span class="choice-sub">12:30 PM – 2:00 PM</span>
+            </span>
+          </label>
+          <label class="choice emerald">
+            <input type="checkbox" id="f-dinner" checked />
+            <span class="choice-face">
+              <span class="choice-name">🍲 Dinner</span>
+              <span class="choice-sub">7:30 PM – 9:00 PM</span>
+            </span>
+          </label>
+        </div>
+        <p class="hint">Choose Lunch only, Dinner only, or both.</p>
+      </div>
+
+      <!-- DATES -->
+      <div class="field" id="daily-dates">
+        <div class="date-row">
+          <div class="field">
+            <label for="f-start">Start Date</label>
+            <input type="date" id="f-start" name="start" required />
+          </div>
+          <div class="field">
+            <label for="f-end">End Date <span style="font-weight:500;color:var(--muted)">(optional)</span></label>
+            <input type="date" id="f-end" name="end" />
+          </div>
+        </div>
+        <span class="sub-label" style="margin-top:12px">Pick Your Delivery Days</span>
+        <div class="day-chips" id="day-chips" role="group" aria-label="Select delivery days"></div>
+        <p class="hint">Tap any day you want tiffin delivered. The next 7 days are shown — start with tomorrow.</p>
+      </div>
+
+      <div class="field" id="monthly-dates" hidden>
+        <label for="f-mstart">Plan Start Date</label>
+        <input type="date" id="f-mstart" name="mstart" />
+        <div class="month-preview" id="month-preview">Choose a start date to see your 30-day plan window.</div>
+        <p class="hint">Your subscription runs <strong>30 days</strong> from the start date. Skip a day before
+          cutoff and the plan automatically extends by <strong>+1 day</strong>.</p>
+      </div>
+
+      <!-- ADD-ONS -->
+      <div class="field">
+        <span class="sub-label">Extra Add-Ons <span style="font-weight:500;text-transform:none;letter-spacing:0">(per meal)</span></span>
+        <div class="addon-list" id="addon-list"></div>
+        <p class="hint">Add-ons are charged for <strong>every meal</strong> in your order.</p>
+      </div>
+
+      <!-- BILL -->
+      <div class="field">
+        <span class="sub-label">Your Total Bill</span>
+        <div class="bill" id="bill" aria-live="polite">
+          <div class="bill-row"><span>Select a meal slot to see pricing</span><span class="amt">—</span></div>
+        </div>
+        <p class="bill-note" id="bill-note"></p>
+      </div>
+
+      <!-- PAYMENT -->
+      <div class="field">
+        <span class="sub-label">Payment Method</span>
+        <div class="choice-grid">
+          <label class="choice emerald">
+            <input type="radio" name="pay" id="pay-upi" value="UPI" checked />
+            <span class="choice-face">
+              <span class="choice-name">📱 Pay via UPI</span>
+              <span class="choice-sub">BharatPe QR / UPI ID</span>
+            </span>
+          </label>
+          <label class="choice emerald">
+            <input type="radio" name="pay" id="pay-cod" value="Cash on Delivery" />
+            <span class="choice-face">
+              <span class="choice-name">💵 Cash on Delivery</span>
+              <span class="choice-sub">Pay at your door</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="pay-panel" id="upi-panel">
+          <div class="qr-wrap">
+            <img src="qr.png" alt="BharatPe UPI QR code for Aditi Arora" />
+            <div class="upi-id-row">
+              <code id="upi-id">BHARATPE2X0Z0A9M4J26344@unitype</code>
+              <button type="button" class="btn-copy" id="btn-copy-upi">Copy</button>
+            </div>
+            <p class="payee-line">Pay to <strong>ADITI ARORA</strong> · Aurora Tiffin Service</p>
+            <a class="btn-upi" id="btn-upi-pay" href="#">📱 Pay ₹0 via UPI App</a>
+            <p class="payee-line" style="margin:0">Works on mobile with GPay / PhonePe / Paytm / BharatPe.</p>
+          </div>
+
+          <div class="field" style="margin:15px 0 0">
+            <label for="f-utr">UPI UTR / Transaction ID <span style="font-weight:500;color:var(--muted)">(optional, 12 digits)</span></label>
+            <input type="text" id="f-utr" inputmode="numeric" maxlength="12"
+                   placeholder="e.g. 415982736401" autocomplete="off" />
+            <p class="hint">Paste the 12-digit reference from your UPI app so we can verify payment instantly.
+              Leave blank to pay at the door instead.</p>
+          </div>
+        </div>
+
+        <div class="pay-panel" id="cod-panel" hidden>
+          <p style="margin:0;font-size:.9rem;line-height:1.6">
+            💵 <strong>Pay in cash when your tiffin arrives.</strong><br />
+            No online payment needed now — our delivery partner will collect the amount at your door.
+          </p>
+        </div>
+      </div>
+
+      <!-- DELIVERY AREA -->
+      <div class="field">
+        <label for="f-locality">Delivery Area (Lucknow)</label>
+        <select id="f-locality" name="locality" required>
+          <option value="" disabled selected>Select your delivery area</option>
+          <option value="Integral University (Kursi Road)">Integral University (Kursi Road)</option>
+          <option value="Jankipuram">Jankipuram</option>
+          <option value="Bhitauli (Bitholi)">Bhitauli (Bitholi)</option>
+          <option value="Madiyaon">Madiyaon</option>
+          <option value="Puraniya">Puraniya</option>
+          <option value="Aliganj">Aliganj</option>
+          <option value="Near IIM / Engineering College">Near IIM / Engineering College</option>
+        </select>
+        <p class="hint">Currently delivering across North Lucknow (Integral University to Aliganj &amp; IIM Road). Message us on WhatsApp for nearby hostels/PGs!</p>
+      </div>
+
+      <div class="field" style="margin-top:14px">
+        <label for="f-address">Delivery Address (Lucknow)</label>
+        <textarea id="f-address" name="address"
+                  placeholder="House / Flat, Street, Landmark, Area, Lucknow - 2260xx" required></textarea>
+      </div>
+
+      <!-- REFERRAL -->
+      <div class="field">
+        <label for="f-referral">Referred by Friend's Phone (Get +2 Free Tiffins on Monthly Plan)</label>
+        <input type="tel" id="f-referral" name="referral" inputmode="numeric" maxlength="10"
+               placeholder="10-digit mobile number (optional)" autocomplete="off" />
+        <p class="hint">Optional — if a friend referred you, add their number and enjoy
+          <strong>+2 free tiffins</strong> on the Monthly Plan. 🎁</p>
+      </div>
+
+      <button type="submit" id="submit-btn" class="btn btn-primary">🍱 Book My Tiffin</button>
+    </form>
+
+    <!-- ============ INSTANT WHATSAPP ORDER RECEIPT ============ -->
+    <div id="wa-receipt" class="wa-receipt" role="status" aria-live="polite">
+      <p>✅ Booking confirmed! Send your order details to Aurora on WhatsApp:</p>
+      <a class="btn-wa" id="wa-receipt-btn" href="#" target="_blank" rel="noopener noreferrer">Send Order Details on WhatsApp</a>
+    </div>
+
+    <!-- ============ SKIP A DAY + CHECK MY PLAN ============ -->
+    <div class="dual-grid">
+      <div>
+        <h2 class="section-title"><span class="emoji">⏭️</span> Skip / Cancel a Day</h2>
+        <p class="section-sub">Already subscribed? Pause a single day without losing it.</p>
+
+        <div class="skip-box">
+          <div class="skip-note">
+            <strong>Only for Monthly Subscription customers</strong> — skipping a day before cutoff
+            (9:00 AM Lunch / 6:00 PM Dinner) automatically extends your monthly plan by <strong>+1 day</strong>.
+          </div>
+
+          <div id="skip-alert" class="alert" role="status" aria-live="polite"></div>
+
+          <form id="skip-form" novalidate>
+            <div class="skip-grid">
+              <div class="field">
+                <label for="s-phone">Registered Phone Number</label>
+                <div class="phone-wrap">
+                  <span class="phone-code" aria-hidden="true">+91</span>
+                  <input type="tel" id="s-phone" inputmode="numeric" maxlength="10"
+                         placeholder="10-digit mobile number" autocomplete="tel-national" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="s-date">Date to Skip</label>
+                <input type="date" id="s-date" />
+              </div>
+              <button type="submit" id="skip-btn" class="btn btn-ghost">Skip This Day</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="section-title"><span class="emoji">🔍</span> Check My Subscription &amp; Remaining Days</h2>
+        <p class="section-sub">See your active thali, valid-till date, skipped days &amp; payment status instantly.</p>
+
+        <div class="check-box">
+          <div id="check-alert" class="alert" role="status" aria-live="polite"></div>
+
+          <form id="check-form" novalidate>
+            <div class="check-row">
+              <div class="field">
+                <label for="c-phone">Registered Phone Number</label>
+                <div class="phone-wrap">
+                  <span class="phone-code" aria-hidden="true">+91</span>
+                  <input type="tel" id="c-phone" inputmode="numeric" maxlength="10"
+                         placeholder="10-digit mobile number" autocomplete="tel-national" />
+                </div>
+              </div>
+              <button type="submit" id="check-btn" class="btn btn-primary">Check My Plan</button>
+            </div>
+          </form>
+
+          <div id="check-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer class="site-footer">
+  <strong>Aurora Tiffin Service</strong> · Lucknow, Uttar Pradesh<br />
+  Made with 🧡 for fresh, home-style meals.
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwmUcZBehGvBLJ59n3LJC0oILn_Rh9b8r4JtQpUao_KxvnPsMPanRLfm2ka55EGRv63/exec";
+
+  // Aurora's business WhatsApp number (country code + number, no + or spaces).
+  var BUSINESS_WHATSAPP = "917379535551";
+
+  // PUBLIC PAGE: this page only ever holds the menu.
+  // Customer orders, balances and tasks are intentionally NOT fetched, stored
+  // or rendered here — that data lives exclusively on the private owner page.
+  var state = { menu: [] };
+
+  /* ---------- Pricing (must match Ultron_Tiffin_Brain) ---------- */
+  var PRICING = {
+    Medium: { meal: 79,  monthly: 2099 },
+    Large:  { meal: 109, monthly: 2999 }
+  };
+
+  var ADDONS = [
+    { key: "roti",  label: "Single Roti",  price: 8,  emoji: "🫓" },
+    { key: "rice",  label: "Extra Rice",   price: 15, emoji: "🍚" },
+    { key: "sweet", label: "Sweet",        price: 15, emoji: "🍬" },
+    { key: "raita", label: "Raita",        price: 20, emoji: "🥣" },
+    { key: "sabji", label: "Extra Sabji",  price: 20, emoji: "🍛" }
+  ];
+
+  var UPI_ID = "BHARATPE2X0Z0A9M4J26344@unitype";
+  var UPI_PAYEE = "ADITI ARORA";
+
+  var addonQty = { roti: 0, rice: 0, sweet: 0, raita: 0, sabji: 0 };
+
+  /* ---------- Tiny DOM helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function showAlert(node, message, type) {
+    if (!node) return;
+    node.className = "alert show " + (type || "info");
+    node.textContent = message;
+  }
+
+  function hideAlert(node) {
+    if (!node) return;
+    node.className = "alert";
+    node.textContent = "";
+  }
+
+  function setLoading(isOn) {
+    var loader = $("loader");
+    if (loader) loader.className = "loader" + (isOn ? " show" : "");
+  }
+
+  function rupees(n) {
+    return "\u20B9" + Number(n).toLocaleString("en-IN");
+  }
+
+  /* ---------- Data fetching ---------- */
+  function getMenu() {
+    return fetch(WEB_APP_URL, { method: "GET", redirect: "follow" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("Server responded with status " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        // Keep ONLY the menu. Everything else the endpoint returns is dropped.
+        state.menu = Array.isArray(data && data.menu) ? data.menu : [];
+      });
+  }
+
+  /* ---------- Date helpers ---------- */
+  var DOW_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var DOW_LONG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var WEEK_ORDER = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  var MON_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  function toISO(d) {
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+
+  function fromISO(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "").trim());
+    if (!m) return null;
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  function addDays(d, n) {
+    var c = new Date(d.getTime());
+    c.setDate(c.getDate() + n);
+    return c;
+  }
+
+  // Cutoffs are IST (Asia/Kolkata) regardless of the visitor's own timezone.
+  function istNow() {
+    var d = new Date();
+    return new Date(d.getTime() + (d.getTimezoneOffset() + 330) * 60000);
+  }
+
+  function istToday() {
+    var n = istNow();
+    return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+
+  function formatShort(d) { return d.getDate() + " " + MON_SHORT[d.getMonth()] + " " + d.getFullYear(); }
+  function formatLong(d)  { return DOW_SHORT[d.getDay()] + ", " + formatShort(d); }
+
+  /* ---------- Rendering: 7-day weekly menu viewer ---------- */
+  function dayIndex(name) {
+    var i = WEEK_ORDER.indexOf(String(name || "").trim());
+    return i === -1 ? WEEK_ORDER.length : i;
+  }
+
+  function renderMenu() {
+    var host = $("menu-list");
+    host.innerHTML = "";
+
+    if (state.menu.length === 0) {
+      var empty = el("div", "empty-state");
+      empty.appendChild(el("span", "big", "🍽️"));
+      empty.appendChild(el("p", null, "The kitchen hasn't posted this week's menu yet."));
+      empty.appendChild(el("p", null, "Check back soon — Aurora cooks fresh every single day!"));
+      host.appendChild(empty);
+      return;
+    }
+
+    var todayName = DOW_LONG[istNow().getDay()].toLowerCase();
+
+    var rows = state.menu.slice().sort(function (a, b) {
+      return dayIndex(a && a[0]) - dayIndex(b && b[0]);
+    });
+
+    rows.forEach(function (row) {
+      var day    = row && row[0] ? String(row[0]).trim() : "";
+      var lunch  = row && row[1] ? String(row[1]) : "To be announced";
+      var dinner = row && row[2] ? String(row[2]) : "To be announced";
+      var isToday = day.toLowerCase() === todayName;
+
+      var card = el("article", "week-card" + (isToday ? " today" : ""));
+
+      var head = el("div", "week-head");
+      head.appendChild(el("span", "week-day", day || "Menu"));
+      if (isToday) head.appendChild(el("span", "today-tag", "Today"));
+      card.appendChild(head);
+
+      var lm = el("div", "week-meal");
+      lm.appendChild(el("span", "meal-pill", "🥗 Lunch"));
+      lm.appendChild(el("p", null, lunch));
+      card.appendChild(lm);
+
+      var dm = el("div", "week-meal");
+      dm.appendChild(el("span", "meal-pill dinner", "🍲 Dinner"));
+      dm.appendChild(el("p", null, dinner));
+      card.appendChild(dm);
+
+      host.appendChild(card);
+    });
+  }
+
+  /* ---------- Selection readers ---------- */
+  function selectedSlots() {
+    var slots = [];
+    if ($("f-lunch") && $("f-lunch").checked) slots.push("Lunch");
+    if ($("f-dinner") && $("f-dinner").checked) slots.push("Dinner");
+    return slots;
+  }
+
+  function slotString(slots) {
+    if (slots.length === 2) return "Both";
+    return slots.length === 1 ? slots[0] : "";
+  }
+
+  function mealsPerDay(slots) { return slots.length; }
+
+  function selectedThali() {
+    return $("thali-large") && $("thali-large").checked ? "Large" : "Medium";
+  }
+
+  function orderType() {
+    return $("otype-monthly") && $("otype-monthly").checked ? "Monthly" : "Daily";
+  }
+
+  function paymentMethod() {
+    return $("pay-cod") && $("pay-cod").checked ? "Cash on Delivery" : "UPI";
+  }
+
+  /* ---------- Day chips (Daily mode) ---------- */
+  function buildDayChips() {
+    var host = $("day-chips");
+    if (!host) return;
+
+    var start = fromISO($("f-start").value) || addDays(istToday(), 1);
+    var checked = {};
+    Array.prototype.forEach.call(host.querySelectorAll("input"), function (inp) {
+      if (inp.checked) checked[inp.value] = true;
+    });
+
+    host.innerHTML = "";
+    for (var i = 0; i < 7; i++) {
+      var d = addDays(start, i);
+      var iso = toISO(d);
+
+      var label = document.createElement("label");
+      label.className = "day-chip";
+
+      var input = document.createElement("input");
+      input.type = "checkbox";
+      input.value = iso;
+      input.checked = (checked[iso] !== undefined) ? checked[iso] : (i === 0);
+
+      var face = document.createElement("span");
+      face.className = "chip-face";
+      face.appendChild(el("span", "chip-dow", DOW_SHORT[d.getDay()]));
+      face.appendChild(el("span", "chip-num", String(d.getDate())));
+
+      label.appendChild(input);
+      label.appendChild(face);
+      host.appendChild(label);
+    }
+    refresh();
+  }
+
+  function selectedDates() {
+    var out = [];
+    var host = $("day-chips");
+    if (!host) return out;
+    Array.prototype.forEach.call(host.querySelectorAll("input:checked"), function (inp) {
+      var d = fromISO(inp.value);
+      if (d) out.push(d);
+    });
+    out.sort(function (a, b) { return a - b; });
+    return out;
+  }
+
+  /* ---------- Add-on steppers ---------- */
+  function buildAddons() {
+    var host = $("addon-list");
+    if (!host) return;
+    host.innerHTML = "";
+
+    ADDONS.forEach(function (a) {
+      var row = el("div", "addon-row");
+      row.id = "addon-row-" + a.key;
+
+      var info = el("div", "addon-info");
+      info.appendChild(el("span", "addon-name", a.emoji + "  " + a.label));
+      info.appendChild(el("span", "addon-price", rupees(a.price) + " per meal"));
+      row.appendChild(info);
+
+      var stepper = el("div", "stepper");
+
+      var minus = document.createElement("button");
+      minus.type = "button";
+      minus.textContent = "\u2212";
+      minus.setAttribute("aria-label", "Decrease " + a.label);
+      minus.disabled = true;
+
+      var qty = el("span", "qty", "0");
+      qty.id = "qty-" + a.key;
+
+      var plus = document.createElement("button");
+      plus.type = "button";
+      plus.textContent = "+";
+      plus.setAttribute("aria-label", "Increase " + a.label);
+
+      minus.addEventListener("click", function () { setAddon(a.key, addonQty[a.key] - 1); });
+      plus.addEventListener("click", function () { setAddon(a.key, addonQty[a.key] + 1); });
+
+      stepper.appendChild(minus);
+      stepper.appendChild(qty);
+      stepper.appendChild(plus);
+      row.appendChild(stepper);
+
+      host.appendChild(row);
+    });
+  }
+
+  function setAddon(key, value) {
+    if (value < 0) value = 0;
+    if (value > 20) value = 20;
+    addonQty[key] = value;
+
+    var qty = $("qty-" + key);
+    if (qty) qty.textContent = String(value);
+
+    var row = $("addon-row-" + key);
+    if (row) row.className = "addon-row" + (value > 0 ? " on" : "");
+
+    var btns = row ? row.querySelectorAll(".stepper button") : [];
+    if (btns.length === 2) {
+      btns[0].disabled = (value === 0);
+      btns[1].disabled = (value === 20);
+    }
+    refresh();
+  }
+
+  /* ---------- Pricing ---------- */
+  function addonUnitCost() {
+    var total = 0;
+    ADDONS.forEach(function (a) { total += (addonQty[a.key] || 0) * a.price; });
+    return total;
+  }
+
+  function addonSummary() {
+    var parts = [];
+    ADDONS.forEach(function (a) {
+      var q = addonQty[a.key] || 0;
+      if (q > 0) parts.push(q + "x " + a.label);
+    });
+    return parts.length ? parts.join(", ") : "None";
+  }
+
+  function computeBill() {
+    var slots = selectedSlots();
+    var meals = mealsPerDay(slots);
+    var type = orderType();
+    var size = selectedThali();
+    var rate = PRICING[size];
+    var unitAddons = addonUnitCost();
+
+    var dates = selectedDates();
+    var days = type === "Monthly" ? 30 : dates.length;
+
+    // Matches Ultron_Tiffin_Brain exactly:
+    //   Daily   -> perMealRate * meals * days  +  addons * meals * days
+    //   Monthly -> monthlyRate * meals        +  addons * meals * 30
+    var base, addonTotal;
+    if (type === "Monthly") {
+      base = rate.monthly * meals;
+      addonTotal = unitAddons * meals * 30;
+    } else {
+      base = rate.meal * meals * days;
+      addonTotal = unitAddons * meals * days;
+    }
+
+    return {
+      slots: slots, meals: meals, type: type, size: size, rate: rate,
+      dates: dates, days: days, unitAddons: unitAddons,
+      base: base, addonTotal: addonTotal, total: base + addonTotal,
+      ready: meals > 0 && (type === "Monthly" || dates.length > 0)
+    };
+  }
+
+  function renderBill() {
+    var b = computeBill();
+    var host = $("bill");
+    var note = $("bill-note");
+    host.innerHTML = "";
+
+    if (!b.ready) {
+      var msg = b.meals === 0
+        ? "Select a meal slot (Lunch / Dinner) to see pricing"
+        : "Pick at least one delivery day to see pricing";
+      var row = el("div", "bill-row");
+      row.appendChild(el("span", null, msg));
+      row.appendChild(el("span", "amt", "\u2014"));
+      host.appendChild(row);
+      note.textContent = "";
+      updateUpiButton(0);
+      return;
+    }
+
+    var mealsLabel = b.meals === 2 ? "Lunch + Dinner" : (b.slots[0] || "");
+    var baseLabel, addonLabel;
+
+    if (b.type === "Monthly") {
+      baseLabel = b.size + " Thali · Monthly (" + mealsLabel + " × 30 days)";
+      addonLabel = "Add-Ons (" + b.unitAddons + "/meal × " + b.meals + " meal/day × 30 days)";
+    } else {
+      baseLabel = b.size + " Thali · " + b.days + " day" + (b.days > 1 ? "s" : "") +
+                  " × " + b.meals + " meal/day";
+      addonLabel = b.unitAddons > 0
+        ? "Add-Ons (" + b.unitAddons + "/meal × " + b.meals + " × " + b.days + ")"
+        : "Add-Ons (none)";
+    }
+
+    var r1 = el("div", "bill-row");
+    r1.appendChild(el("span", null, baseLabel));
+    r1.appendChild(el("span", "amt", rupees(b.base)));
+    host.appendChild(r1);
+
+    var r2 = el("div", "bill-row");
+    r2.appendChild(el("span", null, addonLabel));
+    r2.appendChild(el("span", "amt", rupees(b.addonTotal)));
+    host.appendChild(r2);
+
+    var rt = el("div", "bill-row total");
+    rt.appendChild(el("span", null, "Total Bill"));
+    rt.appendChild(el("span", "amt", rupees(b.total)));
+    host.appendChild(rt);
+
+    var perDay;
+    if (b.type === "Monthly") {
+      perDay = "Monthly plan valid for 30 days from your start date.";
+    } else {
+      var first = b.dates[0];
+      var last = b.dates[b.dates.length - 1];
+      perDay = b.days + " delivery day" + (b.days > 1 ? "s" : "") + ": " +
+               formatLong(first) + (b.days > 1 ? " \u2192 " + formatLong(last) : "") + ".";
+    }
+    note.textContent = perDay + " Add-ons are charged on every meal.";
+
+    updateUpiButton(b.total);
+  }
+
+  function updateUpiButton(total) {
+    var a = $("btn-upi-pay");
+    if (!a) return;
+    var amt = Number(total || 0).toFixed(2);
+    a.textContent = "\u{1F4F1} Pay " + rupees(total) + " via UPI App";
+    a.href = "upi://pay?pa=" + UPI_ID +
+             "&pn=" + encodeURIComponent(UPI_PAYEE) +
+             "&am=" + amt + "&cu=INR";
+  }
+
+  /* ---------- Monthly preview ---------- */
+  function renderMonthPreview() {
+    var node = $("month-preview");
+    if (!node) return;
+    var start = fromISO($("f-mstart").value);
+    if (!start) {
+      node.textContent = "Choose a start date to see your 30-day plan window.";
+      return;
+    }
+    var end = addDays(start, 29);
+    node.textContent = "🗓️ Your plan runs " + formatLong(start) + " \u2192 " +
+                       formatLong(end) + " (30 days total).";
+  }
+
+  /* ---------- Cutoff enforcement (IST) ---------- */
+  function checkCutoff(dates, slots) {
+    var todayISO = toISO(istToday());
+    var hour = istNow().getHours();
+
+    for (var i = 0; i < dates.length; i++) {
+      var iso = toISO(dates[i]);
+
+      if (iso < todayISO) {
+        return "Past dates cannot be booked. Please pick today or a future date.";
+      }
+      if (iso === todayISO) {
+        if (slots.indexOf("Lunch") !== -1 && hour >= 9) {
+          return "Same-day Lunch bookings close at 9:00 AM. Pick Dinner or start tomorrow.";
+        }
+        if (slots.indexOf("Dinner") !== -1 && hour >= 18) {
+          return "Same-day Dinner bookings close at 6:00 PM. Start tomorrow.";
+        }
+      }
+    }
+    return null;
+  }
+
+  /* ---------- Master refresh ---------- */
+  function refresh() {
+    var type = orderType();
+    var isMonthly = type === "Monthly";
+
+    $("daily-dates").hidden = isMonthly;
+    $("monthly-dates").hidden = !isMonthly;
+
+    var cardM = $("thali-card-medium");
+    var cardL = $("thali-card-large");
+    if (cardM) cardM.className = "thali-card" + (selectedThali() === "Medium" ? " selected" : "");
+    if (cardL) cardL.className = "thali-card" + (selectedThali() === "Large" ? " selected" : "");
+
+    renderBill();
+    renderMonthPreview();
+  }
+
+  /* ---------- Date pickers ---------- */
+  function initDatePickers() {
+    var startInput = $("f-start");
+    var endInput = $("f-end");
+    var mstart = $("f-mstart");
+    var todayISO = toISO(istToday());
+    var tomorrow = addDays(istToday(), 1);
+
+    if (startInput) {
+      startInput.min = todayISO;
+      if (!startInput.value) startInput.value = toISO(tomorrow);
+      syncEndBounds();
+
+      startInput.addEventListener("change", function () {
+        var s = fromISO(startInput.value) || tomorrow;
+        var e = fromISO(endInput.value);
+        if (!e || e < s) endInput.value = toISO(s);
+        syncEndBounds();
+        buildDayChips();
+      });
+    }
+
+    if (endInput) endInput.addEventListener("change", refresh);
+
+    if (mstart) {
+      mstart.min = todayISO;
+      if (!mstart.value) mstart.value = toISO(tomorrow);
+      mstart.addEventListener("change", refresh);
+    }
+
+    function syncEndBounds() {
+      var s = fromISO(startInput.value) || tomorrow;
+      endInput.min = toISO(s);
+      endInput.value = endInput.value && fromISO(endInput.value) >= s
+        ? endInput.value
+        : toISO(s);
+    }
+  }
+
+  /* ---------- Reset ---------- */
+  function resetForm(form) {
+    form.reset();
+    var tomorrow = addDays(istToday(), 1);
+    $("f-start").value = toISO(tomorrow);
+    $("f-end").value = toISO(tomorrow);
+    $("f-mstart").value = toISO(tomorrow);
+    $("f-utr").value = "";
+
+    ADDONS.forEach(function (a) { setAddon(a.key, 0); });
+
+    buildDayChips();
+    refresh();
+  }
+
+  /* ---------- Network ---------- */
+  // Content-Type: text/plain avoids the CORS preflight OPTIONS request
+  // that Google Apps Script web apps do not answer.
+  function postJson(payload) {
+    return fetch(WEB_APP_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      redirect: "follow"
+    }).then(function (res) {
+      if (!res.ok) throw new Error("Server responded with status " + res.status);
+      return res.text();
+    }).then(function (text) {
+      var body;
+      try { body = JSON.parse(text); }
+      catch (e) { body = { status: "success", message: text }; }
+
+      // The Apps Script answers HTTP 200 even for business-rule failures,
+      // so status must be inspected in the body.
+      if (body && body.status === "error") {
+        throw new Error(body.message || "The request could not be completed.");
+      }
+      return body;
+    }).catch(function (err) {
+      throw new Error(err && err.message ? err.message : "network error");
+    });
+  }
+
+  /* ---------- Instant WhatsApp order receipt ---------- */
+  function showWhatsAppReceipt(info) {
+    var box = $("wa-receipt");
+    var btn = $("wa-receipt-btn");
+    if (!box || !btn) return;
+
+    var datesText = info.type === "Monthly" && info.startDate && info.endDate
+      ? formatLong(info.startDate) + " \u2192 " + formatLong(info.endDate) + " (30 days)"
+      : info.dates.map(formatLong).join(", ");
+
+    var payText = info.pay === "UPI"
+      ? (info.utr ? "UPI (UTR: " + info.utr + ")" : "UPI (UTR pending)")
+      : "Cash on Delivery";
+
+    var lines = [
+      "Namaste Aurora Tiffin Service! \u{1F35B}",
+      "",
+      "I have just placed a tiffin order:",
+      "\u{1F464} Name: " + info.name,
+      "\u{1F4CD} Delivery Area: " + info.locality,
+      "\u{1F3E0} Full Address: " + info.address,
+      "\u{1F371} Thali Size: " + info.size + " Thali",
+      "\u{1F37F} Meal Slot: " + info.plan,
+      "\u{1F4C5} Dates: " + datesText,
+      "\u{1F4B0} Total: " + rupees(info.total),
+      "\u{1F4B3} Payment: " + payText
+    ];
+    if (info.referral) lines.push("\u{1F381} Referred by friend: " + info.referral);
+    lines.push("", "Please confirm, thank you! \u{1F64F}");
+
+    btn.href = "https://wa.me/" + BUSINESS_WHATSAPP +
+               "?text=" + encodeURIComponent(lines.join("\n"));
+    box.className = "wa-receipt show";
+    if (box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  /* ---------- Booking form ---------- */
+  function initForm() {
+    var form = $("book-form");
+    if (!form) return;
+
+    initDatePickers();
+    buildAddons();
+    buildDayChips();
+
+    var dayHost = $("day-chips");
+    if (dayHost) dayHost.addEventListener("change", refresh);
+
+    ["f-lunch", "f-dinner"].forEach(function (id) {
+      var box = $(id);
+      if (box) box.addEventListener("change", refresh);
+    });
+
+    ["thali-medium", "thali-large", "otype-daily", "otype-monthly",
+     "pay-upi", "pay-cod"].forEach(function (id) {
+      var input = $(id);
+      if (input) input.addEventListener("change", onChoiceChange);
+    });
+
+    function onChoiceChange() {
+      var isUpi = paymentMethod() === "UPI";
+      $("upi-panel").hidden = !isUpi;
+      $("cod-panel").hidden = isUpi;
+      refresh();
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      hideAlert($("form-alert"));
+      var receiptBox = $("wa-receipt");
+      if (receiptBox) receiptBox.className = "wa-receipt";
+
+      var name = $("f-name").value.trim();
+      var rawPhone = $("f-phone").value.replace(/\D/g, "");
+      var locality = $("f-locality") ? $("f-locality").value : "";
+      var referral = $("f-referral") ? $("f-referral").value.replace(/\D/g, "") : "";
+      var address = $("f-address").value.trim();
+      var slots = selectedSlots();
+      var plan = slotString(slots);
+      var type = orderType();
+      var size = selectedThali();
+      var pay = paymentMethod();
+      var utr = $("f-utr").value.replace(/\D/g, "");
+
+      var dates, startDate, endDate;
+
+      if (type === "Monthly") {
+        startDate = fromISO($("f-mstart").value);
+        endDate = startDate ? addDays(startDate, 29) : null;
+        dates = startDate ? [startDate] : [];
+      } else {
+        startDate = fromISO($("f-start").value);
+        endDate = fromISO($("f-end").value);
+        dates = selectedDates();
+      }
+
+      /* ---- validation ---- */
+      if (!name) {
+        showAlert($("form-alert"), "Please enter your name.", "error");
+        $("f-name").focus();
+        return;
+      }
+      if (rawPhone.length !== 10) {
+        showAlert($("form-alert"), "Please enter a valid 10-digit mobile number.", "error");
+        $("f-phone").focus();
+        return;
+      }
+      if (!startDate) {
+        showAlert($("form-alert"),
+          type === "Monthly" ? "Please choose a plan start date." : "Please choose a start date.",
+          "error");
+        (type === "Monthly" ? $("f-mstart") : $("f-start")).focus();
+        return;
+      }
+      if (dates.length === 0) {
+        showAlert($("form-alert"), "Please tap at least one delivery day.", "error");
+        return;
+      }
+      if (!plan) {
+        showAlert($("form-alert"), "Please choose a meal slot — Lunch, Dinner or both.", "error");
+        return;
+      }
+
+      var cutoffError = checkCutoff(dates, slots);
+      if (cutoffError) {
+        showAlert($("form-alert"), cutoffError, "error");
+        return;
+      }
+
+      if (pay === "UPI" && utr && utr.length !== 12) {
+        showAlert($("form-alert"),
+          "The UPI UTR / Transaction ID must be exactly 12 digits, or leave it blank.", "error");
+        $("f-utr").focus();
+        return;
+      }
+      if (!locality) {
+        showAlert($("form-alert"), "Please select your delivery area in Lucknow.", "error");
+        $("f-locality").focus();
+        return;
+      }
+      if (address.length < 10) {
+        showAlert($("form-alert"), "Please enter your full delivery address in Lucknow.", "error");
+        $("f-address").focus();
+        return;
+      }
+      if (referral && referral.length !== 10) {
+        showAlert($("form-alert"),
+          "The referral phone number must be exactly 10 digits, or leave it blank.", "error");
+        $("f-referral").focus();
+        return;
+      }
+
+      var bill = computeBill();
+      if (!bill.ready) {
+        showAlert($("form-alert"), "Please select a meal slot and at least one delivery day.", "error");
+        return;
+      }
+
+      var selectedDatesString = dates.map(toISO).join(", ");
+      var selectedSlotString = plan === "Both"
+        ? "Both (Lunch 12:30 PM - 2:00 PM & Dinner 7:30 PM - 9:00 PM)"
+        : (plan === "Lunch"
+            ? "Lunch (12:30 PM - 2:00 PM)"
+            : "Dinner (7:30 PM - 9:00 PM)");
+
+      var payload = {
+        action: "addOrder",
+        name: name,
+        phone: rawPhone,
+        plan: selectedSlotString,
+        locality: locality,
+        referral: referral,
+        address: address,
+        orderType: type,
+        thaliSize: size,
+        dates: selectedDatesString,
+        paymentMethod: pay === "UPI" ? (utr ? "UPI" : "UPI (UTR pending)") : "Cash on Delivery",
+        utr: pay === "UPI" ? utr : "",
+        addons: {
+          roti:  addonQty.roti,
+          rice:  addonQty.rice,
+          sweet: addonQty.sweet,
+          raita: addonQty.raita,
+          sabji: addonQty.sabji
+        }
+      };
+
+      var btn = $("submit-btn");
+      btn.disabled = true;
+      btn.textContent = "Booking…";
+
+      postJson(payload)
+        .then(function (body) {
+          var serverMsg = body && body.message ? body.message : "";
+          showAlert($("form-alert"),
+            (serverMsg || ("✅ Thank you, " + name + "! Your booking is confirmed.")) +
+            " — " + (type === "Monthly"
+              ? formatLong(startDate) + " \u2192 " + formatLong(endDate)
+              : dates.map(formatLong).join(", ")) + ".",
+            "success");
+          showWhatsAppReceipt({
+            name: name,
+            locality: locality,
+            address: address,
+            size: size,
+            plan: plan,
+            type: type,
+            startDate: startDate,
+            endDate: endDate,
+            dates: dates,
+            total: bill.total,
+            pay: pay,
+            utr: utr,
+            referral: referral
+          });
+          resetForm(form);
+        })
+        .catch(function (err) {
+          showAlert($("form-alert"), "❌ " + err.message, "error");
+        })
+        .then(function () {
+          btn.disabled = false;
+          btn.textContent = "\u{1F371} Book My Tiffin";
+        });
+    });
+  }
+
+  /* ---------- Check my subscription ---------- */
+  function initCheckPlan() {
+    var form = $("check-form");
+    if (!form) return;
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      hideAlert($("check-alert"));
+      $("check-result").innerHTML = "";
+
+      var phone = $("c-phone").value.replace(/\D/g, "");
+      if (phone.length !== 10) {
+        showAlert($("check-alert"),
+          "Please enter the 10-digit phone number registered with Aurora.", "error");
+        $("c-phone").focus();
+        return;
+      }
+
+      var btn = $("check-btn");
+      btn.disabled = true;
+      btn.textContent = "Checking…";
+
+      postJson({ action: "checkSubscription", phone: phone })
+        .then(function (body) {
+          renderSubscriptions(body);
+        })
+        .catch(function (err) {
+          showAlert($("check-alert"), "❌ " + err.message, "error");
+        })
+        .then(function () {
+          btn.disabled = false;
+          btn.textContent = "Check My Plan";
+        });
+    });
+  }
+
+  function renderSubscriptions(body) {
+    var host = $("check-result");
+    host.innerHTML = "";
+
+    var subs = body && Array.isArray(body.subscriptions) ? body.subscriptions : [];
+    if (subs.length === 0) {
+      showAlert($("check-alert"),
+        "No plan found for that phone number. Please check the number, or book a new tiffin above.",
+        "info");
+      return;
+    }
+
+    subs.forEach(function (sub) {
+      host.appendChild(buildPlanCard(sub));
+    });
+  }
+
+  function planCell(key, value, cls) {
+    var cell = el("div", "plan-cell");
+    cell.appendChild(el("span", "k", key));
+    cell.appendChild(el("span", "v" + (cls ? " " + cls : ""), value));
+    return cell;
+  }
+
+  function buildPlanCard(sub) {
+    var card = el("div", "plan-card");
+
+    /* ---- head: name + status / order-type pills ---- */
+    var head = el("div", "plan-head");
+    head.appendChild(el("span", "pname", (sub.name ? sub.name : "Your") + "'s Plan"));
+
+    var tags = el("div", "plan-tags");
+    var status = String(sub.status || "").trim();
+    tags.appendChild(el("span", "pill " + (/^active$/i.test(status) ? "ok" : "warn"),
+      status || "Unknown"));
+
+    var otype = /monthly/i.test(sub.orderType || "") ? "Monthly"
+      : (/daily/i.test(sub.orderType || "") ? "Day-wise" : "");
+    if (otype) {
+      tags.appendChild(el("span", "pill blue",
+        (otype === "Monthly" ? "\u{1F5D3} " : "\u{1F4C5} ") + otype));
+    }
+    head.appendChild(tags);
+    card.appendChild(head);
+
+    /* ---- valid-till + remaining days ---- */
+    var validTill = "\u2014", validISO = "";
+    var end = fromISO(sub.endDate);
+    if (end) {
+      validISO = toISO(end);
+      validTill = formatLong(end);
+    } else {
+      // Daily orders may only carry an explicit date list.
+      var parts = String(sub.dates || "").split(",")
+        .map(function (s) { return s.trim(); })
+        .filter(Boolean);
+      var lastIso = "";
+      parts.forEach(function (p) {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(p) && p > lastIso) lastIso = p;
+      });
+      if (lastIso) {
+        validISO = lastIso;
+        var lastDate = fromISO(lastIso);
+        validTill = lastDate ? formatLong(lastDate) : lastIso;
+      } else if (parts.length) {
+        validTill = parts[parts.length - 1];
+      }
+    }
+
+    var remainText = "\u2014", remainCls = "";
+    if (validISO) {
+      var days = Math.round((fromISO(validISO) - istToday()) / 86400000) + 1;
+      if (days > 0) {
+        remainText = days + " day" + (days > 1 ? "s" : "") + " left";
+        remainCls = "good";
+      } else {
+        remainText = "Plan expired";
+        remainCls = "due";
+      }
+    }
+
+    /* ---- payment status ---- */
+    var balance = Number(sub.balance) || 0;
+    var payValue, payCls;
+    if (balance > 0) {
+      payValue = (sub.payment && sub.payment !== "\u2014" ? sub.payment + " \u00B7 " : "") +
+                 rupees(balance) + " due";
+      payCls = "due";
+    } else {
+      payValue = (sub.payment && sub.payment !== "\u2014") ? sub.payment : "All settled \u2705";
+      payCls = "good";
+    }
+
+    var skipped = String(sub.skipped || "").trim();
+    if (!skipped || /^none$/i.test(skipped)) skipped = "None";
+
+    var grid = el("div", "plan-grid");
+    grid.appendChild(planCell("Thali Size", sub.thali || "\u2014"));
+    grid.appendChild(planCell("Meal Slot", sub.plan || "\u2014"));
+    grid.appendChild(planCell("Valid Till Date", validTill));
+    grid.appendChild(planCell("Remaining Days", remainText, remainCls));
+    grid.appendChild(planCell("Skipped Dates", skipped));
+    grid.appendChild(planCell("Payment Status", payValue, payCls));
+    card.appendChild(grid);
+
+    return card;
+  }
+
+  /* ---------- Skip a day ---------- */
+  function initSkip() {
+    var form = $("skip-form");
+    if (!form) return;
+
+    var dateInput = $("s-date");
+    dateInput.min = toISO(istToday());
+    dateInput.value = toISO(addDays(istToday(), 1));
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      hideAlert($("skip-alert"));
+
+      var phone = $("s-phone").value.replace(/\D/g, "");
+      var skipDate = dateInput.value;
+
+      if (phone.length !== 10) {
+        showAlert($("skip-alert"), "Please enter the 10-digit phone number registered with Aurora.", "error");
+        $("s-phone").focus();
+        return;
+      }
+      if (!skipDate) {
+        showAlert($("skip-alert"), "Please choose the date you want to skip.", "error");
+        dateInput.focus();
+        return;
+      }
+
+      var btn = $("skip-btn");
+      btn.disabled = true;
+      btn.textContent = "Skipping…";
+
+      postJson({ action: "skipDate", phone: phone, skipDate: skipDate })
+        .then(function (body) {
+          showAlert($("skip-alert"),
+            "✅ " + (body && body.message ? body.message : "Day skipped."), "success");
+          $("s-phone").value = "";
+        })
+        .catch(function (err) {
+          showAlert($("skip-alert"), "❌ " + err.message, "error");
+        })
+        .then(function () {
+          btn.disabled = false;
+          btn.textContent = "Skip This Day";
+        });
+    });
+  }
+
+  /* ---------- Copy UPI ID ---------- */
+  function initCopy() {
+    var btn = $("btn-copy-upi");
+    if (!btn) return;
+
+    btn.addEventListener("click", function () {
+      var text = UPI_ID;
+
+      function done(ok) {
+        btn.textContent = ok ? "Copied!" : "Copy failed";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(function () { done(true); })
+          .catch(function () { done(legacyCopy(text)); });
+      } else {
+        done(legacyCopy(text));
+      }
+    });
+
+    function legacyCopy(text) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+  }
+
+  /* ---------- Orchestration ---------- */
+  function init() {
+    initForm();
+    initCheckPlan();
+    initSkip();
+    initCopy();
+    refresh();
+    setLoading(true);
+
+    getMenu()
+      .catch(function (err) {
+        showAlert($("global-alert"),
+          "⚠️ Could not load today's menu: " +
+          (err && err.message ? err.message : "unknown error") +
+          ". Please check your internet connection and refresh.", "error");
+        renderMenu();
+      })
+      .then(function () {
+        renderMenu();
+        setLoading(false);
+      });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+</body>
+</html>

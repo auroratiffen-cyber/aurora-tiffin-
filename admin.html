@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0A5C48" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Owner Dashboard · Aurora Tiffin Service</title>
+<style>
+  :root {
+    --saffron: #E07B24;
+    --saffron-dark: #C2651A;
+    --emerald: #0E7A5F;
+    --emerald-dark: #0A5C48;
+    --cream: #FFF8EC;
+    --cream-deep: #FBEED6;
+    --ink: #2C2A26;
+    --muted: #7A746B;
+    --amber: #E8A33D;
+    --danger: #C6462F;
+    --white: #FFFFFF;
+    --shadow: 0 6px 22px rgba(44, 42, 38, 0.10);
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Header ---------- */
+  header.site-header {
+    background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 60%, var(--saffron) 140%);
+    color: var(--white);
+    padding: 20px 16px 18px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--emerald-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.5);
+  }
+
+  header h1 { margin: 0; font-size: 1.3rem; font-weight: 700; letter-spacing: .3px; }
+  header .tagline { margin: 6px 0 0; font-size: .84rem; opacity: .92; }
+  .header-actions { margin-top: 12px; }
+
+  .btn-lock {
+    background: rgba(255,255,255,.18);
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,.55);
+    padding: 8px 15px;
+    font-size: .82rem;
+    font-weight: 700;
+    font-family: inherit;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .15s ease;
+  }
+  .btn-lock:hover { background: rgba(255,255,255,.30); }
+
+  /* ---------- Layout ---------- */
+  main { max-width: 980px; margin: 0 auto; padding: 0 16px 48px; }
+
+  main > .panel {
+    background: var(--white);
+    border: 1px solid var(--cream-deep);
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 22px 16px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  h2.section-title {
+    margin: 22px 0 6px;
+    font-size: 1.12rem;
+    color: var(--emerald-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h2.section-title:first-child { margin-top: 4px; }
+  h2.section-title .emoji { font-size: 1.2rem; }
+  .section-sub { margin: 0 0 16px; color: var(--muted); font-size: .87rem; }
+
+  /* ---------- PIN gate ---------- */
+  #pin-gate {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #0A5C48 0%, #0E7A5F 55%, #C2651A 140%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+  }
+  #pin-gate.hidden { display: none; }
+
+  .pin-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 30px 26px;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,.30);
+  }
+  .pin-card .lock-emoji { font-size: 2.6rem; line-height: 1; }
+  .pin-card h2 { margin: 12px 0 4px; font-size: 1.2rem; color: var(--emerald-dark); }
+  .pin-card p { margin: 0 0 18px; font-size: .86rem; color: var(--muted); }
+
+  .pin-input {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.7rem;
+    letter-spacing: .7em;
+    text-align: center;
+    font-family: inherit;
+    color: var(--ink);
+    background: var(--cream);
+    border: 2px solid var(--cream-deep);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color .15s ease;
+  }
+  .pin-input:focus { border-color: var(--saffron); }
+  .pin-input.shake { animation: shake .35s; border-color: var(--danger); }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-9px); }
+    40% { transform: translateX(9px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+  }
+
+  .pin-error { min-height: 20px; margin: 10px 0 4px; font-size: .82rem; font-weight: 700; color: var(--danger); }
+
+  .pin-submit {
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 800;
+    font-family: inherit;
+    color: var(--white);
+    background: var(--saffron);
+    border: none;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: background .15s ease;
+  }
+  .pin-submit:hover { background: var(--saffron-dark); }
+  .pin-hint { margin-top: 14px !important; font-size: .74rem !important; }
+
+  /* ---------- Summary cards ---------- */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .summary-card {
+    border-radius: var(--radius);
+    padding: 16px;
+    color: var(--white);
+    box-shadow: var(--shadow);
+  }
+  .summary-card.green { background: linear-gradient(135deg, #12906F, var(--emerald-dark)); }
+  .summary-card.orange { background: linear-gradient(135deg, #F08A34, var(--saffron-dark)); }
+  .summary-card.amber { background: linear-gradient(135deg, #EFAE45, #C9821B); }
+
+  .summary-card .label {
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    opacity: .9;
+    margin-bottom: 6px;
+  }
+  .summary-card .value { font-size: 1.9rem; font-weight: 800; line-height: 1.1; }
+
+  /* ---------- Date filter ---------- */
+  .filter-bar {
+    background: var(--cream);
+    border: 2px dashed var(--saffron);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+    margin-bottom: 22px;
+  }
+
+  .filter-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+
+  .field { margin-bottom: 14px; }
+  .filter-head .field { flex: 1 1 200px; margin-bottom: 0; }
+
+  .field > label {
+    display: block;
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--emerald-dark);
+    margin-bottom: 6px;
+  }
+
+  .field input,
+  .field select {
+    width: 100%;
+    padding: 12px 13px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--ink);
+    background: var(--white);
+    border: 1.5px solid #E2D6C2;
+    border-radius: 10px;
+    transition: border-color .15s ease;
+  }
+  .field input:focus,
+  .field select:focus { border-color: var(--saffron); outline: none; }
+
+  .quick-dates { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .quick-dates .btn { padding: 9px 15px; font-size: .84rem; }
+
+  .pack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+
+  .pack-card {
+    border-radius: 14px;
+    padding: 15px;
+    text-align: center;
+    color: var(--white);
+    box-shadow: var(--shadow);
+  }
+  .pack-card.lunch { background: linear-gradient(135deg, #12906F, var(--emerald-dark)); }
+  .pack-card.dinner { background: linear-gradient(135deg, #F08A34, var(--saffron-dark)); }
+  .pack-card.total { background: linear-gradient(135deg, #EFAE45, #C9821B); }
+
+  .pack-card .label {
+    font-size: .74rem;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    opacity: .9;
+  }
+  .pack-card .value { font-size: 2rem; font-weight: 800; line-height: 1.15; margin-top: 4px; }
+  .pack-card .sub { font-size: .72rem; opacity: .88; margin-top: 2px; }
+
+  .filter-note { margin: 12px 0 0; font-size: .83rem; color: var(--muted); font-weight: 600; }
+
+  /* ---------- Kitchen prep counter ---------- */
+  .prep-card {
+    background: linear-gradient(160deg, #FFFDF7, var(--cream));
+    border: 2px dashed var(--saffron);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 6px;
+  }
+  .prep-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .prep-title { margin: 0; font-size: .95rem; font-weight: 800; color: var(--emerald-dark); }
+  .prep-date { font-size: .8rem; font-weight: 700; color: var(--muted); }
+
+  .prep-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 560px) { .prep-tiles { grid-template-columns: 1fr; } }
+
+  .prep-tile {
+    border-radius: 14px;
+    padding: 13px 10px;
+    text-align: center;
+    color: var(--white);
+    box-shadow: var(--shadow);
+  }
+  .prep-tile.medium { background: linear-gradient(135deg, #EFAE45, #C9821B); }
+  .prep-tile.large { background: linear-gradient(135deg, #F08A34, var(--saffron-dark)); }
+  .prep-tile.addons { background: linear-gradient(135deg, #12906F, var(--emerald-dark)); }
+  .prep-tile .label { font-size: .73rem; text-transform: uppercase; letter-spacing: .6px; opacity: .92; }
+  .prep-tile .value { font-size: 2rem; font-weight: 800; line-height: 1.15; margin-top: 4px; }
+
+  .prep-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .prep-chip {
+    background: var(--white);
+    border: 1.5px solid #E2D6C2;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: .79rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .prep-chip b { color: var(--emerald-dark); font-size: .85rem; }
+  .prep-chip.none { background: transparent; border-style: dashed; color: var(--muted); font-weight: 600; }
+  .prep-note { margin: 12px 0 0; font-size: .83rem; color: var(--muted); font-weight: 600; }
+
+  /* ---------- WhatsApp broadcast ---------- */
+  .broadcast-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: var(--cream);
+    border: 2px dashed var(--emerald);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 6px;
+  }
+  .broadcast-bar p { flex: 1 1 260px; margin: 0; font-size: .86rem; color: var(--muted); font-weight: 600; line-height: 1.5; }
+  .broadcast-bar .btn { flex: 0 0 auto; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 18px;
+    font-size: .92rem;
+    font-weight: 700;
+    font-family: inherit;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform .08s ease, opacity .15s ease, background .15s ease;
+    text-decoration: none;
+    line-height: 1.2;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .55; cursor: not-allowed; }
+
+  .btn-primary { background: var(--saffron); color: var(--white); padding: 14px; font-size: 1rem; }
+  .btn-primary:hover { background: var(--saffron-dark); }
+
+  .btn-ghost {
+    background: var(--cream-deep);
+    color: var(--emerald-dark);
+    border: 1.5px solid var(--emerald);
+  }
+  .btn-ghost:hover { background: #F6E3C6; }
+
+  .btn-whatsapp { background: #25D366; color: #FFFFFF; }
+  .btn-whatsapp:hover { background: #1EB757; }
+
+  .btn-paid { background: var(--emerald); color: #fff; }
+  .btn-paid:hover { background: var(--emerald-dark); }
+
+  /* ---------- Alerts ---------- */
+  .alert {
+    display: none;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: .9rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .alert.show { display: block; }
+  .alert.success { background: #E4F5EE; color: var(--emerald-dark); border: 1px solid #A9DCC9; }
+  .alert.error { background: #FBE7E3; color: var(--danger); border: 1px solid #F0BCB2; }
+
+  /* ---------- Customers ---------- */
+  .customer-card {
+    background: var(--white);
+    border: 1px solid var(--cream-deep);
+    border-radius: var(--radius);
+    padding: 14px 15px;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 12px rgba(44,42,38,.07);
+  }
+  .customer-card.is-today {
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 2px rgba(14,122,95,.18), 0 3px 12px rgba(44,42,38,.07);
+  }
+
+  .customer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .customer-name { font-size: 1.02rem; font-weight: 700; margin: 0; }
+  .customer-phone { font-size: .84rem; color: var(--muted); margin: 2px 0 0; }
+
+  .top-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .badge {
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .3px;
+    white-space: nowrap;
+  }
+  .badge.active { background: #DCF5EA; color: var(--emerald-dark); border: 1px solid #A9DCC9; }
+  .badge.paused { background: #FDF0D6; color: #A4710F; border: 1px solid #F0D094; }
+  .badge.monthly { background: #E7EEFB; color: #2B4C8C; border: 1px solid #B9CCF0; }
+  .badge.daily { background: #F1E9FB; color: #5B3A94; border: 1px solid #D6C6F0; }
+  .badge.area { background: #FFF0DC; color: #9A5B00; border: 1px solid #F3D3A4; }
+
+  .customer-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    margin: 12px 0;
+    font-size: .88rem;
+  }
+
+  .meta-chip { background: var(--cream); border-radius: 9px; padding: 8px 10px; }
+  .meta-chip .k {
+    display: block;
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .meta-chip .v { font-weight: 700; color: var(--ink); word-break: break-word; }
+  .meta-chip .v.due { color: var(--danger); }
+  .meta-chip .v.paid { color: var(--emerald-dark); }
+
+  .customer-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .customer-actions .btn { flex: 1; min-width: 130px; }
+
+  /* ---------- Tasks ---------- */
+  .task-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 9px;
+    font-size: .92rem;
+  }
+  .task-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--amber); flex: 0 0 auto; }
+
+  .empty-state {
+    text-align: center;
+    padding: 30px 18px;
+    background: var(--cream);
+    border-radius: var(--radius);
+    color: var(--muted);
+    border: 1px dashed #E2D6C2;
+  }
+  .empty-state .big { font-size: 2rem; display: block; margin-bottom: 6px; }
+  .empty-state p { margin: 4px 0; font-size: .95rem; }
+
+  .loader {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 26px;
+    color: var(--muted);
+    font-size: .92rem;
+    font-weight: 600;
+  }
+  .loader.show { display: flex; }
+
+  .spinner {
+    width: 22px;
+    height: 22px;
+    border: 3px solid var(--cream-deep);
+    border-top-color: var(--saffron);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  footer.site-footer {
+    text-align: center;
+    padding: 22px 16px 30px;
+    color: var(--muted);
+    font-size: .8rem;
+    background: var(--cream-deep);
+  }
+  footer.site-footer strong { color: var(--emerald-dark); }
+  .inline-link { color: var(--emerald-dark); font-weight: 700; text-decoration: none; }
+  .inline-link:hover { text-decoration: underline; }
+
+  [hidden] { display: none !important; }
+
+  @media (max-width: 560px) {
+    header h1 { font-size: 1.15rem; }
+    .summary-card .value { font-size: 1.6rem; }
+    .customer-actions .btn { min-width: 100%; }
+    .pack-card .value { font-size: 1.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ PIN GATE ============ -->
+<div id="pin-gate" role="dialog" aria-modal="true" aria-labelledby="pin-title">
+  <div class="pin-card">
+    <div class="lock-emoji" aria-hidden="true">🔐</div>
+    <h2 id="pin-title">Owner Access Only</h2>
+    <p>Enter your 4-digit PIN to open the Aurora Tiffin owner dashboard.</p>
+    <input class="pin-input" id="pin-input" type="password" inputmode="numeric"
+           maxlength="4" autocomplete="off" aria-label="4-digit PIN" />
+    <div class="pin-error" id="pin-error" role="alert"></div>
+    <button class="pin-submit" id="pin-submit" type="button">Unlock Dashboard</button>
+    <p class="pin-hint">Tip: press Enter to unlock.</p>
+  </div>
+</div>
+
+<!-- ============ DASHBOARD (hidden until unlocked) ============ -->
+<div id="app" hidden>
+  <header class="site-header">
+    <div class="brand-row">
+      <div class="brand-mark">A</div>
+      <div>
+        <h1>Owner Dashboard</h1>
+        <p class="tagline">Aurora Tiffin Service · Lucknow 🍛</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-lock" id="btn-lock" type="button">🔒 Lock</button>
+      · <a class="inline-link" href="index.html" style="color:#fff">View public site</a>
+    </div>
+  </header>
+
+  <main>
+    <div id="global-alert" class="alert" role="status" aria-live="polite"></div>
+
+    <div class="loader" id="loader">
+      <div class="spinner" aria-hidden="true"></div>
+      <span>Fetching live data…</span>
+    </div>
+
+    <section class="panel">
+
+      <h2 class="section-title"><span class="emoji">🍳</span> Kitchen Prep Counter</h2>
+      <p class="section-sub">Today's exact packing breakdown — active orders only, paused customers and skipped days excluded.</p>
+
+      <div class="prep-card">
+        <div class="prep-head">
+          <p class="prep-title">Packing for today</p>
+          <span class="prep-date" id="prep-date">—</span>
+        </div>
+        <div class="prep-tiles">
+          <div class="prep-tile medium">
+            <div class="label">🟡 Medium Thalis</div>
+            <div class="value" id="prep-medium">0</div>
+          </div>
+          <div class="prep-tile large">
+            <div class="label">🔴 Large Thalis</div>
+            <div class="value" id="prep-large">0</div>
+          </div>
+          <div class="prep-tile addons">
+            <div class="label">Combined Extra Add-Ons</div>
+            <div class="value" id="prep-addons">0</div>
+          </div>
+        </div>
+        <div class="prep-chips" id="prep-chips"></div>
+        <p class="prep-note" id="prep-note">Loading…</p>
+      </div>
+
+      <h2 class="section-title"><span class="emoji">📢</span> WhatsApp Broadcast</h2>
+      <div class="broadcast-bar">
+        <p>Copy today's fresh menu in one tap, then paste it straight into your customer WhatsApp
+          broadcasts, groups or status.</p>
+        <button type="button" class="btn btn-whatsapp" id="btn-copy-menu">📋 Copy Today's Menu for WhatsApp Broadcast</button>
+      </div>
+      <div id="broadcast-alert" class="alert" role="status" aria-live="polite"></div>
+
+      <h2 class="section-title"><span class="emoji">📅</span> Pack for a Day</h2>
+      <p class="section-sub">Pick any date to see exactly how many Lunch &amp; Dinner tiffins to pack.
+        Monthly subscribers count every day of their plan minus skipped days.</p>
+
+      <div class="filter-bar">
+        <div class="quick-dates">
+          <button type="button" class="btn btn-ghost" id="q-today">Today</button>
+          <button type="button" class="btn btn-ghost" id="q-tomorrow">Tomorrow</button>
+          <button type="button" class="btn btn-ghost" id="q-week">Next 7 Days</button>
+          <button type="button" class="btn btn-ghost" id="q-all">Show All</button>
+        </div>
+
+        <div class="filter-head">
+          <div class="field">
+            <label for="filter-date">Filter by Date</label>
+            <input type="date" id="filter-date" />
+          </div>
+          <div class="field">
+            <label for="filter-area">Filter by Area</label>
+            <select id="filter-area">
+              <option value="">All Areas</option>
+              <option value="integral">Integral University</option>
+              <option value="jankipuram">Jankipuram</option>
+              <option value="bhitauli">Bhitauli</option>
+              <option value="madiyaon">Madiyaon</option>
+              <option value="puraniya">Puraniya</option>
+              <option value="aliganj">Aliganj</option>
+              <option value="iim">Near IIM / Engineering College</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="filter-note" id="area-note" hidden></p>
+
+        <div class="pack-grid">
+          <div class="pack-card lunch">
+            <div class="label">Lunch to Pack</div>
+            <div class="value" id="pack-lunch">0</div>
+            <div class="sub">12:30 PM – 2:00 PM</div>
+          </div>
+          <div class="pack-card dinner">
+            <div class="label">Dinner to Pack</div>
+            <div class="value" id="pack-dinner">0</div>
+            <div class="sub">7:30 PM – 9:00 PM</div>
+          </div>
+          <div class="pack-card total">
+            <div class="label">Total Tiffins</div>
+            <div class="value" id="pack-total">0</div>
+            <div class="sub" id="pack-range">—</div>
+          </div>
+        </div>
+
+        <p class="filter-note" id="filter-note">Loading…</p>
+      </div>
+
+      <h2 class="section-title"><span class="emoji">📈</span> Business Summary</h2>
+      <div class="summary-grid">
+        <div class="summary-card green">
+          <div class="label">Active Tiffins to Pack</div>
+          <div class="value" id="sum-active">–</div>
+        </div>
+        <div class="summary-card orange">
+          <div class="label">Total Pending Balance</div>
+          <div class="value" id="sum-balance">–</div>
+        </div>
+        <div class="summary-card amber">
+          <div class="label">Pending Tasks</div>
+          <div class="value" id="sum-tasks">–</div>
+        </div>
+      </div>
+
+      <h2 class="section-title"><span class="emoji">👥</span> All Customers</h2>
+      <div id="owner-alert" class="alert" role="status" aria-live="polite"></div>
+      <div id="customers-list" aria-live="polite"></div>
+
+      <h2 class="section-title"><span class="emoji">✅</span> Pending Tasks</h2>
+      <div id="tasks-list" aria-live="polite"></div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong>Aurora Tiffin Service</strong> · Owner Dashboard · Lucknow<br />
+    <a class="inline-link" href="index.html">← Back to public website</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ======================================================================
+     🔑 OWNER PIN — change this string to any 4 digits you like.
+     (It is the FIRST line of the script so it is easy to find and edit.)
+     ====================================================================== */
+  var OWNER_PIN = "2580";
+
+  var WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwmUcZBehGvBLJ59n3LJC0oILn_Rh9b8r4JtQpUao_KxvnPsMPanRLfm2ka55EGRv63/exec";
+  var UNLOCK_KEY = "aurora_owner_unlocked";
+  var UPI_ID = "BHARATPE2X0Z0A9M4J26344@unitype";
+
+  // The 7 delivery routes. `match` patterns cover both the booking-form values
+  // (e.g. "Integral University (Kursi Road)", "Bhitauli (Bitholi)") and free
+  // text typed into the Delivery Address column of older rows.
+  var AREAS = [
+    { key: "integral", label: "Integral University",
+      match: ["integral university", "kursi"] },
+    { key: "jankipuram", label: "Jankipuram",
+      match: ["jankipuram"] },
+    { key: "bhitauli", label: "Bhitauli",
+      match: ["bhitauli", "bitholi"] },
+    { key: "madiyaon", label: "Madiyaon",
+      match: ["madiyaon"] },
+    { key: "puraniya", label: "Puraniya",
+      match: ["puraniya", "puraniy"] },
+    { key: "aliganj", label: "Aliganj",
+      match: ["aliganj"] },
+    { key: "iim", label: "Near IIM / Engineering College",
+      match: ["iim", "engineering college", "engineering univ"] }
+  ];
+
+  function areaKeyOf(text) {
+    var s = String(text || "").toLowerCase();
+    if (!s) return "";
+    for (var i = 0; i < AREAS.length; i++) {
+      var patterns = AREAS[i].match;
+      for (var j = 0; j < patterns.length; j++) {
+        if (s.indexOf(patterns[j]) !== -1) return AREAS[i].key;
+      }
+    }
+    return "";
+  }
+
+  function areaLabel(key) {
+    for (var i = 0; i < AREAS.length; i++) {
+      if (AREAS[i].key === key) return AREAS[i].label;
+    }
+    return "All Areas";
+  }
+
+  var state = {
+    menu: [],
+    orders: [],
+    summary: {},
+    tasks: [],
+    filterDate: null,
+    filterMode: "day",
+    areaFilter: "",
+    showAll: false,
+    unlocked: false
+  };
+
+  /* ---------- Tiny DOM helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function showAlert(node, message, type) {
+    if (!node) return;
+    node.className = "alert show " + (type || "info");
+    node.textContent = message;
+  }
+
+  function hideAlert(node) {
+    if (!node) return;
+    node.className = "alert";
+    node.textContent = "";
+  }
+
+  function setLoading(isOn) {
+    var loader = $("loader");
+    if (loader) loader.className = "loader" + (isOn ? " show" : "");
+  }
+
+  /* ---------- PIN gate ---------- */
+  function isUnlocked() {
+    try { return sessionStorage.getItem(UNLOCK_KEY) === "1"; }
+    catch (e) { return false; }
+  }
+  function rememberUnlock() { try { sessionStorage.setItem(UNLOCK_KEY, "1"); } catch (e) {} }
+  function forgetUnlock() { try { sessionStorage.removeItem(UNLOCK_KEY); } catch (e) {} }
+
+  function unlock() {
+    state.unlocked = true;
+    rememberUnlock();
+    $("pin-gate").className = "hidden";
+    $("app").hidden = false;
+    $("btn-lock").focus();
+    if (!state.started) {
+      state.started = true;
+      bootDashboard();
+    }
+  }
+
+  function lock() {
+    state.unlocked = false;
+    forgetUnlock();
+    $("app").hidden = true;
+    $("pin-gate").className = "";
+    var input = $("pin-input");
+    input.value = "";
+    $("pin-error").textContent = "";
+    input.focus();
+  }
+
+  function initPinGate() {
+    var input = $("pin-input");
+    var err = $("pin-error");
+
+    function tryUnlock() {
+      if (input.value === OWNER_PIN) {
+        err.textContent = "";
+        unlock();
+      } else {
+        err.textContent = "Incorrect PIN. Please try again.";
+        input.classList.remove("shake");
+        void input.offsetWidth;
+        input.classList.add("shake");
+        input.select();
+      }
+    }
+
+    $("pin-submit").addEventListener("click", tryUnlock);
+
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); tryUnlock(); }
+    });
+
+    input.addEventListener("input", function () {
+      input.value = input.value.replace(/\D/g, "").slice(0, 4);
+      if (input.value.length === 4) tryUnlock();
+    });
+
+    $("btn-lock").addEventListener("click", lock);
+
+    if (isUnlocked()) unlock();
+    else input.focus();
+  }
+
+  /* ---------- Data fetching ---------- */
+  function getData() {
+    return fetch(WEB_APP_URL, { method: "GET", redirect: "follow" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("Server responded with status " + res.status);
+        return res.json();
+      });
+  }
+
+  function asArray(value) { return Array.isArray(value) ? value : []; }
+
+  function normalize(data) {
+    data = data || {};
+    return {
+      menu: asArray(data.menu),
+      orders: asArray(data.orders),
+      summary: (data.summary && typeof data.summary === "object") ? data.summary : {},
+      tasks: asArray(data.tasks)
+    };
+  }
+
+  function toNumber(value) {
+    if (typeof value === "number" && isFinite(value)) return value;
+    var n = parseFloat(String(value == null ? "" : value).replace(/[^\d.\-]/g, ""));
+    return isFinite(n) ? n : 0;
+  }
+
+  function formatRupees(amount) {
+    return "\u20B9" + toNumber(amount).toLocaleString("en-IN", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  }
+
+  /* ---------- Date helpers ---------- */
+  var DOW_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var DOW_LONG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var MON_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var MON_LONG = ["January", "February", "March", "April", "May", "June",
+                  "July", "August", "September", "October", "November", "December"];
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  function toISO(d) {
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+
+  function fromISO(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "").trim());
+    if (!m) return null;
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  function addDays(d, n) {
+    var c = new Date(d.getTime());
+    c.setDate(c.getDate() + n);
+    return c;
+  }
+
+  function todayDate() {
+    var n = new Date();
+    return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+
+  function formatShort(d) { return d.getDate() + " " + MON_SHORT[d.getMonth()] + " " + d.getFullYear(); }
+  function formatLong(d) { return DOW_SHORT[d.getDay()] + ", " + formatShort(d); }
+  function formatFriendly(d) {
+    return DOW_LONG[d.getDay()] + ", " + d.getDate() + " " + MON_LONG[d.getMonth()] +
+           " " + d.getFullYear();
+  }
+
+  /* ======================================================================
+     ORDER ROW SCHEMA (Ultron_Tiffin_Manager → Orders tab, A1:M1)
+     0  Customer Name      7  Order Type
+     1  Phone              8  End Date
+     2  Plan               9  Skipped Dates
+     3  Status            10  Thali Size
+     4  Address           11  Payment Info
+     5  Balance Due       12  Add-Ons
+     6  Delivery Dates
+     ====================================================================== */
+  function cell(row, i) {
+    if (!row) return "";
+    var v = row[i];
+    return (v === undefined || v === null) ? "" : String(v).trim();
+  }
+
+  function statusOf(row) {
+    return /^paused$/i.test(cell(row, 3)) ? "Paused" : "Active";
+  }
+
+  function orderTypeOf(row) {
+    var t = cell(row, 7);
+    return /monthly/i.test(t) ? "Monthly" : (/daily/i.test(t) ? "Daily" : "");
+  }
+
+  function endDateOf(row)   { return cell(row, 8); }
+  function thaliOf(row)     { return cell(row, 10) || "\u2014"; }
+  function paymentOf(row)   { return cell(row, 11) || "\u2014"; }
+  function addonsOf(row)    { return cell(row, 12) || "None"; }
+  function balanceOf(row)   { return toNumber(row && row[5]); }
+
+  // Delivery area is written by the backend into column N when the booking
+  // form sends it; for older rows it is recovered from the address text.
+  function areaOf(row) {
+    var explicit = cell(row, 13);
+    if (explicit) return explicit;
+
+    var addr = cell(row, 4);
+    var key = areaKeyOf(addr);
+    if (key) return areaLabel(key);
+    return addr ? "Other" : "";
+  }
+
+  function skippedOf(row) {
+    return cell(row, 9).split(",")
+      .map(function (s) { return s.trim(); })
+      .filter(Boolean);
+  }
+
+  // Column G holds either "2026-12-14, 2026-12-15" (Daily)
+  // or "Starts 2026-12-14" (Monthly).
+  function datesOf(row) { return cell(row, 6); }
+
+  function startDateOf(row) {
+    var m = /(\d{4}-\d{2}-\d{2})/.exec(datesOf(row));
+    return m ? m[1] : "";
+  }
+
+  /* ---------- Does this customer get a tiffin on `iso`? ---------- */
+  function servesOn(row, iso) {
+    if (!iso) return true;
+
+    var type = orderTypeOf(row);
+
+    // Monthly: active window from start → end date, minus skipped days.
+    if (type === "Monthly") {
+      var start = startDateOf(row);
+      var end = endDateOf(row);
+      if (!start || !end) return false;
+      if (iso < start || iso > end) return false;
+      if (skippedOf(row).indexOf(iso) !== -1) return false;
+      return true;
+    }
+
+    // Daily (or legacy row with no Order Type): match the dates string.
+    var raw = datesOf(row);
+    if (!raw) return false;
+
+    var d = fromISO(iso);
+    if (!d) return true;
+
+    var candidates = [iso, toISO(d), formatShort(d), formatLong(d)];
+    for (var i = 0; i < candidates.length; i++) {
+      var esc = String(candidates[i]).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      if (new RegExp("\\b" + esc + "\\b", "i").test(raw)) return true;
+    }
+    return false;
+  }
+
+  function servesAny(row, isoList) {
+    for (var i = 0; i < isoList.length; i++) {
+      if (servesOn(row, isoList[i])) return true;
+    }
+    return false;
+  }
+
+  function planMeals(planText) {
+    var p = String(planText || "").toLowerCase();
+    return {
+      lunch: p.indexOf("lunch") !== -1 || p.indexOf("both") !== -1,
+      dinner: p.indexOf("dinner") !== -1 || p.indexOf("both") !== -1
+    };
+  }
+
+  function filterDates() {
+    if (state.filterMode === "week") {
+      var out = [];
+      for (var i = 0; i < 7; i++) out.push(toISO(addDays(todayDate(), i)));
+      return out;
+    }
+    return [state.filterDate || toISO(todayDate())];
+  }
+
+  /* ---------- Rendering: summary ---------- */
+  function renderSummary() {
+    var s = state.summary || {};
+
+    var active = toNumber(
+      s.active !== undefined ? s.active :
+      (s.activeTiffins !== undefined ? s.activeTiffins :
+      (s.totalActive !== undefined ? s.totalActive :
+      (s.active_orders !== undefined ? s.active_orders :
+      (s.activeTiffin !== undefined ? s.activeTiffin : undefined))))
+    );
+
+    var balance = toNumber(
+      s.pendingBalance !== undefined ? s.pendingBalance :
+      (s.pending !== undefined ? s.pending :
+      (s.totalBalance !== undefined ? s.totalBalance :
+      (s.balance !== undefined ? s.balance :
+      (s.totalPending !== undefined ? s.totalPending : undefined))))
+    );
+
+    var tasks = toNumber(
+      s.pendingTasks !== undefined ? s.pendingTasks :
+      (s.tasks !== undefined ? s.tasks :
+      (s.openTasks !== undefined ? s.openTasks : undefined))
+    );
+
+    if (!active) {
+      active = state.orders.filter(function (row) {
+        return statusOf(row) === "Active" && servesOn(row, toISO(todayDate()));
+      }).length;
+    }
+    if (!balance) {
+      balance = state.orders.reduce(function (total, row) {
+        return total + balanceOf(row);
+      }, 0);
+    }
+    if (!tasks) tasks = state.tasks.length;
+
+    $("sum-active").textContent = active;
+    $("sum-balance").textContent = formatRupees(balance);
+    $("sum-tasks").textContent = tasks;
+  }
+
+  /* ---------- Rendering: packing counts ---------- */
+  function packingFor(isoList) {
+    var lunch = 0, dinner = 0;
+
+    isoList.forEach(function (iso) {
+      state.orders.forEach(function (row) {
+        if (!servesOn(row, iso)) return;
+        if (statusOf(row) !== "Active") return;   // paused customers aren't packed
+        var m = planMeals(row && row[2]);
+        if (m.lunch) lunch++;
+        if (m.dinner) dinner++;
+      });
+    });
+
+    var inRange = state.orders.filter(function (row) { return servesAny(row, isoList); });
+    var activeRows = inRange.filter(function (row) { return statusOf(row) === "Active"; }).length;
+    var monthlyCount = inRange.filter(function (row) {
+      return statusOf(row) === "Active" && orderTypeOf(row) === "Monthly";
+    }).length;
+
+    return {
+      lunch: lunch, dinner: dinner, total: lunch + dinner,
+      matched: inRange.length, activeRows: activeRows, monthly: monthlyCount
+    };
+  }
+
+  function renderPacking() {
+    var isoList = filterDates();
+    var isWeek = state.filterMode === "week";
+    var day = fromISO(isoList[0]) || todayDate();
+    var counts = packingFor(isoList);
+
+    $("pack-lunch").textContent = counts.lunch;
+    $("pack-dinner").textContent = counts.dinner;
+    $("pack-total").textContent = counts.total;
+
+    var tomorrow = addDays(todayDate(), 1);
+    var rangeLabel;
+    if (isWeek) {
+      rangeLabel = "Next 7 Days · " + formatShort(todayDate()) + " – " +
+                   formatShort(addDays(todayDate(), 6));
+    } else if (toISO(day) === toISO(todayDate())) {
+      rangeLabel = "Today · " + formatShort(day);
+    } else if (toISO(day) === toISO(tomorrow)) {
+      rangeLabel = "Tomorrow · " + formatShort(day);
+    } else {
+      rangeLabel = formatFriendly(day);
+    }
+    $("pack-range").textContent = rangeLabel;
+
+    var note;
+    if (isWeek) {
+      note = counts.lunch + " Lunch + " + counts.dinner + " Dinner = " +
+             counts.total + " tiffin" + (counts.total === 1 ? "" : "s") +
+             " over the next 7 days (" + counts.activeRows + " active booking" +
+             (counts.activeRows === 1 ? "" : "s") +
+             (counts.monthly ? ", incl. " + counts.monthly + " monthly" : "") + ").";
+    } else if (state.showAll) {
+      note = "Showing ALL " + state.orders.length + " customers. " +
+             "Packing counts below cover " + formatShort(day) + " only.";
+    } else if (counts.matched === 0) {
+      note = "No customers scheduled for " + formatShort(day) + "." +
+             (state.orders.length > 0
+               ? " (" + state.orders.length + " customer" +
+                 (state.orders.length === 1 ? " has" : "s have") +
+                 " no delivery days on file — use \u201CShow All\u201D.)"
+               : "");
+    } else {
+      note = counts.lunch + " Lunch + " + counts.dinner + " Dinner = " +
+             counts.total + " tiffin" + (counts.total === 1 ? "" : "s") +
+             " to pack on " + formatFriendly(day) +
+             " (" + counts.activeRows + " active of " + counts.matched +
+             " scheduled" +
+             (counts.monthly ? ", " + counts.monthly + " monthly" : "") + ").";
+    }
+    $("filter-note").textContent = note;
+
+    setQuickActive();
+  }
+
+  /* ---------- Rendering: kitchen prep counter (always TODAY) ---------- */
+  function parseAddonQuantities(text) {
+    var out = { roti: 0, rice: 0, sweet: 0, raita: 0, sabji: 0 };
+    var re = /(\d+)\s*x\s*([a-z ]+)/gi;
+    var m;
+    while ((m = re.exec(String(text || ""))) !== null) {
+      var qty = Number(m[1]) || 0;
+      var name = String(m[2] || "").toLowerCase();
+      if (name.indexOf("roti") !== -1) out.roti += qty;
+      else if (name.indexOf("rice") !== -1) out.rice += qty;
+      else if (name.indexOf("sweet") !== -1) out.sweet += qty;
+      else if (name.indexOf("raita") !== -1) out.raita += qty;
+      else if (name.indexOf("sabji") !== -1 || name.indexOf("subji") !== -1) out.sabji += qty;
+    }
+    return out;
+  }
+
+  function renderPrepCounter() {
+    var iso = toISO(todayDate());
+    var medium = 0, large = 0, customers = 0, meals = 0;
+    var addons = { roti: 0, rice: 0, sweet: 0, raita: 0, sabji: 0 };
+
+    state.orders.forEach(function (row) {
+      if (statusOf(row) !== "Active") return;                 // paused customers aren't packed
+      if (skippedOf(row).indexOf(iso) !== -1) return;         // skipped days aren't packed
+      if (!servesOn(row, iso)) return;                        // not scheduled for today
+
+      var m = planMeals(row && row[2]);
+      var count = (m.lunch ? 1 : 0) + (m.dinner ? 1 : 0);
+      if (count === 0) count = 1;
+
+      if (/large/i.test(thaliOf(row))) large += count;
+      else medium += count;
+
+      // Add-ons are per meal, so they scale with the day's meal slots.
+      var a = parseAddonQuantities(addonsOf(row));
+      addons.roti  += a.roti  * count;
+      addons.rice  += a.rice  * count;
+      addons.sweet += a.sweet * count;
+      addons.raita += a.raita * count;
+      addons.sabji += a.sabji * count;
+
+      customers += 1;
+      meals += count;
+    });
+
+    var addonTotal = addons.roti + addons.rice + addons.sweet + addons.raita + addons.sabji;
+
+    var mNode = $("prep-medium"), lNode = $("prep-large"), aNode = $("prep-addons");
+    if (mNode) mNode.textContent = medium;
+    if (lNode) lNode.textContent = large;
+    if (aNode) aNode.textContent = addonTotal;
+
+    var dateNode = $("prep-date");
+    if (dateNode) dateNode.textContent = formatFriendly(todayDate());
+
+    var chips = $("prep-chips");
+    if (chips) {
+      chips.innerHTML = "";
+      var defs = [
+        ["🫓 Extra Rotis", addons.roti],
+        ["🍚 Extra Rice", addons.rice],
+        ["🍬 Sweets", addons.sweet],
+        ["🥣 Raita", addons.raita],
+        ["🍛 Extra Sabji", addons.sabji]
+      ];
+      var any = false;
+      defs.forEach(function (def) {
+        if (def[1] > 0) {
+          any = true;
+          var chip = el("span", "prep-chip");
+          chip.appendChild(document.createTextNode(def[0] + " "));
+          chip.appendChild(el("b", null, String(def[1])));
+          chips.appendChild(chip);
+        }
+      });
+      if (!any) {
+        chips.appendChild(el("span", "prep-chip none", "No extra add-ons today 🎉"));
+      }
+    }
+
+    var total = medium + large;
+    var note = $("prep-note");
+    if (note) {
+      note.textContent = total === 0
+        ? "No tiffins scheduled for today — paused customers, skipped days and non-scheduled orders are all excluded."
+        : "🟡 " + medium + " Medium + 🔴 " + large + " Large = " + total +
+          " thali" + (total === 1 ? "" : "s") + " across " + customers + " customer" +
+          (customers === 1 ? "" : "s") + " (" + meals + " meal" + (meals === 1 ? "" : "s") +
+          " to pack). Add-ons counted per meal.";
+    }
+  }
+
+  function setQuickActive() {
+    var isWeek = state.filterMode === "week";
+    var iso = state.filterDate;
+    var today = toISO(todayDate());
+    var tomorrow = toISO(addDays(todayDate(), 1));
+
+    $("q-today").className = "btn " +
+      (!isWeek && !state.showAll && iso === today ? "btn-primary" : "btn-ghost");
+    $("q-tomorrow").className = "btn " +
+      (!isWeek && !state.showAll && iso === tomorrow ? "btn-primary" : "btn-ghost");
+    $("q-week").className = "btn " + (isWeek ? "btn-primary" : "btn-ghost");
+    $("q-all").className = "btn " + (state.showAll && !isWeek ? "btn-primary" : "btn-ghost");
+  }
+
+  function setFilterDate(iso, mode, showAll) {
+    if (mode !== "week" && !fromISO(iso)) return;
+    state.filterDate = iso;
+    state.filterMode = mode || "day";
+    state.showAll = !!showAll;
+    $("filter-date").value = iso;
+    renderPacking();
+    renderCustomers();
+  }
+
+  function initFilter() {
+    var input = $("filter-date");
+    if (!input) return;
+
+    var today = toISO(todayDate());
+    state.filterDate = today;
+    state.filterMode = "day";
+    input.min = toISO(addDays(todayDate(), -365));
+    input.value = today;
+
+    input.addEventListener("change", function () {
+      if (fromISO(input.value)) setFilterDate(input.value, "day", false);
+    });
+
+    $("q-today").addEventListener("click", function () {
+      setFilterDate(toISO(todayDate()), "day", false);
+    });
+
+    $("q-tomorrow").addEventListener("click", function () {
+      setFilterDate(toISO(addDays(todayDate(), 1)), "day", false);
+    });
+
+    $("q-week").addEventListener("click", function () {
+      if (state.filterMode === "week") {
+        setFilterDate(state.filterDate || toISO(todayDate()), "day", false);
+      } else {
+        setFilterDate(state.filterDate || toISO(todayDate()), "week", false);
+      }
+    });
+
+    $("q-all").addEventListener("click", function () {
+      var turningOn = !(state.showAll && state.filterMode === "day");
+      setFilterDate(state.filterDate || toISO(todayDate()), "day", turningOn);
+    });
+
+    var areaSelect = $("filter-area");
+    if (areaSelect) {
+      areaSelect.addEventListener("change", function () {
+        state.areaFilter = areaSelect.value || "";
+        renderCustomers();
+      });
+    }
+
+    setQuickActive();
+  }
+
+  /* ---------- Rendering: customers ---------- */
+  function metaChip(key, value, cls) {
+    var chip = el("div", "meta-chip");
+    chip.appendChild(el("span", "k", key));
+    chip.appendChild(el("span", "v" + (cls ? " " + cls : ""), value));
+    return chip;
+  }
+
+  function updateAreaNote(shownCount) {
+    var note = $("area-note");
+    if (!note) return;
+    if (!state.areaFilter) {
+      note.hidden = true;
+      note.textContent = "";
+      return;
+    }
+    note.hidden = false;
+    note.textContent = "\u{1F4CD} Route filter: " + areaLabel(state.areaFilter) +
+      " — showing " + shownCount + " customer" + (shownCount === 1 ? "" : "s") + ".";
+  }
+
+  function renderCustomers() {
+    var host = $("customers-list");
+    host.innerHTML = "";
+
+    var isoList = filterDates();
+    var visible = state.showAll
+      ? state.orders
+      : state.orders.filter(function (row) { return servesAny(row, isoList); });
+
+    if (state.areaFilter) {
+      visible = visible.filter(function (row) {
+        return areaKeyOf(areaOf(row)) === state.areaFilter;
+      });
+    }
+    updateAreaNote(visible.length);
+
+    if (state.orders.length === 0) {
+      var empty = el("div", "empty-state");
+      empty.appendChild(el("span", "big", "🌱"));
+      empty.appendChild(el("p", null, "No customers yet."));
+      empty.appendChild(el("p", null, "New tiffin bookings from the public website will show up here."));
+      host.appendChild(empty);
+      return;
+    }
+
+    if (visible.length === 0) {
+      var none = el("div", "empty-state");
+      none.appendChild(el("span", "big", "🔍"));
+
+      if (state.areaFilter) {
+        none.appendChild(el("p", null, "No tiffins for the " +
+          areaLabel(state.areaFilter) + " route" +
+          (state.showAll ? "" : " on " +
+            formatFriendly(fromISO(isoList[0]) || todayDate())) + "."));
+        none.appendChild(el("p", null,
+          "Set \u201CFilter by Area\u201D back to All Areas to see every customer."));
+      } else {
+        none.appendChild(el("p", null, "No tiffins scheduled for " +
+          formatFriendly(fromISO(isoList[0]) || todayDate()) + "."));
+        if (state.showAll) {
+          none.appendChild(el("p", null, "Nobody has delivery days on file yet."));
+        } else {
+          none.appendChild(el("p", null, state.orders.length + " customer" +
+            (state.orders.length === 1 ? " is" : "s are") +
+            " on file, but none are booked for this date."));
+          none.appendChild(el("p", null, "Tap \u201CShow All\u201D to see every customer."));
+        }
+      }
+      host.appendChild(none);
+      return;
+    }
+
+    visible.forEach(function (row) {
+      var name = cell(row, 0) || "Unknown Customer";
+      var phone = cell(row, 1).replace(/\D/g, "");
+      var plan = cell(row, 2) || "\u2014";
+      var status = statusOf(row);
+      var address = cell(row, 4) || "\u2014";
+      var balance = balanceOf(row);
+      var dates = datesOf(row) || "Not scheduled";
+      var isActive = status === "Active";
+      var otype = orderTypeOf(row);
+      var endDate = endDateOf(row);
+      var skipped = skippedOf(row);
+
+      var card = el("article", "customer-card");
+      if (!state.showAll && servesAny(row, isoList)) card.className += " is-today";
+
+      var top = el("div", "customer-top");
+      var identity = el("div");
+      identity.appendChild(el("h3", "customer-name", name));
+      identity.appendChild(el("p", "customer-phone", phone ? "+91 " + phone : "No phone on file"));
+      top.appendChild(identity);
+
+      var badges = el("div", "top-badges");
+      badges.appendChild(el("span", "badge " + (isActive ? "active" : "paused"), status));
+      if (otype === "Monthly") {
+        badges.appendChild(el("span", "badge monthly", "🗓️ Monthly"));
+      } else if (otype === "Daily") {
+        badges.appendChild(el("span", "badge daily", "📅 Day-wise"));
+      }
+      var area = areaOf(row);
+      if (area) {
+        badges.appendChild(el("span", "badge area", "\u{1F4CD} " + area));
+      }
+      top.appendChild(badges);
+      card.appendChild(top);
+
+      var meta = el("div", "customer-meta");
+      meta.appendChild(metaChip("Plan / Meal Slot", plan));
+      meta.appendChild(metaChip("Thali Size", thaliOf(row)));
+      meta.appendChild(metaChip("Add-Ons", addonsOf(row)));
+      meta.appendChild(metaChip("Delivery Dates", dates));
+      if (otype === "Monthly") {
+        meta.appendChild(metaChip("End Date", endDate || "\u2014"));
+        meta.appendChild(metaChip("Skipped Dates",
+          skipped.length ? skipped.join(", ") : "None"));
+      }
+      meta.appendChild(metaChip("Payment Info", paymentOf(row)));
+      meta.appendChild(metaChip("Delivery Address", address));
+      meta.appendChild(metaChip("Balance Due",
+        formatRupees(balance), balance > 0 ? "due" : "paid"));
+      card.appendChild(meta);
+
+      var actions = el("div", "customer-actions");
+
+      if (balance > 0) {
+        var paidBtn = el("button", "btn btn-paid", "✔ Mark Paid");
+        paidBtn.type = "button";
+        paidBtn.addEventListener("click", function () {
+          handleMarkPaid(phone, name, paidBtn);
+        });
+        actions.appendChild(paidBtn);
+      }
+
+      var toggleBtn = el("button", "btn btn-ghost",
+        isActive ? "\u23F8 Pause" : "\u25B6 Resume");
+      toggleBtn.type = "button";
+      toggleBtn.addEventListener("click", function () {
+        handleToggleStatus(phone, name, toggleBtn);
+      });
+      actions.appendChild(toggleBtn);
+
+      var waBtn = el("a", "btn btn-whatsapp", "\u{1F4AC} WhatsApp Reminder");
+      waBtn.href = buildWhatsAppLink(name, plan, addonsOf(row), balance, phone);
+      waBtn.target = "_blank";
+      waBtn.rel = "noopener noreferrer";
+      actions.appendChild(waBtn);
+
+      card.appendChild(actions);
+      host.appendChild(card);
+    });
+  }
+
+  /* ---------- Rendering: tasks ---------- */
+  function renderTasks() {
+    var host = $("tasks-list");
+    host.innerHTML = "";
+
+    if (state.tasks.length === 0) {
+      var empty = el("div", "empty-state");
+      empty.appendChild(el("span", "big", "🎉"));
+      empty.appendChild(el("p", null, "All caught up! No pending tasks right now."));
+      host.appendChild(empty);
+      return;
+    }
+
+    state.tasks.forEach(function (task) {
+      var item = el("div", "task-item");
+      item.appendChild(el("span", "task-dot"));
+      if (Array.isArray(task)) {
+        item.appendChild(el("span", null, task.filter(Boolean).join(" · ")));
+      } else {
+        item.appendChild(el("span", null, task));
+      }
+      host.appendChild(item);
+    });
+  }
+
+  /* ---------- Actions ---------- */
+  // Content-Type: text/plain avoids the CORS preflight OPTIONS request
+  // that Google Apps Script web apps do not answer.
+  function postJson(payload) {
+    return fetch(WEB_APP_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      redirect: "follow"
+    }).then(function (res) {
+      if (!res.ok) throw new Error("Server responded with status " + res.status);
+      return res.text();
+    }).then(function (text) {
+      var body;
+      try { body = JSON.parse(text); }
+      catch (e) { body = { status: "success", message: text }; }
+
+      if (body && body.status === "error") {
+        throw new Error(body.message || "The request could not be completed.");
+      }
+      return body;
+    }).catch(function (err) {
+      throw new Error(err && err.message ? err.message : "network error");
+    });
+  }
+
+  function handleToggleStatus(phone, name, button) {
+    if (!phone) {
+      showAlert($("owner-alert"), "This customer has no phone number on file.", "error");
+      return;
+    }
+    runAction(phone, name, button, { action: "toggleStatus", phone: phone },
+      "Status updated for " + name + ".");
+  }
+
+  function handleMarkPaid(phone, name, button) {
+    if (!phone) {
+      showAlert($("owner-alert"), "This customer has no phone number on file.", "error");
+      return;
+    }
+    runAction(phone, name, button, { action: "markPaid", phone: phone },
+      "Marked " + name + " as Paid!");
+  }
+
+  function runAction(phone, name, button, payload, successMsg) {
+    var originalLabel = button.textContent;
+    button.disabled = true;
+    button.textContent = "Working…";
+    hideAlert($("owner-alert"));
+
+    postJson(payload)
+      .then(function () {
+        showAlert($("owner-alert"), "\u2705 " + successMsg, "success");
+        return refreshData();
+      })
+      .catch(function (err) {
+        showAlert($("owner-alert"), "\u274C Could not update " + name + ": " + err.message, "error");
+      })
+      .then(function () {
+        button.disabled = false;
+        button.textContent = originalLabel;
+      });
+  }
+
+  function buildWhatsAppLink(name, plan, addons, balance, phone) {
+    var lines = [
+      "Hello " + name + ", greetings from Aurora Tiffin Service! 🍛",
+      "",
+      "A gentle reminder regarding your *" + plan + "* tiffin plan."
+    ];
+
+    if (addons && addons !== "None" && addons !== "\u2014") {
+      lines.push("Add-ons on this order: *" + addons + "*.");
+    }
+
+    if (balance > 0) {
+      lines.push("Your pending balance is *" + formatRupees(balance) + "*.");
+      lines.push("You can pay easily via UPI (BharatPe) to:");
+      lines.push("`" + UPI_ID + "`");
+      lines.push("Kindly clear it at your earliest convenience.");
+    } else {
+      lines.push("Your account is fully settled — no dues right now. 🙌");
+    }
+
+    lines.push("");
+    lines.push("Thank you for being a wonderful customer! 🙏");
+
+    var number = phone ? "91" + phone : "";
+    return "https://wa.me/" + number + "?text=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  /* ---------- Copy today's menu for WhatsApp broadcast ---------- */
+  function buildMenuBroadcastText() {
+    var dayName = DOW_LONG[todayDate().getDay()];
+    var row = null;
+
+    for (var i = 0; i < state.menu.length; i++) {
+      var d = state.menu[i] && state.menu[i][0] ? String(state.menu[i][0]).trim() : "";
+      if (d.toLowerCase() === dayName.toLowerCase()) { row = state.menu[i]; break; }
+    }
+    if (!row) return null;
+
+    var lunch  = row[1] ? String(row[1]) : "To be announced";
+    var dinner = row[2] ? String(row[2]) : "To be announced";
+
+    return [
+      "\u{1F35B} *Aurora Tiffin Service \u2014 Today's Menu*",
+      "\u{1F4C5} " + formatFriendly(todayDate()),
+      "",
+      "\u{1F957} *Lunch (12:30 PM \u2013 2:00 PM)*",
+      lunch,
+      "",
+      "\u{1F372} *Dinner (7:30 PM \u2013 9:00 PM)*",
+      dinner,
+      "",
+      "\u2705 100% Fresh Chakki Atta \u00B7 RO Water & Branded Oil",
+      "\u{1F4E6} Hygienic Leak-Proof Packaging",
+      "\u{1F4CD} Fresh, homely tiffins delivered across Lucknow"
+    ].join("\n");
+  }
+
+  function copyTextToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) resolve();
+        else reject(new Error("copy failed"));
+      } catch (e) { reject(e); }
+    });
+  }
+
+  function initBroadcast() {
+    var btn = $("btn-copy-menu");
+    if (!btn) return;
+
+    btn.addEventListener("click", function () {
+      var text = buildMenuBroadcastText();
+      if (!text) {
+        showAlert($("broadcast-alert"),
+          "⚠️ Today's menu hasn't been posted to the Menu sheet yet.", "error");
+        return;
+      }
+
+      var originalLabel = btn.textContent;
+      copyTextToClipboard(text)
+        .then(function () {
+          showAlert($("broadcast-alert"),
+            "✅ Menu copied! Paste it straight into your WhatsApp broadcast or status.", "success");
+        })
+        .catch(function () {
+          showAlert($("broadcast-alert"),
+            "❌ Could not copy automatically — please select and copy the menu manually.", "error");
+        })
+        .then(function () {
+          btn.textContent = originalLabel;
+        });
+
+      btn.textContent = "Copying…";
+    });
+  }
+
+  /* ---------- Orchestration ---------- */
+  function renderAll() {
+    renderSummary();
+    renderPacking();
+    renderPrepCounter();
+    renderCustomers();
+    renderTasks();
+  }
+
+  function refreshData() {
+    return getData()
+      .then(function (raw) {
+        var data = normalize(raw);
+        state.menu = data.menu;
+        state.orders = data.orders;
+        state.summary = data.summary;
+        state.tasks = data.tasks;
+        renderAll();
+      });
+  }
+
+  function bootDashboard() {
+    initFilter();
+    initBroadcast();
+    setLoading(true);
+
+    refreshData()
+      .catch(function (err) {
+        showAlert($("global-alert"),
+          "⚠️ Could not load live data: " +
+          (err && err.message ? err.message : "unknown error") +
+          ". Please check your internet connection and refresh.", "error");
+        renderAll();
+      })
+      .then(function () {
+        setLoading(false);
+      });
+  }
+
+  function init() {
+    initPinGate();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+</body>
+</html>
