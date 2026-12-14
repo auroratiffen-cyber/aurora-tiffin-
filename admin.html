@@ -888,12 +888,44 @@
     return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
   }
 
-  function fromISO(s) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "").trim());
-    if (!m) return null;
-    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-    return isNaN(d.getTime()) ? null : d;
+  // Parse a date value into a Date representing its calendar day in IST.
+  // Accepts clean "YYYY-MM-DD" and full ISO timestamps like
+  // "2026-12-14T18:30:00.000Z" (which is 15 Dec 2026 in IST, NOT 14 Dec).
+  // Never uses toISOString() for display; always resolves to IST calendar date.
+  function parseDateIST(value) {
+    var s = String(value || "").trim();
+    if (!s) return null;
+
+    // Clean YYYY-MM-DD
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if (m) {
+      var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      return isNaN(d.getTime()) ? null : d;
+    }
+
+    // Full ISO timestamp (UTC or with offset) — convert to IST calendar date.
+    // e.g. 2026-12-14T18:30:00.000Z -> IST is +5:30 => 2026-12-15 00:00:00 IST
+    if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
+      var dt = new Date(s);
+      if (isNaN(dt.getTime())) return null;
+      // Shift to IST by adding 330 minutes to the UTC epoch, then read UTC parts
+      // to get the IST calendar day.
+      var istMs = dt.getTime() + (330 * 60 * 1000);
+      var ist = new Date(istMs);
+      return new Date(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate());
+    }
+
+    // Fallback: try native parse, then interpret as IST calendar day.
+    var dt2 = new Date(s);
+    if (!isNaN(dt2.getTime())) {
+      // Use local components only as last resort (already a Date).
+      return new Date(dt2.getFullYear(), dt2.getMonth(), dt2.getDate());
+    }
+    return null;
   }
+
+  // Back-compat alias used throughout the file.
+  function fromISO(s) { return parseDateIST(s); }
 
   function addDays(d, n) {
     var c = new Date(d.getTime());
@@ -901,9 +933,18 @@
     return c;
   }
 
+  // Current IST wall-clock Date (local getters reflect Asia/Kolkata time).
+  function istNow() {
+    return new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+  }
+
   function todayDate() {
-    var n = new Date();
+    var n = istNow();
     return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+
+  function todayISOStr() {
+    return toISO(todayDate());
   }
 
   function formatShort(d) { return d.getDate() + " " + MON_SHORT[d.getMonth()] + " " + d.getFullYear(); }
@@ -911,6 +952,55 @@
   function formatFriendly(d) {
     return DOW_LONG[d.getDay()] + ", " + d.getDate() + " " + MON_LONG[d.getMonth()] +
            " " + d.getFullYear();
+  }
+
+  // Format any single date value (YYYY-MM-DD or full ISO timestamp) to a clean
+  // readable IST date like "15 Dec 2026". Returns "—" for empty/unparseable.
+  function formatDateValue(value) {
+    var d = parseDateIST(value);
+    return d ? formatShort(d) : (String(value || "").trim() || "\u2014");
+  }
+
+  // Clean a Delivery Dates cell for display. Handles:
+  //  - "2026-12-14T18:30:00.000Z, 2026-12-15T18:30:00.000Z"  (Daily, ugly ISO)
+  //  - "2026-12-14, 2026-12-15"                              (Daily, clean)
+  //  - "Starts 2026-12-14T18:30:00.000Z"                     (Monthly, ugly)
+  //  - "Starts 2026-12-14"                                   (Monthly, clean)
+  function formatDeliveryDatesText(raw) {
+    var s = String(raw || "").trim();
+    if (!s) return "Not scheduled";
+
+    // Monthly: "Starts <date>"
+    var starts = /^starts\s+(.+)$/i.exec(s);
+    if (starts) {
+      var sd = parseDateIST(starts[1].trim());
+      return "Starts " + (sd ? formatShort(sd) : starts[1].trim());
+    }
+
+    // Comma/space separated list of dates (possibly ISO timestamps).
+    // Split on commas; also handle ISO timestamps that contain no commas.
+    var parts = s.split(",").map(function (p) { return p.trim(); }).filter(Boolean);
+    if (parts.length === 0) return "Not scheduled";
+
+    var formatted = parts.map(function (p) {
+      var d = parseDateIST(p);
+      return d ? formatShort(d) : p;
+    });
+    // Deduplicate (an ISO timestamp and its clean form might both appear)
+    var seen = {};
+    var uniq = [];
+    formatted.forEach(function (f) {
+      if (!seen[f]) { seen[f] = true; uniq.push(f); }
+    });
+    return uniq.join(", ");
+  }
+
+  function formatSkippedDatesText(skippedArr) {
+    if (!skippedArr || !skippedArr.length) return "None";
+    return skippedArr.map(function (v) {
+      var d = parseDateIST(v);
+      return d ? formatShort(d) : String(v);
+    }).join(", ");
   }
 
   /* ======================================================================
@@ -956,18 +1046,38 @@
     return addr ? "Other" : "";
   }
 
+  // Return skipped dates normalized to clean IST YYYY-MM-DD strings.
   function skippedOf(row) {
     return cell(row, 9).split(",")
       .map(function (s) { return s.trim(); })
-      .filter(Boolean);
+      .filter(Boolean)
+      .map(function (s) {
+        var d = parseDateIST(s);
+        return d ? toISO(d) : s;
+      });
   }
 
   // Column G holds either "2026-12-14, 2026-12-15" (Daily)
-  // or "Starts 2026-12-14" (Monthly).
+  // or "Starts 2026-12-14" (Monthly). May also contain full ISO timestamps.
   function datesOf(row) { return cell(row, 6); }
 
+  // Extract the start date as a clean IST YYYY-MM-DD string.
   function startDateOf(row) {
-    var m = /(\d{4}-\d{2}-\d{2})/.exec(datesOf(row));
+    var raw = datesOf(row);
+    // Try to parse the first date token as an IST date (handles ISO timestamps).
+    var m = /(\d{4}-\d{2}-\d{2}(?:T[^\s,]+)?)/.exec(raw);
+    if (!m) return "";
+    var d = parseDateIST(m[1]);
+    return d ? toISO(d) : m[1].slice(0, 10);
+  }
+
+  // Extract the end date as a clean IST YYYY-MM-DD string.
+  function endDateISOOf(row) {
+    var raw = endDateOf(row);
+    if (!raw) return "";
+    var d = parseDateIST(raw);
+    if (d) return toISO(d);
+    var m = /(\d{4}-\d{2}-\d{2})/.exec(raw);
     return m ? m[1] : "";
   }
 
@@ -979,8 +1089,8 @@
 
     // Monthly: active window from start → end date, minus skipped days.
     if (type === "Monthly") {
-      var start = startDateOf(row);
-      var end = endDateOf(row);
+      var start = startDateOf(row);   // clean IST YYYY-MM-DD
+      var end = endDateISOOf(row);    // clean IST YYYY-MM-DD
       if (!start || !end) return false;
       if (iso < start || iso > end) return false;
       if (skippedOf(row).indexOf(iso) !== -1) return false;
@@ -991,10 +1101,20 @@
     var raw = datesOf(row);
     if (!raw) return false;
 
-    var d = fromISO(iso);
+    var d = parseDateIST(iso);
     if (!d) return true;
+    var isoNorm = toISO(d); // clean YYYY-MM-DD
 
-    var candidates = [iso, toISO(d), formatShort(d), formatLong(d)];
+    // 1) Parse each token as an IST date and compare (handles ISO timestamps
+    //    like 2026-12-14T18:30:00.000Z which is 2026-12-15 in IST).
+    var tokens = raw.split(",").map(function (p) { return p.trim(); }).filter(Boolean);
+    for (var t = 0; t < tokens.length; t++) {
+      var td = parseDateIST(tokens[t]);
+      if (td && toISO(td) === isoNorm) return true;
+    }
+
+    // 2) Fallback: textual match against clean/formatted forms.
+    var candidates = [isoNorm, formatShort(d), formatLong(d)];
     for (var i = 0; i < candidates.length; i++) {
       var esc = String(candidates[i]).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       if (new RegExp("\\b" + esc + "\\b", "i").test(raw)) return true;
@@ -1392,11 +1512,13 @@
       var status = statusOf(row);
       var address = cell(row, 4) || "\u2014";
       var balance = balanceOf(row);
-      var dates = datesOf(row) || "Not scheduled";
+      var datesRaw = datesOf(row);
+      var dates = formatDeliveryDatesText(datesRaw);
       var isActive = status === "Active";
       var otype = orderTypeOf(row);
-      var endDate = endDateOf(row);
-      var skipped = skippedOf(row);
+      var endDateRaw = endDateOf(row);
+      var endDateDisplay = endDateRaw ? formatDateValue(endDateRaw) : "\u2014";
+      var skipped = skippedOf(row); // normalized IST YYYY-MM-DD for logic/display
 
       var card = el("article", "customer-card");
       if (!state.showAll && servesAny(row, isoList)) card.className += " is-today";
@@ -1427,9 +1549,8 @@
       meta.appendChild(metaChip("Add-Ons", addonsOf(row)));
       meta.appendChild(metaChip("Delivery Dates", dates));
       if (otype === "Monthly") {
-        meta.appendChild(metaChip("End Date", endDate || "\u2014"));
-        meta.appendChild(metaChip("Skipped Dates",
-          skipped.length ? skipped.join(", ") : "None"));
+        meta.appendChild(metaChip("End Date", endDateDisplay));
+        meta.appendChild(metaChip("Skipped Dates", formatSkippedDatesText(skipped)));
       }
       meta.appendChild(metaChip("Payment Info", paymentOf(row)));
       meta.appendChild(metaChip("Delivery Address", address));

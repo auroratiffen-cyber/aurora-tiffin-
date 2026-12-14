@@ -1016,14 +1016,14 @@
       <div class="field">
         <span class="sub-label">Meal Slot</span>
         <div class="choice-grid">
-          <label class="choice emerald">
+          <label class="choice emerald" id="slot-label-lunch">
             <input type="checkbox" id="f-lunch" checked />
             <span class="choice-face">
               <span class="choice-name">🥗 Lunch</span>
               <span class="choice-sub">12:30 PM – 2:00 PM</span>
             </span>
           </label>
-          <label class="choice emerald">
+          <label class="choice emerald" id="slot-label-dinner">
             <input type="checkbox" id="f-dinner" checked />
             <span class="choice-face">
               <span class="choice-name">🍲 Dinner</span>
@@ -1032,6 +1032,7 @@
           </label>
         </div>
         <p class="hint">Choose Lunch only, Dinner only, or both.</p>
+        <div id="cutoff-notice" class="alert error" role="status" aria-live="polite" style="margin-top:10px"></div>
       </div>
 
       <!-- DATES -->
@@ -1336,14 +1337,21 @@
   }
 
   // Cutoffs are IST (Asia/Kolkata) regardless of the visitor's own timezone.
+  // Build a Date whose local getters reflect India wall-clock time so we can
+  // read hour/date in IST without ever using toISOString() (which is UTC and
+  // shifts IST dates by -5:30).
   function istNow() {
-    var d = new Date();
-    return new Date(d.getTime() + (d.getTimezoneOffset() + 330) * 60000);
+    return new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
   }
 
   function istToday() {
     var n = istNow();
     return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+
+  // Clean IST YYYY-MM-DD for "today" (local IST components, never UTC).
+  function istTodayStr() {
+    return toISO(istToday());
   }
 
   function formatShort(d) { return d.getDate() + " " + MON_SHORT[d.getMonth()] + " " + d.getFullYear(); }
@@ -1672,22 +1680,100 @@
   }
 
   /* ---------- Cutoff enforcement (IST) ---------- */
+  // Returns which slots are blocked for TODAY given the current IST hour.
+  // hour >= 9  => Lunch blocked (and therefore "Both" impossible)
+  // hour >= 18 => Dinner blocked too (and therefore "Both" impossible)
+  function todayCutoffState() {
+    var hour = istNow().getHours();
+    return {
+      todayStr: istTodayStr(),
+      hour: hour,
+      lunchBlocked: hour >= 9,
+      dinnerBlocked: hour >= 18
+    };
+  }
+
+  function selectionIncludesToday() {
+    var todayStr = istTodayStr();
+    if (orderType() === "Monthly") {
+      var ms = $("f-mstart");
+      return !!(ms && ms.value === todayStr);
+    }
+    var host = $("day-chips");
+    if (!host) return false;
+    var found = false;
+    Array.prototype.forEach.call(host.querySelectorAll("input:checked"), function (inp) {
+      if (inp.value === todayStr) found = true;
+    });
+    return found;
+  }
+
+  function applyCutoffUI() {
+    var notice = $("cutoff-notice");
+    var lunch = $("f-lunch");
+    var dinner = $("f-dinner");
+    var lunchLbl = $("slot-label-lunch");
+    var dinnerLbl = $("slot-label-dinner");
+    if (!lunch || !dinner) return;
+
+    var st = todayCutoffState();
+    var todaySelected = selectionIncludesToday();
+
+    var blockLunch = todaySelected && st.lunchBlocked;
+    var blockDinner = todaySelected && st.dinnerBlocked;
+
+    // Disable/enable and force-uncheck blocked slots.
+    lunch.disabled = !!blockLunch;
+    if (blockLunch) lunch.checked = false;
+    dinner.disabled = !!blockDinner;
+    if (blockDinner) dinner.checked = false;
+
+    if (lunchLbl) lunchLbl.style.opacity = blockLunch ? "0.55" : "";
+    if (dinnerLbl) dinnerLbl.style.opacity = blockDinner ? "0.55" : "";
+
+    // Clear notice
+    if (notice) { notice.className = "alert error"; notice.textContent = ""; notice.style.display = "none"; }
+
+    if (blockDinner) {
+      // Dinner (and Lunch, since >=18 implies >=9) closed for today.
+      if (notice) {
+        notice.style.display = "block";
+        notice.className = "alert error show";
+        notice.textContent = "Today's Dinner booking closed at 6:00 PM. Please book for Tomorrow or a future date.";
+      }
+    } else if (blockLunch) {
+      if (notice) {
+        notice.style.display = "block";
+        notice.className = "alert error show";
+        notice.textContent = "Today's Lunch booking closed at 9:00 AM. Select Dinner (before 6 PM) or Tomorrow.";
+      }
+    }
+  }
+
   function checkCutoff(dates, slots) {
-    var todayISO = toISO(istToday());
+    var todayStr = istTodayStr();
     var hour = istNow().getHours();
 
     for (var i = 0; i < dates.length; i++) {
-      var iso = toISO(dates[i]);
+      var iso = toISO(dates[i]); // clean YYYY-MM-DD (local components)
 
-      if (iso < todayISO) {
+      if (iso < todayStr) {
         return "Past dates cannot be booked. Please pick today or a future date.";
       }
-      if (iso === todayISO) {
-        if (slots.indexOf("Lunch") !== -1 && hour >= 9) {
-          return "Same-day Lunch bookings close at 9:00 AM. Pick Dinner or start tomorrow.";
+      if (iso === todayStr) {
+        // Strict IST cutoffs for TODAY (checked in priority order).
+        // >= 18:00 IST — Dinner and Both are closed for today.
+        if (hour >= 18 && slots.indexOf("Dinner") !== -1) {
+          return "Today's Dinner booking closed at 6:00 PM. Please book for Tomorrow or a future date.";
         }
-        if (slots.indexOf("Dinner") !== -1 && hour >= 18) {
-          return "Same-day Dinner bookings close at 6:00 PM. Start tomorrow.";
+        // >= 09:00 IST — Lunch and Both are closed for today.
+        if (hour >= 9 && slots.indexOf("Lunch") !== -1) {
+          return "Today's Lunch booking closed at 9:00 AM. Select Dinner (before 6 PM) or Tomorrow.";
+        }
+        // >= 18:00 IST with no dinner slot somehow selected but lunch still set
+        // (defensive): lunch is also past cutoff after 18:00.
+        if (hour >= 18 && slots.indexOf("Lunch") !== -1) {
+          return "Today's Lunch booking closed at 9:00 AM. Select Dinner (before 6 PM) or Tomorrow.";
         }
       }
     }
@@ -1707,6 +1793,7 @@
     if (cardM) cardM.className = "thali-card" + (selectedThali() === "Medium" ? " selected" : "");
     if (cardL) cardL.className = "thali-card" + (selectedThali() === "Large" ? " selected" : "");
 
+    applyCutoffUI();
     renderBill();
     renderMonthPreview();
   }
@@ -1716,7 +1803,7 @@
     var startInput = $("f-start");
     var endInput = $("f-end");
     var mstart = $("f-mstart");
-    var todayISO = toISO(istToday());
+    var todayISO = istTodayStr();          // IST YYYY-MM-DD (never toISOString)
     var tomorrow = addDays(istToday(), 1);
 
     if (startInput) {
