@@ -82,6 +82,8 @@
     transition: background .15s ease;
   }
   .btn-lock:hover { background: rgba(255,255,255,.30); }
+  .btn-lock + .btn-lock { margin-left: 8px; }
+  .btn-lock:disabled { opacity: .55; cursor: default; }
 
   /* ---------- Layout ---------- */
   main { max-width: 980px; margin: 0 auto; padding: 0 16px 48px; }
@@ -542,6 +544,7 @@
       </div>
     </div>
     <div class="header-actions">
+      <button class="btn-lock" id="btn-refresh" type="button" title="Re-fetch the live sheet now">↻ Refresh Data</button>
       <button class="btn-lock" id="btn-lock" type="button">🔒 Lock</button>
       · <a class="inline-link" href="index.html" style="color:#fff">View public site</a>
     </div>
@@ -837,7 +840,9 @@
 
   /* ---------- Data fetching ---------- */
   function getData() {
-    return fetch(WEB_APP_URL, { method: "GET", redirect: "follow" })
+    // Cache-busting timestamp: mobile browsers and GitHub Pages must never
+    // serve a stale copy of the live sheet.
+    return fetch(WEB_APP_URL + "?t=" + Date.now(), { method: "GET", redirect: "follow" })
       .then(function (res) {
         if (!res.ok) throw new Error("Server responded with status " + res.status);
         return res.json();
@@ -1534,12 +1539,17 @@
   function runAction(phone, name, button, payload, successMsg) {
     var originalLabel = button.textContent;
     button.disabled = true;
-    button.textContent = "Working…";
+    button.textContent = "Updating...";
     hideAlert($("owner-alert"));
 
     postJson(payload)
-      .then(function () {
-        showAlert($("owner-alert"), "\u2705 " + successMsg, "success");
+      .then(function (res) {
+        // Prefer the backend's own res.message (e.g. "Marked as Paid!");
+        // toggleStatus replies with newStatus instead, so keep our label
+        // as the fallback.
+        var msg = (res && res.message) ? res.message : successMsg;
+        showAlert($("owner-alert"), "\u2705 " + msg, "success");
+        // Re-fetch the live data immediately so the card updates on screen.
         return refreshData();
       })
       .catch(function (err) {
@@ -1680,9 +1690,41 @@
       });
   }
 
+  /* ---------- Manual refresh button (header) ---------- */
+  function initRefreshButton() {
+    var btn = $("btn-refresh");
+    if (!btn) return;
+
+    btn.addEventListener("click", function () {
+      if (btn.disabled) return;
+      var originalLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Refreshing…";
+      hideAlert($("global-alert"));
+
+      refreshData()
+        .then(function () {
+          showAlert($("global-alert"),
+            "\u2705 Data refreshed from the live sheet at " +
+            new Date().toLocaleTimeString("en-IN") + ".", "success");
+        })
+        .catch(function (err) {
+          showAlert($("global-alert"),
+            "\u274C Could not refresh: " +
+            (err && err.message ? err.message : "network error") +
+            ". Please check your internet connection.", "error");
+        })
+        .then(function () {
+          btn.disabled = false;
+          btn.textContent = originalLabel;
+        });
+    });
+  }
+
   function bootDashboard() {
     initFilter();
     initBroadcast();
+    initRefreshButton();
     setLoading(true);
 
     refreshData()
