@@ -204,6 +204,61 @@
   }
   .summary-card .value { font-size: 1.9rem; font-weight: 800; line-height: 1.1; }
 
+  /* ---------- Tiffin box tracker ---------- */
+  .box-tracker {
+    background: linear-gradient(160deg, #FFFDF8, #FFF4E2);
+    border: 2px solid #F0D3A8;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+  .box-tracker-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .box-tracker-head .title { margin: 0; font-size: 1rem; font-weight: 800; color: var(--emerald-dark); }
+  .box-tracker-head .sub { margin: 4px 0 0; font-size: .8rem; color: var(--muted); }
+  .box-owned-wrap { min-width: 180px; }
+  .box-owned-wrap label { display:block; font-size:.78rem; font-weight:700; color:var(--emerald-dark); margin-bottom:6px; }
+  .box-owned-wrap input {
+    width: 100%; padding: 10px 12px; font-size: 1rem; font-weight: 700;
+    border: 1.5px solid #E2D6C2; border-radius: 10px; background: #fff; color: var(--ink);
+  }
+  .box-owned-wrap input:focus { border-color: var(--saffron); outline: none; }
+  .box-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .box-stat {
+    background: var(--white);
+    border: 1px solid var(--cream-deep);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 3px 10px rgba(44,42,38,.05);
+  }
+  .box-stat .k { font-size: .74rem; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin-bottom: 6px; }
+  .box-stat .v { font-size: 1.8rem; font-weight: 800; color: var(--ink); line-height: 1.1; }
+  .box-stat .v.good { color: var(--emerald-dark); }
+  .box-stat .v.warn { color: #B86A12; }
+  .box-stat .v.danger { color: var(--danger); }
+  .box-tracker-actions { margin-top: 12px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .box-tracker-note { font-size: .8rem; color: var(--muted); font-weight: 600; }
+
+  .badge.box { background: #FFF0DC; color: #9A5B00; border: 1px solid #F3D3A4; }
+  .badge.pickup { background: #FBE7E3; color: #B83A1D; border: 1px solid #F0BCB2; }
+  .badge.pickup-ok { background: #E9F6EF; color: var(--emerald-dark); border: 1px solid #BFE3D0; }
+
+  .btn-box {
+    background: #FFF3E0;
+    color: #9A5B00;
+    border: 1.5px solid #F0C98A;
+  }
+  .btn-box:hover { background: #FDE7C2; }
+  .btn-box.pickup { background: #FBEAE6; color: #B83A1D; border-color: #F0BCB2; }
+  .btn-box.pickup:hover { background: #F8DAD3; }
+
   /* ---------- Date filter ---------- */
   .filter-bar {
     background: var(--cream);
@@ -560,6 +615,42 @@
 
     <section class="panel">
 
+      <h2 class="section-title"><span class="emoji">📦</span> Tiffin Box Inventory &amp; Collection Tracker</h2>
+      <p class="section-sub">Track Aurora's steel tiffin boxes — how many are out with customers, available in the kitchen, and waiting for pickup.</p>
+
+      <div class="box-tracker">
+        <div class="box-tracker-head">
+          <div>
+            <p class="title">Box Inventory</p>
+            <p class="sub">Update "Total Boxes Owned" to match your real stock. The count is saved on this device.</p>
+          </div>
+          <div class="box-owned-wrap">
+            <label for="total-boxes-owned">Total Boxes Owned</label>
+            <input type="number" id="total-boxes-owned" min="0" step="1" inputmode="numeric" value="30" />
+          </div>
+        </div>
+
+        <div class="box-stats">
+          <div class="box-stat">
+            <div class="k">Boxes Out With Customers</div>
+            <div class="v warn" id="boxes-out">0</div>
+          </div>
+          <div class="box-stat">
+            <div class="k">Boxes Available in Kitchen</div>
+            <div class="v good" id="boxes-available">0</div>
+          </div>
+          <div class="box-stat">
+            <div class="k">Pending Pickup Requests</div>
+            <div class="v danger" id="boxes-pickup-pending">0</div>
+          </div>
+        </div>
+
+        <div class="box-tracker-actions">
+          <button type="button" class="btn btn-ghost" id="btn-box-filter">📦 Show Box Pickups Only</button>
+          <span class="box-tracker-note" id="box-filter-note">Showing all customers.</span>
+        </div>
+      </div>
+
       <h2 class="section-title"><span class="emoji">🍳</span> Kitchen Prep Counter</h2>
       <p class="section-sub">Today's exact packing breakdown — active orders only, paused customers and skipped days excluded.</p>
 
@@ -734,6 +825,8 @@
     return "All Areas";
   }
 
+  var TOTAL_BOXES_KEY = "aurora_total_boxes_owned";
+
   var state = {
     menu: [],
     orders: [],
@@ -743,6 +836,7 @@
     filterMode: "day",
     areaFilter: "",
     showAll: false,
+    showBoxPickupsOnly: false,
     unlocked: false
   };
 
@@ -1033,6 +1127,22 @@
   function paymentOf(row)   { return cell(row, 11) || "\u2014"; }
   function addonsOf(row)    { return cell(row, 12) || "None"; }
   function balanceOf(row)   { return toNumber(row && row[5]); }
+
+  function boxesHeldOf(row) {
+    var v = toNumber(row && row[15]);
+    if (!isFinite(v) || v < 0) v = 0;
+    return Math.round(v);
+  }
+
+  function pickupStatusOf(row) {
+    var s = cell(row, 16);
+    if (s) return s;
+    return boxesHeldOf(row) > 0 ? "Swap on Next Delivery" : "No Box";
+  }
+
+  function isPickupRequested(row) {
+    return /pickup\s*requested/i.test(pickupStatusOf(row));
+  }
 
   // Delivery area is written by the backend into column N when the booking
   // form sends it; for older rows it is recovered from the address text.
@@ -1432,6 +1542,79 @@
     setQuickActive();
   }
 
+  /* ---------- Tiffin box tracker ---------- */
+  function getTotalBoxesOwned() {
+    try {
+      var v = localStorage.getItem(TOTAL_BOXES_KEY);
+      if (v === null || v === "") return 30;
+      var n = parseInt(v, 10);
+      return isFinite(n) && n >= 0 ? n : 30;
+    } catch (e) { return 30; }
+  }
+
+  function setTotalBoxesOwned(n) {
+    try { localStorage.setItem(TOTAL_BOXES_KEY, String(Math.max(0, Math.round(n)))); } catch (e) {}
+  }
+
+  function renderBoxTracker() {
+    var totalInput = $("total-boxes-owned");
+    var total = getTotalBoxesOwned();
+    if (totalInput && document.activeElement !== totalInput) totalInput.value = String(total);
+    if (totalInput && totalInput.value === "" && document.activeElement !== totalInput) totalInput.value = String(total);
+
+    var out = 0;
+    state.orders.forEach(function (row) { out += boxesHeldOf(row); });
+    var pickupPending = state.orders.filter(function (row) { return isPickupRequested(row); }).length;
+    var available = total - out;
+
+    var outNode = $("boxes-out");
+    var availNode = $("boxes-available");
+    var pendingNode = $("boxes-pickup-pending");
+    if (outNode) outNode.textContent = String(out);
+    if (availNode) {
+      availNode.textContent = String(available);
+      availNode.className = "v " + (available < 0 ? "danger" : (available <= 3 ? "warn" : "good"));
+    }
+    if (pendingNode) pendingNode.textContent = String(pickupPending);
+
+    var btn = $("btn-box-filter");
+    if (btn) {
+      btn.textContent = state.showBoxPickupsOnly ? "📦 Showing Box Pickups Only (Clear)" : "📦 Show Box Pickups Only";
+      btn.className = "btn " + (state.showBoxPickupsOnly ? "btn-primary" : "btn-ghost");
+    }
+    var note = $("box-filter-note");
+    if (note) {
+      note.textContent = state.showBoxPickupsOnly
+        ? "Showing only customers holding a tiffin box or requesting pickup."
+        : "Showing all customers.";
+    }
+  }
+
+  function initBoxTracker() {
+    var totalInput = $("total-boxes-owned");
+    if (totalInput) {
+      totalInput.value = String(getTotalBoxesOwned());
+      var onChange = function () {
+        var raw = totalInput.value;
+        var n = parseInt(raw, 10);
+        if (!isFinite(n) || n < 0) n = 0;
+        setTotalBoxesOwned(n);
+        renderBoxTracker();
+      };
+      totalInput.addEventListener("input", onChange);
+      totalInput.addEventListener("change", onChange);
+    }
+
+    var btn = $("btn-box-filter");
+    if (btn) {
+      btn.addEventListener("click", function () {
+        state.showBoxPickupsOnly = !state.showBoxPickupsOnly;
+        renderBoxTracker();
+        renderCustomers();
+      });
+    }
+  }
+
   /* ---------- Rendering: customers ---------- */
   function metaChip(key, value, cls) {
     var chip = el("div", "meta-chip");
@@ -1467,6 +1650,12 @@
         return areaKeyOf(areaOf(row)) === state.areaFilter;
       });
     }
+
+    if (state.showBoxPickupsOnly) {
+      visible = visible.filter(function (row) {
+        return boxesHeldOf(row) > 0 || isPickupRequested(row);
+      });
+    }
     updateAreaNote(visible.length);
 
     if (state.orders.length === 0) {
@@ -1482,7 +1671,10 @@
       var none = el("div", "empty-state");
       none.appendChild(el("span", "big", "🔍"));
 
-      if (state.areaFilter) {
+      if (state.showBoxPickupsOnly) {
+        none.appendChild(el("p", null, "No customers are currently holding a tiffin box or requesting pickup."));
+        none.appendChild(el("p", null, "Turn off \u201CShow Box Pickups Only\u201D to see all customers."));
+      } else if (state.areaFilter) {
         none.appendChild(el("p", null, "No tiffins for the " +
           areaLabel(state.areaFilter) + " route" +
           (state.showAll ? "" : " on " +
@@ -1540,6 +1732,11 @@
       if (area) {
         badges.appendChild(el("span", "badge area", "\u{1F4CD} " + area));
       }
+      var boxesHeld = boxesHeldOf(row);
+      var pickupStatus = pickupStatusOf(row);
+      badges.appendChild(el("span", "badge box", "📦 Boxes Held: " + boxesHeld));
+      badges.appendChild(el("span", "badge " + (isPickupRequested(row) ? "pickup" : "pickup-ok"),
+        "🚚 Pickup: " + (pickupStatus || (boxesHeld > 0 ? "Swap on Next Delivery" : "No Box"))));
       top.appendChild(badges);
       card.appendChild(top);
 
@@ -1576,6 +1773,20 @@
         handleToggleStatus(phone, name, toggleBtn);
       });
       actions.appendChild(toggleBtn);
+
+      var deliverBtn = el("button", "btn btn-box", "+1 Box Delivered");
+      deliverBtn.type = "button";
+      deliverBtn.addEventListener("click", function () {
+        handleBoxUpdate(phone, name, deliverBtn, "deliver");
+      });
+      actions.appendChild(deliverBtn);
+
+      var pickupBtn = el("button", "btn btn-box pickup", "-1 Box Picked Up");
+      pickupBtn.type = "button";
+      pickupBtn.addEventListener("click", function () {
+        handleBoxUpdate(phone, name, pickupBtn, "pickup");
+      });
+      actions.appendChild(pickupBtn);
 
       var waBtn = el("a", "btn btn-whatsapp", "\u{1F4AC} WhatsApp Reminder");
       waBtn.href = buildWhatsAppLink(name, plan, addonsOf(row), balance, phone);
@@ -1655,6 +1866,17 @@
     }
     runAction(phone, name, button, { action: "markPaid", phone: phone },
       "Marked " + name + " as Paid!");
+  }
+
+  function handleBoxUpdate(phone, name, button, mode) {
+    if (!phone) {
+      showAlert($("owner-alert"), "This customer has no phone number on file.", "error");
+      return;
+    }
+    var label = mode === "deliver"
+      ? "+1 box delivered to " + name + "."
+      : "-1 box picked up from " + name + ".";
+    runAction(phone, name, button, { action: "updateBox", mode: mode, phone: phone }, label);
   }
 
   function runAction(phone, name, button, payload, successMsg) {
@@ -1792,6 +2014,7 @@
 
   /* ---------- Orchestration ---------- */
   function renderAll() {
+    renderBoxTracker();
     renderSummary();
     renderPacking();
     renderPrepCounter();
@@ -1843,6 +2066,7 @@
   }
 
   function bootDashboard() {
+    initBoxTracker();
     initFilter();
     initBroadcast();
     initRefreshButton();

@@ -68,6 +68,30 @@
   header h1 { margin: 0; font-size: 1.35rem; letter-spacing: .3px; font-weight: 700; }
   header .tagline { margin: 6px 0 0; font-size: .85rem; opacity: .92; }
 
+  .schedule-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #FDE7D7;
+    color: #B83A1D;
+    border: 1.5px solid #F2B8A2;
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .2px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.10);
+  }
+  .schedule-badge .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #D6452B;
+    flex: 0 0 auto;
+    box-shadow: 0 0 0 3px rgba(214,69,43,.15);
+  }
+
   /* ---------- Layout ---------- */
   main { max-width: 780px; margin: 0 auto; padding: 0 16px 48px; }
 
@@ -732,6 +756,24 @@
   .week-meal .meal-pill { flex: 0 0 auto; }
   .week-meal p { margin: 0; font-size: .85rem; font-weight: 600; color: var(--ink); line-height: 1.5; }
 
+  .week-card.closed {
+    border-color: #F0BCB2;
+    background: linear-gradient(160deg, #FFF5F2, #FBEAE6);
+  }
+  .week-card.closed .week-day { color: #B83A1D; }
+  .week-closed-note {
+    margin: 6px 0 0;
+    font-size: .88rem;
+    font-weight: 800;
+    color: #B83A1D;
+  }
+  .week-closed-sub {
+    margin: 4px 0 0;
+    font-size: .78rem;
+    color: #A04A3A;
+    font-weight: 600;
+  }
+
   /* ---------- Skip + Check-plan side by side ---------- */
   .dual-grid {
     display: grid;
@@ -798,6 +840,39 @@
   .plan-cell .v { font-size: .87rem; font-weight: 700; color: var(--ink); word-break: break-word; line-height: 1.4; }
   .plan-cell .v.due { color: var(--danger); }
   .plan-cell .v.good { color: var(--emerald-dark); }
+
+  .box-status-wrap {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #FFF8EF;
+    border: 1.5px dashed #E7C89A;
+    border-radius: 10px;
+  }
+  .box-status-title {
+    margin: 0 0 8px;
+    font-size: .8rem;
+    font-weight: 800;
+    color: var(--saffron-dark);
+  }
+  .box-status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 420px) { .box-status-grid { grid-template-columns: 1fr; } }
+
+  .pickup-box {
+    margin-top: 14px;
+    background: #FFFDF8;
+    border: 1.5px solid #EEDCC2;
+    border-radius: 12px;
+    padding: 13px;
+  }
+  .pickup-box h3 {
+    margin: 0 0 4px;
+    font-size: .92rem;
+    color: var(--emerald-dark);
+  }
+  .pickup-box p.sub { margin: 0 0 10px; font-size: .78rem; color: var(--muted); line-height: 1.5; }
+  .pickup-row { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }
+  .pickup-row .field { flex: 1 1 170px; margin-bottom: 0; }
+  .pickup-row .btn { height: 46px; white-space: nowrap; }
 
   /* ---------- WhatsApp order receipt ---------- */
   .wa-receipt {
@@ -883,6 +958,10 @@
       <p class="tagline">Fresh, homely meals delivered across Lucknow 🍛</p>
     </div>
   </div>
+  <div class="schedule-badge" aria-label="Service schedule">
+    <span class="dot" aria-hidden="true"></span>
+    <span>Service Schedule: Monday &ndash; Saturday (Closed on Sundays)</span>
+  </div>
 </header>
 
 <main>
@@ -950,6 +1029,9 @@
 
     <h2 class="section-title"><span class="emoji">📝</span> Book New Tiffin / Subscribe</h2>
     <p class="section-sub">Pick your thali, days and meal slot — we'll start delivering from your first selected day.</p>
+    <div class="skip-note" style="margin-bottom:14px; border-color:#F0BCB2; background:#FBEAE6; color:#B83A1D;">
+      <strong>📅 Service Schedule:</strong> Monday &ndash; Saturday only. We are <strong>closed on Sundays</strong> (weekly kitchen rest day).
+    </div>
 
     <div id="form-alert" class="alert" role="status" aria-live="polite"></div>
 
@@ -1047,16 +1129,18 @@
             <input type="date" id="f-end" name="end" />
           </div>
         </div>
+        <p id="date-sunday-msg" class="hint" style="display:none;color:#C6462F;font-weight:700;margin-top:8px;"></p>
         <span class="sub-label" style="margin-top:12px">Pick Your Delivery Days</span>
         <div class="day-chips" id="day-chips" role="group" aria-label="Select delivery days"></div>
-        <p class="hint">Tap any day you want tiffin delivered. The next 7 days are shown — start with tomorrow.</p>
+        <p class="hint">Tap any day you want tiffin delivered. The next 7 days are shown — start with tomorrow. <strong>Sundays are closed.</strong></p>
       </div>
 
       <div class="field" id="monthly-dates" hidden>
         <label for="f-mstart">Plan Start Date</label>
         <input type="date" id="f-mstart" name="mstart" />
+        <p id="mstart-sunday-msg" class="hint" style="display:none;color:#C6462F;font-weight:700;margin-top:8px;"></p>
         <div class="month-preview" id="month-preview">Choose a start date to see your 30-day plan window.</div>
-        <p class="hint">Your subscription runs <strong>30 days</strong> from the start date. Skip a day before
+        <p class="hint">Your subscription gives you <strong>30 actual delivery days</strong> (Sundays excluded). Skip a day before
           cutoff and the plan automatically extends by <strong>+1 day</strong>.</p>
       </div>
 
@@ -1192,9 +1276,11 @@
               <div class="field">
                 <label for="s-date">Date to Skip</label>
                 <input type="date" id="s-date" />
+                <p id="skip-sunday-msg" class="hint" style="display:none;color:#C6462F;font-weight:700;margin-top:6px;"></p>
               </div>
               <button type="submit" id="skip-btn" class="btn btn-ghost">Skip This Day</button>
             </div>
+            <p class="hint" style="margin-top:8px;">Sundays are closed — no delivery to skip.</p>
           </form>
         </div>
       </div>
@@ -1221,6 +1307,31 @@
           </form>
 
           <div id="check-result" aria-live="polite"></div>
+
+          <div class="pickup-box" id="pickup-box">
+            <h3>📦 Schedule Empty Box Pickup</h3>
+            <p class="sub">Have empty Aurora tiffin boxes at home? Request a pickup (Mon–Sat). Our rider can collect it when delivering in your area or on your preferred date.</p>
+            <div id="pickup-alert" class="alert" role="status" aria-live="polite"></div>
+            <form id="pickup-form" novalidate>
+              <div class="pickup-row">
+                <div class="field">
+                  <label for="p-phone">Registered Phone Number</label>
+                  <div class="phone-wrap">
+                    <span class="phone-code" aria-hidden="true">+91</span>
+                    <input type="tel" id="p-phone" inputmode="numeric" maxlength="10"
+                           placeholder="10-digit mobile number" autocomplete="tel-national" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="p-date">Preferred Pickup Date</label>
+                  <input type="date" id="p-date" />
+                  <p id="pickup-sunday-msg" class="hint" style="display:none;color:#C6462F;font-weight:700;margin-top:6px;"></p>
+                </div>
+                <button type="submit" id="pickup-btn" class="btn btn-ghost">Schedule Pickup</button>
+              </div>
+              <p class="hint" style="margin-top:8px;">Pickup available Monday–Saturday only. Sundays are closed.</p>
+            </form>
+          </div>
         </div>
       </div>
     </div>
@@ -1357,6 +1468,75 @@
   function formatShort(d) { return d.getDate() + " " + MON_SHORT[d.getMonth()] + " " + d.getFullYear(); }
   function formatLong(d)  { return DOW_SHORT[d.getDay()] + ", " + formatShort(d); }
 
+  function isSundayDate(d) { return !!d && d.getDay() === 0; }
+  function isSundayISO(iso) { var d = fromISO(iso); return !!d && isSundayDate(d); }
+
+  function nextNonSunday(d, dir) {
+    var step = dir < 0 ? -1 : 1;
+    var c = new Date(d.getTime());
+    while (c.getDay() === 0) c.setDate(c.getDate() + step);
+    return c;
+  }
+
+  // Returns the next date (including start) that is not a Sunday.
+  function alignToNonSunday(d, dir) {
+    var c = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    if (c.getDay() === 0) c = nextNonSunday(addDays(c, dir < 0 ? -1 : 1), dir);
+    return c;
+  }
+
+  // Count forward from start (inclusive) until we have `count` non-Sunday days.
+  // Returns the end date (the Nth non-Sunday day).
+  function nthNonSundayEnd(start, count) {
+    var d = alignToNonSunday(start, 1);
+    var remaining = Math.max(1, count);
+    while (remaining > 0) {
+      if (d.getDay() !== 0) {
+        remaining--;
+        if (remaining === 0) return d;
+      }
+      d = addDays(d, 1);
+    }
+    return d;
+  }
+
+  // Count non-Sunday days between start and end inclusive.
+  function countNonSundayDays(start, end) {
+    if (!start || !end || end < start) return 0;
+    var n = 0;
+    var cur = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    var last = new Date(end.getFullYear(), end.getMonth(), end.getDate());
+    while (cur <= last) {
+      if (cur.getDay() !== 0) n++;
+      cur = addDays(cur, 1);
+    }
+    return n;
+  }
+
+  function attachSundayGuard(input, messageEl, onValidChange) {
+    if (!input) return;
+    function handle() {
+      var v = input.value;
+      if (!v) { if (messageEl) { messageEl.textContent = ""; messageEl.style.display = "none"; } return; }
+      if (isSundayISO(v)) {
+        var d = fromISO(v);
+        var fixed = alignToNonSunday(d, 1);
+        input.value = toISO(fixed);
+        if (messageEl) {
+          messageEl.textContent = "We are closed on Sundays. Please choose Monday\u2013Saturday.";
+          messageEl.style.display = "block";
+        }
+      } else {
+        if (messageEl) { messageEl.textContent = ""; messageEl.style.display = "none"; }
+      }
+      if (typeof onValidChange === "function") onValidChange();
+    }
+    input.addEventListener("change", handle);
+    input.addEventListener("input", handle);
+    // Run once to normalize any prefilled Sunday.
+    handle();
+  }
+
   /* ---------- Rendering: 7-day weekly menu viewer ---------- */
   function dayIndex(name) {
     var i = WEEK_ORDER.indexOf(String(name || "").trim());
@@ -1367,43 +1547,60 @@
     var host = $("menu-list");
     host.innerHTML = "";
 
-    if (state.menu.length === 0) {
-      var empty = el("div", "empty-state");
-      empty.appendChild(el("span", "big", "🍽️"));
-      empty.appendChild(el("p", null, "The kitchen hasn't posted this week's menu yet."));
-      empty.appendChild(el("p", null, "Check back soon — Aurora cooks fresh every single day!"));
-      host.appendChild(empty);
-      return;
-    }
-
     var todayName = DOW_LONG[istNow().getDay()].toLowerCase();
 
-    var rows = state.menu.slice().sort(function (a, b) {
-      return dayIndex(a && a[0]) - dayIndex(b && b[0]);
+    // Build a lookup from the fetched menu, then ensure all 7 days exist.
+    var byDay = {};
+    (state.menu || []).forEach(function (row) {
+      var name = row && row[0] ? String(row[0]).trim() : "";
+      if (name) byDay[name.toLowerCase()] = row;
     });
+
+    var rows = WEEK_ORDER.map(function (dayName) {
+      var row = byDay[dayName.toLowerCase()];
+      if (row) return row;
+      // If menu not posted yet, still show day shell (Sunday will be overridden below).
+      return [dayName, "To be announced", "To be announced"];
+    });
+
+    var hasAnyMenu = state.menu && state.menu.length > 0;
+    if (!hasAnyMenu) {
+      // Still render the week (so Sunday closed is visible) but add a gentle note on top.
+      var note = el("div", "empty-state");
+      note.style.padding = "14px 16px";
+      note.style.marginBottom = "4px";
+      note.appendChild(el("p", null, "The kitchen hasn't posted this week's full menu yet — check back soon for daily dishes."));
+      host.appendChild(note);
+    }
 
     rows.forEach(function (row) {
       var day    = row && row[0] ? String(row[0]).trim() : "";
       var lunch  = row && row[1] ? String(row[1]) : "To be announced";
       var dinner = row && row[2] ? String(row[2]) : "To be announced";
       var isToday = day.toLowerCase() === todayName;
+      var isSunday = day.toLowerCase() === "sunday";
 
-      var card = el("article", "week-card" + (isToday ? " today" : ""));
+      var card = el("article", "week-card" + (isToday ? " today" : "") + (isSunday ? " closed" : ""));
 
       var head = el("div", "week-head");
       head.appendChild(el("span", "week-day", day || "Menu"));
       if (isToday) head.appendChild(el("span", "today-tag", "Today"));
       card.appendChild(head);
 
-      var lm = el("div", "week-meal");
-      lm.appendChild(el("span", "meal-pill", "🥗 Lunch"));
-      lm.appendChild(el("p", null, lunch));
-      card.appendChild(lm);
+      if (isSunday) {
+        card.appendChild(el("p", "week-closed-note", "Closed — Weekly Kitchen Rest Day"));
+        card.appendChild(el("p", "week-closed-sub", "No Lunch or Dinner deliveries on Sundays. We’ll be back fresh on Monday!"));
+      } else {
+        var lm = el("div", "week-meal");
+        lm.appendChild(el("span", "meal-pill", "🥗 Lunch"));
+        lm.appendChild(el("p", null, lunch));
+        card.appendChild(lm);
 
-      var dm = el("div", "week-meal");
-      dm.appendChild(el("span", "meal-pill dinner", "🍲 Dinner"));
-      dm.appendChild(el("p", null, dinner));
-      card.appendChild(dm);
+        var dm = el("div", "week-meal");
+        dm.appendChild(el("span", "meal-pill dinner", "🍲 Dinner"));
+        dm.appendChild(el("p", null, dinner));
+        card.appendChild(dm);
+      }
 
       host.appendChild(card);
     });
@@ -1448,9 +1645,11 @@
     });
 
     host.innerHTML = "";
+    var firstSelectableSet = false;
     for (var i = 0; i < 7; i++) {
       var d = addDays(start, i);
       var iso = toISO(d);
+      var sunday = d.getDay() === 0;
 
       var label = document.createElement("label");
       label.className = "day-chip";
@@ -1458,16 +1657,39 @@
       var input = document.createElement("input");
       input.type = "checkbox";
       input.value = iso;
-      input.checked = (checked[iso] !== undefined) ? checked[iso] : (i === 0);
+      if (sunday) {
+        input.checked = false;
+        input.disabled = true;
+      } else {
+        if (checked[iso] !== undefined) {
+          input.checked = checked[iso];
+        } else {
+          // Default-check the first non-Sunday day in the window.
+          input.checked = !firstSelectableSet;
+          if (!firstSelectableSet) firstSelectableSet = true;
+        }
+        if (input.checked) firstSelectableSet = true;
+      }
 
       var face = document.createElement("span");
       face.className = "chip-face";
       face.appendChild(el("span", "chip-dow", DOW_SHORT[d.getDay()]));
-      face.appendChild(el("span", "chip-num", String(d.getDate())));
+      face.appendChild(el("span", "chip-num", sunday ? "Closed" : String(d.getDate())));
 
       label.appendChild(input);
       label.appendChild(face);
+      if (sunday) {
+        label.title = "We are closed on Sundays. Please choose Monday\u2013Saturday.";
+        label.setAttribute("aria-label", formatLong(d) + " \u2014 Closed on Sundays");
+      }
       host.appendChild(label);
+    }
+
+    // If nothing ended up checked (e.g. all were Sundays, unlikely over 7 days), pick first non-Sunday.
+    var anyChecked = host.querySelectorAll("input:checked").length > 0;
+    if (!anyChecked) {
+      var first = host.querySelector("input:not(:disabled)");
+      if (first) first.checked = true;
     }
     refresh();
   }
@@ -1674,9 +1896,13 @@
       node.textContent = "Choose a start date to see your 30-day plan window.";
       return;
     }
-    var end = addDays(start, 29);
+    if (isSundayDate(start)) {
+      node.textContent = "We are closed on Sundays. Please choose Monday\u2013Saturday for your plan start date.";
+      return;
+    }
+    var end = nthNonSundayEnd(start, 30); // 30 actual delivery days (start counts as day 1), Sundays skipped
     node.textContent = "🗓️ Your plan runs " + formatLong(start) + " \u2192 " +
-                       formatLong(end) + " (30 days total).";
+                       formatLong(end) + " (30 actual delivery days). Includes 30 actual meals (Sundays excluded).";
   }
 
   /* ---------- Cutoff enforcement (IST) ---------- */
@@ -1804,28 +2030,38 @@
     var endInput = $("f-end");
     var mstart = $("f-mstart");
     var todayISO = istTodayStr();          // IST YYYY-MM-DD (never toISOString)
-    var tomorrow = addDays(istToday(), 1);
+    var tomorrow = alignToNonSunday(addDays(istToday(), 1), 1);
 
     if (startInput) {
       startInput.min = todayISO;
       if (!startInput.value) startInput.value = toISO(tomorrow);
+      else if (isSundayISO(startInput.value)) startInput.value = toISO(alignToNonSunday(fromISO(startInput.value), 1));
       syncEndBounds();
 
-      startInput.addEventListener("change", function () {
+      attachSundayGuard(startInput, $("date-sunday-msg"), function () {
         var s = fromISO(startInput.value) || tomorrow;
         var e = fromISO(endInput.value);
         if (!e || e < s) endInput.value = toISO(s);
+        if (isSundayISO(endInput.value)) endInput.value = toISO(alignToNonSunday(fromISO(endInput.value), 1));
         syncEndBounds();
         buildDayChips();
       });
     }
 
-    if (endInput) endInput.addEventListener("change", refresh);
+    if (endInput) {
+      attachSundayGuard(endInput, $("date-sunday-msg"), function () {
+        syncEndBounds();
+        refresh();
+      });
+    }
 
     if (mstart) {
       mstart.min = todayISO;
       if (!mstart.value) mstart.value = toISO(tomorrow);
-      mstart.addEventListener("change", refresh);
+      else if (isSundayISO(mstart.value)) mstart.value = toISO(alignToNonSunday(fromISO(mstart.value), 1));
+      attachSundayGuard(mstart, $("mstart-sunday-msg"), function () {
+        refresh();
+      });
     }
 
     function syncEndBounds() {
@@ -1834,13 +2070,14 @@
       endInput.value = endInput.value && fromISO(endInput.value) >= s
         ? endInput.value
         : toISO(s);
+      if (isSundayISO(endInput.value)) endInput.value = toISO(alignToNonSunday(fromISO(endInput.value), 1));
     }
   }
 
   /* ---------- Reset ---------- */
   function resetForm(form) {
     form.reset();
-    var tomorrow = addDays(istToday(), 1);
+    var tomorrow = alignToNonSunday(addDays(istToday(), 1), 1);
     $("f-start").value = toISO(tomorrow);
     $("f-end").value = toISO(tomorrow);
     $("f-mstart").value = toISO(tomorrow);
@@ -1887,7 +2124,7 @@
     if (!box || !btn) return;
 
     var datesText = info.type === "Monthly" && info.startDate && info.endDate
-      ? formatLong(info.startDate) + " \u2192 " + formatLong(info.endDate) + " (30 days)"
+      ? formatLong(info.startDate) + " \u2192 " + formatLong(info.endDate) + " (30 actual delivery days, Sundays excluded)"
       : info.dates.map(formatLong).join(", ");
 
     var payText = info.pay === "UPI"
@@ -1968,7 +2205,7 @@
 
       if (type === "Monthly") {
         startDate = fromISO($("f-mstart").value);
-        endDate = startDate ? addDays(startDate, 29) : null;
+        endDate = startDate ? nthNonSundayEnd(startDate, 30) : null;
         dates = startDate ? [startDate] : [];
       } else {
         startDate = fromISO($("f-start").value);
@@ -2001,6 +2238,20 @@
       if (!plan) {
         showAlert($("form-alert"), "Please choose a meal slot — Lunch, Dinner or both.", "error");
         return;
+      }
+
+      if (type === "Monthly") {
+        if (startDate && isSundayDate(startDate)) {
+          showAlert($("form-alert"), "We are closed on Sundays. Please choose Monday\u2013Saturday.", "error");
+          $("f-mstart").focus();
+          return;
+        }
+      } else {
+        var sundayPicked = dates.some(function (d) { return isSundayDate(d); });
+        if (sundayPicked || (startDate && isSundayDate(startDate)) || (endDate && isSundayDate(endDate))) {
+          showAlert($("form-alert"), "We are closed on Sundays. Please choose Monday\u2013Saturday.", "error");
+          return;
+        }
       }
 
       var cutoffError = checkCutoff(dates, slots);
@@ -2132,6 +2383,8 @@
       postJson({ action: "checkSubscription", phone: phone })
         .then(function (body) {
           renderSubscriptions(body);
+          var pp = $("p-phone");
+          if (pp && !pp.value) pp.value = phone;
         })
         .catch(function (err) {
           showAlert($("check-alert"), "❌ " + err.message, "error");
@@ -2248,6 +2501,22 @@
     grid.appendChild(planCell("Payment Status", payValue, payCls));
     card.appendChild(grid);
 
+    // Tiffin box status (from backend: boxesHeld / pickupStatus)
+    var boxesHeldRaw = (sub.boxesHeld !== undefined && sub.boxesHeld !== null) ? sub.boxesHeld
+      : (sub.boxCount !== undefined ? sub.boxCount : (sub.boxes !== undefined ? sub.boxes : 0));
+    var boxesHeld = Number(boxesHeldRaw);
+    if (!isFinite(boxesHeld)) boxesHeld = 0;
+    var pickupStatus = String(sub.pickupStatus || sub.pickup || (boxesHeld > 0 ? "With Customer" : "No Box Pending")).trim();
+    if (!pickupStatus) pickupStatus = boxesHeld > 0 ? "With Customer" : "No Box Pending";
+
+    var boxWrap = el("div", "box-status-wrap");
+    boxWrap.appendChild(el("p", "box-status-title", "📦 Tiffin Box Status"));
+    var boxGrid = el("div", "box-status-grid");
+    boxGrid.appendChild(planCell("Empty Tiffin Boxes With You", String(boxesHeld), boxesHeld > 0 ? "due" : "good"));
+    boxGrid.appendChild(planCell("Pickup Status", pickupStatus, /pickup requested/i.test(pickupStatus) ? "due" : (boxesHeld > 0 ? "" : "good")));
+    boxWrap.appendChild(boxGrid);
+    card.appendChild(boxWrap);
+
     return card;
   }
 
@@ -2258,7 +2527,8 @@
 
     var dateInput = $("s-date");
     dateInput.min = toISO(istToday());
-    dateInput.value = toISO(addDays(istToday(), 1));
+    dateInput.value = toISO(alignToNonSunday(addDays(istToday(), 1), 1));
+    attachSundayGuard(dateInput, $("skip-sunday-msg"));
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -2274,6 +2544,11 @@
       }
       if (!skipDate) {
         showAlert($("skip-alert"), "Please choose the date you want to skip.", "error");
+        dateInput.focus();
+        return;
+      }
+      if (isSundayISO(skipDate)) {
+        showAlert($("skip-alert"), "We are closed on Sundays. Please choose Monday\u2013Saturday.", "error");
         dateInput.focus();
         return;
       }
@@ -2294,6 +2569,62 @@
         .then(function () {
           btn.disabled = false;
           btn.textContent = "Skip This Day";
+        });
+    });
+  }
+
+  /* ---------- Schedule Empty Box Pickup ---------- */
+  function initPickup() {
+    var form = $("pickup-form");
+    if (!form) return;
+
+    var dateInput = $("p-date");
+    if (dateInput) {
+      dateInput.min = toISO(istToday());
+      dateInput.value = toISO(alignToNonSunday(addDays(istToday(), 1), 1));
+      attachSundayGuard(dateInput, $("pickup-sunday-msg"));
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      hideAlert($("pickup-alert"));
+
+      var phone = ($("p-phone").value || "").replace(/\D/g, "");
+      var pickupDate = dateInput ? dateInput.value : "";
+
+      if (phone.length !== 10) {
+        showAlert($("pickup-alert"), "Please enter the 10-digit phone number registered with Aurora.", "error");
+        $("p-phone").focus();
+        return;
+      }
+      if (!pickupDate) {
+        showAlert($("pickup-alert"), "Please choose a preferred pickup date.", "error");
+        if (dateInput) dateInput.focus();
+        return;
+      }
+      if (isSundayISO(pickupDate)) {
+        showAlert($("pickup-alert"), "We are closed on Sundays. Please choose Monday\u2013Saturday.", "error");
+        if (dateInput) dateInput.focus();
+        return;
+      }
+
+      var btn = $("pickup-btn");
+      btn.disabled = true;
+      btn.textContent = "Scheduling…";
+
+      postJson({ action: "updateBox", mode: "requestPickup", phone: phone, pickupDate: pickupDate })
+        .then(function (body) {
+          showAlert($("pickup-alert"),
+            "✅ " + (body && body.message ? body.message : "Pickup request submitted for " + formatLong(fromISO(pickupDate)) + "."),
+            "success");
+          $("p-phone").value = "";
+        })
+        .catch(function (err) {
+          showAlert($("pickup-alert"), "❌ " + err.message, "error");
+        })
+        .then(function () {
+          btn.disabled = false;
+          btn.textContent = "Schedule Pickup";
         });
     });
   }
@@ -2341,6 +2672,7 @@
     initForm();
     initCheckPlan();
     initSkip();
+    initPickup();
     initCopy();
     refresh();
     setLoading(true);
