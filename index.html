@@ -907,6 +907,86 @@
   .btn-wa:hover { background: #1EB757; }
   .btn-wa:active { transform: translateY(1px); }
 
+  /* ---------- Feedback & reviews ---------- */
+  .feedback-box {
+    background: var(--cream);
+    border: 2px dashed var(--saffron);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    margin-top: 8px;
+  }
+  .feedback-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 560px) { .feedback-grid { grid-template-columns: 1fr; } }
+  .feedback-grid .field { margin-bottom: 0; }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .review-card {
+    background: var(--white);
+    border: 1px solid var(--cream-deep);
+    border-left: 5px solid var(--amber);
+    border-radius: 14px;
+    padding: 14px 15px;
+    box-shadow: 0 3px 12px rgba(44,42,38,.07);
+  }
+  .review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .review-name {
+    font-size: .95rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0;
+  }
+  .review-stars {
+    flex: 0 0 auto;
+    font-size: .82rem;
+    font-weight: 800;
+    color: #B86A12;
+    background: #FFF3DC;
+    border: 1px solid #F0D094;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .review-comment {
+    margin: 0;
+    font-size: .87rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .review-date {
+    margin-top: 8px;
+    font-size: .74rem;
+    color: #9A948A;
+    font-weight: 600;
+  }
+  .feedback-thanks {
+    display: none;
+    margin-top: 14px;
+    background: #E4F5EE;
+    border: 1.5px solid #A9DCC9;
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: var(--emerald-dark);
+    font-size: .92rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .feedback-thanks.show { display: block; }
+
   /* ---------- Loader ---------- */
   .loader {
     display: none;
@@ -1336,6 +1416,59 @@
       </div>
     </div>
 
+    <!-- ============ FEEDBACK & REVIEWS ============ -->
+    <h2 class="section-title" style="margin-top:30px;"><span class="emoji">⭐</span> Share Your Feedback &amp; Customer Reviews</h2>
+    <p class="section-sub">Your words help us cook better every day. Rate your Aurora Tiffin experience and help other food lovers in Lucknow!</p>
+
+    <div class="feedback-box">
+      <div id="feedback-alert" class="alert" role="status" aria-live="polite"></div>
+
+      <form id="feedback-form" novalidate>
+        <div class="feedback-grid">
+          <div class="field">
+            <label for="fb-name">Customer Name</label>
+            <input type="text" id="fb-name" placeholder="e.g. Priya Sharma" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="fb-phone">Phone Number <span style="font-weight:500;color:var(--muted)">(optional)</span></label>
+            <div class="phone-wrap">
+              <span class="phone-code" aria-hidden="true">+91</span>
+              <input type="tel" id="fb-phone" inputmode="numeric" maxlength="10"
+                     placeholder="10-digit mobile number" autocomplete="tel-national" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:14px;">
+          <label for="fb-rating">Star Rating</label>
+          <select id="fb-rating" required>
+            <option value="5">5 ⭐ Excellent</option>
+            <option value="4">4 ⭐ Good</option>
+            <option value="3">3 ⭐ Average</option>
+            <option value="2">2 ⭐ Needs Improvement</option>
+            <option value="1">1 ⭐ Poor</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fb-comment">Your Feedback</label>
+          <textarea id="fb-comment" placeholder="How was the roti, dal, sabji &amp; delivery?" required></textarea>
+        </div>
+
+        <button type="submit" id="fb-submit" class="btn btn-primary">💛 Submit Feedback</button>
+      </form>
+
+      <div id="feedback-thanks" class="feedback-thanks" role="status" aria-live="polite">
+        🙏 Thank you so much for your feedback! Your love keeps our kitchen going — we can't wait to serve you again.
+      </div>
+    </div>
+
+    <div id="reviews-wrap" style="margin-top:18px;">
+      <h3 style="margin:0 0 4px;font-size:1rem;color:var(--emerald-dark);">💬 What Our Customers Say</h3>
+      <p class="section-sub" style="margin-bottom:0;">Real reviews from Aurora Tiffin family members in Lucknow.</p>
+      <div id="reviews-list" class="reviews-grid" aria-live="polite"></div>
+    </div>
+
   </section>
 </main>
 
@@ -1353,10 +1486,10 @@
   // Aurora's business WhatsApp number (country code + number, no + or spaces).
   var BUSINESS_WHATSAPP = "917007958028";
 
-  // PUBLIC PAGE: this page only ever holds the menu.
+  // PUBLIC PAGE: this page holds the menu and public customer feedback/reviews.
   // Customer orders, balances and tasks are intentionally NOT fetched, stored
   // or rendered here — that data lives exclusively on the private owner page.
-  var state = { menu: [] };
+  var state = { menu: [], feedback: [] };
 
   /* ---------- Pricing (must match Ultron_Tiffin_Brain) ---------- */
   var PRICING = {
@@ -1416,8 +1549,10 @@
         return res.json();
       })
       .then(function (data) {
-        // Keep ONLY the menu. Everything else the endpoint returns is dropped.
+        // Keep the menu and public feedback. Customer orders/balances/tasks
+        // are never rendered on this public page.
         state.menu = Array.isArray(data && data.menu) ? data.menu : [];
+        state.feedback = Array.isArray(data && data.feedback) ? data.feedback : [];
       });
   }
 
@@ -2667,6 +2802,158 @@
     }
   }
 
+  /* ---------- Feedback & reviews ---------- */
+  function escapeStars(rating) {
+    var n = Number(rating);
+    if (!isFinite(n) || n < 1) n = 0;
+    if (n > 5) n = 5;
+    return n + " \u2B50";
+  }
+
+  function formatFeedbackDate(value) {
+    var s = String(value == null ? "" : value).trim();
+    if (!s) return "";
+    // Handle ISO timestamp or date string
+    var d = new Date(s);
+    if (!isNaN(d.getTime())) {
+      // If it looks like a full ISO timestamp, show as IST-friendly date
+      if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
+        var istMs = d.getTime() + (330 * 60 * 1000);
+        var ist = new Date(istMs);
+        var dd = new Date(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate());
+        return formatShort(dd);
+      }
+      return formatShort(new Date(d.getFullYear(), d.getMonth(), d.getDate()));
+    }
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if (m) {
+      var dd2 = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      if (!isNaN(dd2.getTime())) return formatShort(dd2);
+    }
+    return s;
+  }
+
+  function renderReviews() {
+    var host = $("reviews-list");
+    if (!host) return;
+    host.innerHTML = "";
+
+    var rows = Array.isArray(state.feedback) ? state.feedback.slice() : [];
+    // Each row: [Name, Phone, Rating, Comment, Date]
+    var reviews = rows.map(function (row) {
+      var r = Array.isArray(row) ? row : [];
+      return {
+        name: String(r[0] == null ? "" : r[0]).trim(),
+        phone: String(r[1] == null ? "" : r[1]).trim(),
+        rating: Number(r[2]),
+        comment: String(r[3] == null ? "" : r[3]).trim(),
+        date: r[4]
+      };
+    }).filter(function (r) {
+      return r.name && r.comment && isFinite(r.rating) && r.rating >= 4;
+    });
+
+    // Show newest first (feedback is usually appended chronologically)
+    reviews.reverse();
+    reviews = reviews.slice(0, 12);
+
+    if (reviews.length === 0) {
+      var empty = el("div", "empty-state");
+      empty.style.gridColumn = "1 / -1";
+      empty.appendChild(el("span", "big", "\u{1F31F}"));
+      empty.appendChild(el("p", null, "No reviews yet — be the first to share your experience!"));
+      host.appendChild(empty);
+      return;
+    }
+
+    reviews.forEach(function (r) {
+      var card = el("article", "review-card");
+
+      var top = el("div", "review-top");
+      top.appendChild(el("p", "review-name", r.name));
+      top.appendChild(el("span", "review-stars", escapeStars(r.rating)));
+      card.appendChild(top);
+
+      card.appendChild(el("p", "review-comment", "\u201C" + r.comment + "\u201D"));
+
+      var dateText = formatFeedbackDate(r.date);
+      if (dateText) card.appendChild(el("div", "review-date", "Served with love \u00B7 " + dateText));
+
+      host.appendChild(card);
+    });
+  }
+
+  function initFeedbackForm() {
+    var form = $("feedback-form");
+    if (!form) return;
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      hideAlert($("feedback-alert"));
+      var thanks = $("feedback-thanks");
+      if (thanks) thanks.className = "feedback-thanks";
+
+      var name = ($("fb-name").value || "").trim();
+      var phone = ($("fb-phone").value || "").replace(/\D/g, "");
+      var rating = parseInt($("fb-rating").value, 10);
+      var comment = ($("fb-comment").value || "").trim();
+
+      if (!name) {
+        showAlert($("feedback-alert"), "Please enter your name so we know who to thank.", "error");
+        $("fb-name").focus();
+        return;
+      }
+      if (phone && phone.length !== 10) {
+        showAlert($("feedback-alert"), "If you add a phone number, please enter a valid 10-digit number (or leave it blank).", "error");
+        $("fb-phone").focus();
+        return;
+      }
+      if (!isFinite(rating) || rating < 1 || rating > 5) {
+        showAlert($("feedback-alert"), "Please select a star rating.", "error");
+        $("fb-rating").focus();
+        return;
+      }
+      if (!comment) {
+        showAlert($("feedback-alert"), "Please write a short comment about your meal or delivery.", "error");
+        $("fb-comment").focus();
+        return;
+      }
+
+      var btn = $("fb-submit");
+      btn.disabled = true;
+      btn.textContent = "Submitting\u2026";
+
+      postJson({
+        action: "submitFeedback",
+        name: name,
+        phone: phone,
+        rating: rating,
+        comment: comment
+      })
+        .then(function () {
+          form.reset();
+          $("fb-rating").value = "5";
+          hideAlert($("feedback-alert"));
+          if (thanks) {
+            thanks.className = "feedback-thanks show";
+            if (thanks.scrollIntoView) thanks.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+          // Optimistically show the new review if it's 4+ stars
+          if (rating >= 4) {
+            state.feedback.push([name, phone, String(rating), comment, toISO(istToday())]);
+            renderReviews();
+          }
+        })
+        .catch(function (err) {
+          showAlert($("feedback-alert"), "\u274C Could not submit feedback: " + err.message, "error");
+        })
+        .then(function () {
+          btn.disabled = false;
+          btn.textContent = "\u{1F49B} Submit Feedback";
+        });
+    });
+  }
+
   /* ---------- Orchestration ---------- */
   function init() {
     initForm();
@@ -2674,6 +2961,7 @@
     initSkip();
     initPickup();
     initCopy();
+    initFeedbackForm();
     refresh();
     setLoading(true);
 
@@ -2684,9 +2972,11 @@
           (err && err.message ? err.message : "unknown error") +
           ". Please check your internet connection and refresh.", "error");
         renderMenu();
+        renderReviews();
       })
       .then(function () {
         renderMenu();
+        renderReviews();
         setLoading(false);
       });
   }

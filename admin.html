@@ -391,6 +391,96 @@
   .broadcast-bar p { flex: 1 1 260px; margin: 0; font-size: .86rem; color: var(--muted); font-weight: 600; line-height: 1.5; }
   .broadcast-bar .btn { flex: 0 0 auto; }
 
+  /* ---------- Inactive customers / re-order reminder ---------- */
+  .inactive-card {
+    background: linear-gradient(160deg, #FFFDF8, #FFF4E8);
+    border: 2px solid #F0D3A8;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 8px;
+    box-shadow: var(--shadow);
+  }
+  .inactive-list { display: grid; gap: 10px; }
+  .inactive-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--white);
+    border: 1px solid var(--cream-deep);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .inactive-item.is-done { opacity: .72; }
+  .inactive-left { min-width: 0; flex: 1 1 240px; }
+  .inactive-name { margin: 0; font-size: .98rem; font-weight: 800; color: var(--ink); }
+  .inactive-meta { margin: 4px 0 0; font-size: .8rem; color: var(--muted); line-height: 1.55; }
+  .inactive-meta strong { color: var(--saffron-dark); }
+  .inactive-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-wa-remind {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: #25D366;
+    color: #fff;
+    font-size: .84rem;
+    font-weight: 800;
+    font-family: inherit;
+    border: none;
+    border-radius: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(37,211,102,.22);
+    transition: background .15s ease, transform .08s ease;
+    white-space: nowrap;
+  }
+  .btn-wa-remind:hover { background: #1EB757; }
+  .btn-wa-remind:active { transform: translateY(1px); }
+  .followup-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--emerald-dark);
+    background: var(--cream);
+    border: 1px solid #DCCEB8;
+    padding: 8px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .followup-label input { width: 16px; height: 16px; accent-color: var(--emerald); cursor: pointer; }
+
+  /* ---------- Feedback admin view ---------- */
+  .feedback-admin-list { display: grid; gap: 10px; }
+  .feedback-admin-item {
+    background: var(--cream);
+    border: 1px solid var(--cream-deep);
+    border-left: 5px solid var(--amber);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .feedback-admin-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .feedback-admin-name { font-size: .94rem; font-weight: 800; color: var(--ink); margin: 0; }
+  .feedback-admin-stars {
+    font-size: .76rem; font-weight: 800; color: #B86A12;
+    background: #FFF3DC; border: 1px solid #F0D094;
+    padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .feedback-admin-comment { margin: 0; font-size: .85rem; color: var(--muted); line-height: 1.6; }
+  .feedback-admin-meta { margin-top: 7px; font-size: .74rem; color: #8C867D; font-weight: 600; }
+
   /* ---------- Buttons ---------- */
   .btn {
     display: inline-flex;
@@ -677,6 +767,13 @@
         <p class="prep-note" id="prep-note">Loading…</p>
       </div>
 
+      <h2 class="section-title"><span class="emoji">👋</span> Inactive Customers (2+ Days) — Re-Order Reminder</h2>
+      <p class="section-sub">Customers whose last plan end date was 2 or more days ago. Send a warm comeback reminder on WhatsApp in one tap.</p>
+
+      <div class="inactive-card">
+        <div id="inactive-list" class="inactive-list" aria-live="polite"></div>
+      </div>
+
       <h2 class="section-title"><span class="emoji">📢</span> WhatsApp Broadcast</h2>
       <div class="broadcast-bar">
         <p>Copy today's fresh menu in one tap, then paste it straight into your customer WhatsApp
@@ -763,6 +860,10 @@
       <h2 class="section-title"><span class="emoji">✅</span> Pending Tasks</h2>
       <div id="tasks-list" aria-live="polite"></div>
 
+      <h2 class="section-title"><span class="emoji">⭐</span> Recent Customer Feedback</h2>
+      <p class="section-sub">Latest ratings and comments submitted from the public website.</p>
+      <div id="feedback-admin-list" class="feedback-admin-list" aria-live="polite"></div>
+
     </section>
   </main>
 
@@ -832,6 +933,7 @@
     orders: [],
     summary: {},
     tasks: [],
+    feedback: [],
     filterDate: null,
     filterMode: "day",
     areaFilter: "",
@@ -951,7 +1053,8 @@
       menu: asArray(data.menu),
       orders: asArray(data.orders),
       summary: (data.summary && typeof data.summary === "object") ? data.summary : {},
-      tasks: asArray(data.tasks)
+      tasks: asArray(data.tasks),
+      feedback: asArray(data.feedback)
     };
   }
 
@@ -2012,14 +2115,207 @@
     });
   }
 
+  /* ---------- Inactive customers (2+ days) reminder ---------- */
+  function normalizePhone10(value) {
+    var digits = String(value == null ? "" : value).replace(/\D/g, "");
+    if (digits.length === 10) return digits;
+    if (digits.length > 10) return digits.slice(-10);
+    return digits;
+  }
+
+  function daysSinceISO(iso, today) {
+    var d = fromISO(iso);
+    if (!d || !today) return null;
+    var a = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+    var b = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    return Math.round((a - b) / 86400000);
+  }
+
+  function followedUpKey(phone) {
+    return "aurora_followup_" + toISO(todayDate()) + "_" + phone;
+  }
+
+  function isFollowedUp(phone) {
+    try { return localStorage.getItem(followedUpKey(phone)) === "1"; }
+    catch (e) { return false; }
+  }
+
+  function setFollowedUp(phone, val) {
+    try {
+      var k = followedUpKey(phone);
+      if (val) localStorage.setItem(k, "1");
+      else localStorage.removeItem(k);
+    } catch (e) {}
+  }
+
+  function getInactiveCustomers() {
+    var byPhone = {};
+    state.orders.forEach(function (row) {
+      var phone = normalizePhone10(cell(row, 1));
+      if (phone.length !== 10) return;
+
+      var endISO = endDateISOOf(row); // Column I (index 8), normalized to IST YYYY-MM-DD
+      if (!endISO) return;
+
+      var name = cell(row, 0) || "Customer";
+      var cur = byPhone[phone];
+      if (!cur || endISO > cur.lastEndISO) {
+        byPhone[phone] = { phone: phone, name: name, lastEndISO: endISO };
+      } else if (endISO === cur.lastEndISO && name && cur.name === "Customer") {
+        cur.name = name;
+      }
+    });
+
+    var today = todayDate();
+    var list = [];
+    Object.keys(byPhone).forEach(function (phone) {
+      var item = byPhone[phone];
+      var days = daysSinceISO(item.lastEndISO, today);
+      if (days === null) return;
+      if (days >= 2) {
+        item.daysInactive = days;
+        list.push(item);
+      }
+    });
+
+    list.sort(function (a, b) {
+      if (b.daysInactive !== a.daysInactive) return b.daysInactive - a.daysInactive;
+      return (a.name || "").localeCompare(b.name || "");
+    });
+    return list;
+  }
+
+  function buildComebackWhatsAppLink(item) {
+    var msg = "Hi " + (item.name || "there") +
+      "! We missed serving you at Aurora Tiffin Service over the last " + item.daysInactive +
+      " days 😊 Fresh ghar jaisa khana is ready whenever you need Lunch or Dinner — book anytime here: https://auroratiffen-cyber.github.io/aurora-tiffin-/";
+    return "https://wa.me/91" + item.phone + "?text=" + encodeURIComponent(msg);
+  }
+
+  function renderInactiveCustomers() {
+    var host = $("inactive-list");
+    if (!host) return;
+    host.innerHTML = "";
+
+    var list = getInactiveCustomers();
+    if (list.length === 0) {
+      var empty = el("div", "empty-state");
+      empty.style.padding = "22px 16px";
+      empty.appendChild(el("span", "big", "🌼"));
+      empty.appendChild(el("p", null, "No inactive customers right now."));
+      empty.appendChild(el("p", null, "Everyone who ordered recently is still within 2 days of their last plan end date."));
+      host.appendChild(empty);
+      return;
+    }
+
+    list.forEach(function (item) {
+      var row = el("div", "inactive-item");
+      var done = isFollowedUp(item.phone);
+      if (done) row.className += " is-done";
+
+      var left = el("div", "inactive-left");
+      left.appendChild(el("p", "inactive-name", item.name || "Customer"));
+
+      var meta = el("p", "inactive-meta");
+      meta.appendChild(document.createTextNode("+91 " + item.phone + " \u00B7 Last ended: "));
+      var strongEnd = document.createElement("strong");
+      strongEnd.textContent = formatDateValue(item.lastEndISO);
+      meta.appendChild(strongEnd);
+      meta.appendChild(document.createTextNode(" \u00B7 Inactive for "));
+      var strongDays = document.createElement("strong");
+      strongDays.textContent = item.daysInactive + " day" + (item.daysInactive === 1 ? "" : "s");
+      meta.appendChild(strongDays);
+      left.appendChild(meta);
+      row.appendChild(left);
+
+      var actions = el("div", "inactive-actions");
+
+      var wa = el("a", "btn-wa-remind", "\u{1F4AC} Send Comeback Reminder on WhatsApp");
+      wa.href = buildComebackWhatsAppLink(item);
+      wa.target = "_blank";
+      wa.rel = "noopener noreferrer";
+      actions.appendChild(wa);
+
+      var label = el("label", "followup-label");
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = done;
+      cb.addEventListener("change", function () {
+        setFollowedUp(item.phone, cb.checked);
+        row.className = "inactive-item" + (cb.checked ? " is-done" : "");
+      });
+      label.appendChild(cb);
+      label.appendChild(document.createTextNode("Followed Up"));
+      actions.appendChild(label);
+
+      row.appendChild(actions);
+      host.appendChild(row);
+    });
+  }
+
+  /* ---------- Recent feedback (admin) ---------- */
+  function renderAdminFeedback() {
+    var host = $("feedback-admin-list");
+    if (!host) return;
+    host.innerHTML = "";
+
+    var rows = Array.isArray(state.feedback) ? state.feedback.slice() : [];
+    var items = rows.map(function (row) {
+      var r = Array.isArray(row) ? row : [];
+      return {
+        name: String(r[0] == null ? "" : r[0]).trim(),
+        phone: String(r[1] == null ? "" : r[1]).trim(),
+        rating: Number(r[2]),
+        comment: String(r[3] == null ? "" : r[3]).trim(),
+        date: r[4]
+      };
+    }).filter(function (r) {
+      return r.name || r.comment || isFinite(r.rating);
+    });
+
+    items.reverse();
+    items = items.slice(0, 20);
+
+    if (items.length === 0) {
+      var empty = el("div", "empty-state");
+      empty.appendChild(el("span", "big", "💬"));
+      empty.appendChild(el("p", null, "No customer feedback yet."));
+      empty.appendChild(el("p", null, "New reviews submitted from the public website will appear here."));
+      host.appendChild(empty);
+      return;
+    }
+
+    items.forEach(function (r) {
+      var card = el("div", "feedback-admin-item");
+
+      var top = el("div", "feedback-admin-top");
+      top.appendChild(el("p", "feedback-admin-name", r.name || "Customer"));
+      var ratingText = isFinite(r.rating) && r.rating > 0 ? (r.rating + " \u2B50") : "No rating";
+      top.appendChild(el("span", "feedback-admin-stars", ratingText));
+      card.appendChild(top);
+
+      if (r.comment) card.appendChild(el("p", "feedback-admin-comment", "\u201C" + r.comment + "\u201D"));
+
+      var metaParts = [];
+      if (r.phone) metaParts.push("+91 " + normalizePhone10(r.phone));
+      var d = r.date ? formatDateValue(r.date) : "";
+      if (d && d !== "\u2014") metaParts.push(d);
+      if (metaParts.length) card.appendChild(el("div", "feedback-admin-meta", metaParts.join(" \u00B7 ")));
+
+      host.appendChild(card);
+    });
+  }
+
   /* ---------- Orchestration ---------- */
   function renderAll() {
     renderBoxTracker();
     renderSummary();
     renderPacking();
     renderPrepCounter();
+    renderInactiveCustomers();
     renderCustomers();
     renderTasks();
+    renderAdminFeedback();
   }
 
   function refreshData() {
@@ -2030,6 +2326,7 @@
         state.orders = data.orders;
         state.summary = data.summary;
         state.tasks = data.tasks;
+        state.feedback = data.feedback;
         renderAll();
       });
   }
