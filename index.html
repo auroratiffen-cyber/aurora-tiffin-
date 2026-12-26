@@ -1248,7 +1248,7 @@
             <input type="radio" name="pay" id="pay-upi" value="UPI" checked />
             <span class="choice-face">
               <span class="choice-name">📱 Pay via UPI</span>
-              <span class="choice-sub">BharatPe QR / UPI ID</span>
+              <span class="choice-sub">UPI QR / UPI ID</span>
             </span>
           </label>
           <label class="choice emerald">
@@ -1262,12 +1262,12 @@
 
         <div class="pay-panel" id="upi-panel">
           <div class="qr-wrap">
-            <img src="qr.png" alt="BharatPe UPI QR code for Aditi Arora" />
+            <img src="qr.png?v=2" alt="UPI QR code for YOUR PAYEE NAME" />
             <div class="upi-id-row">
-              <code id="upi-id">BHARATPE2X0Z0A9M4J26344@unitype</code>
-              <button type="button" class="btn-copy" id="btn-copy-upi">Copy</button>
+              <code id="upi-id">YOUR_NEW_UPI_ID@bank</code>
+              <button type="button" class="btn-copy" id="btn-copy-upi">Copy UPI ID</button>
             </div>
-            <p class="payee-line">Pay to <strong>ADITI ARORA</strong> · Aurora Tiffin Service</p>
+            <p class="payee-line">Pay to <strong>YOUR PAYEE NAME</strong> · Aurora Tiffin Service</p>
             <a class="btn-upi" id="btn-upi-pay" href="#">📱 Pay ₹0 via UPI App</a>
             <p class="payee-line" style="margin:0">Works on mobile with GPay / PhonePe / Paytm / BharatPe.</p>
           </div>
@@ -1505,8 +1505,8 @@
     { key: "sabji", label: "Extra Sabji",  price: 20, emoji: "🍛" }
   ];
 
-  var UPI_ID = "BHARATPE2X0Z0A9M4J26344@unitype";
-  var UPI_PAYEE = "ADITI ARORA";
+  var UPI_ID = "YOUR_NEW_UPI_ID@bank";
+  var UPI_PAYEE = "YOUR PAYEE NAME";
 
   var addonQty = { roti: 0, rice: 0, sweet: 0, raita: 0, sabji: 0 };
 
@@ -2774,7 +2774,7 @@
 
       function done(ok) {
         btn.textContent = ok ? "Copied!" : "Copy failed";
-        setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+        setTimeout(function () { btn.textContent = "Copy UPI ID"; }, 1600);
       }
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
