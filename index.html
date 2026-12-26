@@ -594,6 +594,66 @@
 
   .addon-row.on { border-color: var(--emerald); background: #F7FCFA; }
 
+  /* ---------- Gajar ka Halwa winter special ---------- */
+  .halwa-box {
+    margin-top: 14px;
+    background: linear-gradient(180deg, #FFFDF5 0%, #FFFBEB 100%);
+    border: 1.5px solid #D97706;
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 4px 14px rgba(217,119,6,0.08);
+  }
+  .halwa-head { margin-bottom: 12px; }
+  .halwa-badge {
+    display: inline-block;
+    font-size: .66rem;
+    font-weight: 800;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: #7F1D1D;
+    background: linear-gradient(135deg, #FDE68A, #FBBF24);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .halwa-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #7F1D1D;
+    line-height: 1.3;
+  }
+  .halwa-sub {
+    font-size: .78rem;
+    font-weight: 700;
+    color: #92400E;
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+  .halwa-desc {
+    margin: 5px 0 0;
+    font-size: .8rem;
+    color: var(--muted);
+  }
+  .halwa-mode {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 480px) { .halwa-mode { grid-template-columns: 1fr; } }
+  .halwa-qty-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FFFFFF;
+    border: 1.5px solid #F3E2A6;
+    border-radius: 12px;
+    padding: 10px 11px;
+  }
+  .halwa-qty-label { flex: 1; min-width: 0; }
+  .halwa-qty-row .addon-name { display: block; font-size: .92rem; font-weight: 700; color: var(--ink); }
+  .halwa-qty-row .addon-price { display: block; font-size: .74rem; color: var(--muted); font-weight: 600; }
+
   /* ---------- Bill ---------- */
   .bill {
     background: var(--white);
@@ -1369,6 +1429,46 @@
         <span class="sub-label">Extra Add-Ons <span style="font-weight:500;text-transform:none;letter-spacing:0">(per meal)</span></span>
         <div class="addon-list" id="addon-list"></div>
         <p class="hint">Add-ons are charged for <strong>every meal</strong> in your order.</p>
+
+        <div class="halwa-box" id="halwa-box">
+          <div class="halwa-head">
+            <div>
+              <span class="halwa-badge">Winter Special</span>
+              <p class="halwa-title">🥕 Gajar ka Halwa <span class="halwa-sub">(150g Desi Ghee Bowl • Till Jan 1)</span></p>
+              <p class="halwa-desc">Warm, rich &amp; homemade — the perfect winter treat.</p>
+            </div>
+          </div>
+
+          <div class="halwa-mode" role="radiogroup" aria-label="Gajar ka Halwa option">
+            <label class="choice emerald halwa-mode-choice">
+              <input type="radio" name="halwaMode" id="halwa-single" value="single" checked />
+              <span class="choice-face">
+                <span class="choice-name">Single Bowl</span>
+                <span class="choice-sub">₹49 / bowl</span>
+              </span>
+            </label>
+            <label class="choice emerald halwa-mode-choice">
+              <input type="radio" name="halwaMode" id="halwa-week" value="week" />
+              <span class="choice-face">
+                <span class="choice-name">1-Week Pass</span>
+                <span class="choice-sub">₹249 · 6 Delivery Days (Save ₹45!)</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="halwa-qty-row">
+            <div class="halwa-qty-label">
+              <span class="addon-name" id="halwa-qty-name">Gajar ka Halwa (Single Bowl)</span>
+              <span class="addon-price" id="halwa-qty-price">₹49 each</span>
+            </div>
+            <div class="stepper" aria-label="Gajar ka Halwa quantity">
+              <button type="button" id="halwa-minus" aria-label="Decrease Gajar ka Halwa">−</button>
+              <span class="qty" id="halwa-qty">0</span>
+              <button type="button" id="halwa-plus" aria-label="Increase Gajar ka Halwa">+</button>
+            </div>
+          </div>
+          <p class="hint" id="halwa-note" style="margin-top:8px;">Single bowl: charged per meal/day in your order. 1-Week Pass: flat ₹249 for 6 delivery days.</p>
+        </div>
       </div>
 
       <!-- BILL -->
@@ -1649,6 +1749,11 @@
   var UPI_PAYEE = "ADITI ARORA";
 
   var addonQty = { roti: 0, rice: 0, sweet: 0, raita: 0, sabji: 0 };
+
+  var HALWA_SINGLE_PRICE = 49;
+  var HALWA_WEEK_PRICE = 249;
+  var halwaQty = 0;
+  var halwaMode = "single"; // "single" | "week"
 
   /* ---------- Tiny DOM helpers ---------- */
   function $(id) { return document.getElementById(id); }
@@ -2043,6 +2148,80 @@
     refresh();
   }
 
+  /* ---------- Gajar ka Halwa ---------- */
+  function halwaModeValue() {
+    var checked = document.querySelector('input[name="halwaMode"]:checked');
+    return checked ? checked.value : halwaMode;
+  }
+
+  function setHalwaMode(mode) {
+    halwaMode = (mode === "week") ? "week" : "single";
+    var single = $("halwa-single");
+    var week = $("halwa-week");
+    if (single) single.checked = halwaMode === "single";
+    if (week) week.checked = halwaMode === "week";
+    updateHalwaUI();
+    refresh();
+  }
+
+  function setHalwaQty(value) {
+    if (value < 0) value = 0;
+    if (value > 20) value = 20;
+    halwaQty = value;
+    updateHalwaUI();
+    refresh();
+  }
+
+  function updateHalwaUI() {
+    var qtyEl = $("halwa-qty");
+    if (qtyEl) qtyEl.textContent = String(halwaQty);
+    var minus = $("halwa-minus");
+    var plus = $("halwa-plus");
+    if (minus) minus.disabled = (halwaQty === 0);
+    if (plus) plus.disabled = (halwaQty === 20);
+
+    var nameEl = $("halwa-qty-name");
+    var priceEl = $("halwa-qty-price");
+    if (nameEl) nameEl.textContent = halwaMode === "week"
+      ? "Gajar ka Halwa (1-Week Pass)"
+      : "Gajar ka Halwa (Single Bowl)";
+    if (priceEl) priceEl.textContent = halwaMode === "week"
+      ? "₹249 per pass (6 delivery days)"
+      : "₹49 per bowl";
+
+    var box = $("halwa-box");
+    if (box) box.style.borderColor = halwaQty > 0 ? "#166534" : "#D97706";
+  }
+
+  function halwaTotal(meals, activeDays, type) {
+    if (halwaQty <= 0) return 0;
+    if (halwaMode === "week") {
+      return halwaQty * HALWA_WEEK_PRICE; // flat
+    }
+    // single: qtyHalwa * 49 * (orderType === 'Monthly' ? 1 : mealsPerDay * activeDays)
+    var multiplier = (type === "Monthly") ? 1 : (meals * activeDays);
+    return halwaQty * HALWA_SINGLE_PRICE * multiplier;
+  }
+
+  function halwaSummary() {
+    if (halwaQty <= 0) return "";
+    if (halwaMode === "week") return halwaQty + "x Gajar ka Halwa (1-Week Pass)";
+    return halwaQty + "x Gajar ka Halwa (Single Bowl)";
+  }
+
+  function initHalwa() {
+    var minus = $("halwa-minus");
+    var plus = $("halwa-plus");
+    if (minus) minus.addEventListener("click", function () { setHalwaQty(halwaQty - 1); });
+    if (plus) plus.addEventListener("click", function () { setHalwaQty(halwaQty + 1); });
+
+    var radios = document.querySelectorAll('input[name="halwaMode"]');
+    Array.prototype.forEach.call(radios, function (r) {
+      r.addEventListener("change", function () { setHalwaMode(halwaModeValue()); });
+    });
+    updateHalwaUI();
+  }
+
   /* ---------- Pricing ---------- */
   function addonUnitCost() {
     var total = 0;
@@ -2082,10 +2261,13 @@
       addonTotal = unitAddons * meals * days;
     }
 
+    var halwa = halwaTotal(meals, days, type);
+
     return {
       slots: slots, meals: meals, type: type, size: size, rate: rate,
       dates: dates, days: days, unitAddons: unitAddons,
-      base: base, addonTotal: addonTotal, total: base + addonTotal,
+      base: base, addonTotal: addonTotal, halwa: halwa, halwaMode: halwaMode, halwaQty: halwaQty,
+      total: base + addonTotal + halwa,
       ready: meals > 0 && (type === "Monthly" || dates.length > 0)
     };
   }
@@ -2133,6 +2315,17 @@
     r2.appendChild(el("span", "amt", rupees(b.addonTotal)));
     host.appendChild(r2);
 
+    if (b.halwa > 0) {
+      var halwaLabel = (b.halwaMode === "week")
+        ? ("Gajar ka Halwa · 1-Week Pass (" + b.halwaQty + " × ₹249, flat)")
+        : ("Gajar ka Halwa · Single Bowl (" + b.halwaQty + " × ₹49" +
+           (b.type === "Monthly" ? " × 1" : " × " + b.meals + " meal/day × " + b.days + " day" + (b.days > 1 ? "s" : "")) + ")");
+      var rh = el("div", "bill-row");
+      rh.appendChild(el("span", null, halwaLabel));
+      rh.appendChild(el("span", "amt", rupees(b.halwa)));
+      host.appendChild(rh);
+    }
+
     var rt = el("div", "bill-row total");
     rt.appendChild(el("span", null, "Total Bill"));
     rt.appendChild(el("span", "amt", rupees(b.total)));
@@ -2147,7 +2340,13 @@
       perDay = b.days + " delivery day" + (b.days > 1 ? "s" : "") + ": " +
                formatLong(first) + (b.days > 1 ? " \u2192 " + formatLong(last) : "") + ".";
     }
-    note.textContent = perDay + " Add-ons are charged on every meal.";
+    var noteText = perDay + " Add-ons are charged on every meal.";
+    if (b.halwa > 0) {
+      noteText += (b.halwaMode === "week")
+        ? " Gajar ka Halwa 1-Week Pass is charged as a flat amount."
+        : " Gajar ka Halwa (Single Bowl) is charged per meal/day in your order.";
+    }
+    note.textContent = noteText;
 
     updateUpiButton(b.total);
   }
@@ -2359,6 +2558,13 @@
     $("f-utr").value = "";
 
     ADDONS.forEach(function (a) { setAddon(a.key, 0); });
+    halwaQty = 0;
+    halwaMode = "single";
+    var hs = $("halwa-single");
+    if (hs) hs.checked = true;
+    var hw = $("halwa-week");
+    if (hw) hw.checked = false;
+    updateHalwaUI();
 
     buildDayChips();
     refresh();
@@ -2419,6 +2625,10 @@
       "\u{1F4B0} Total: " + rupees(info.total),
       "\u{1F4B3} Payment: " + payText
     ];
+    if (info.halwaQty > 0) {
+      lines.push("\u{1F955} Gajar ka Halwa: " + info.halwaQty + " x " +
+        (info.halwaMode === "week" ? "1-Week Pass (6 Delivery Days, ₹249)" : "Single Bowl (₹49)"));
+    }
     if (info.referral) lines.push("\u{1F381} Referred by friend: " + info.referral);
     lines.push("", "Please confirm, thank you! \u{1F64F}");
 
@@ -2435,6 +2645,7 @@
 
     initDatePickers();
     buildAddons();
+    initHalwa();
     buildDayChips();
 
     var dayHost = $("day-chips");
@@ -2589,7 +2800,9 @@
           rice:  addonQty.rice,
           sweet: addonQty.sweet,
           raita: addonQty.raita,
-          sabji: addonQty.sabji
+          sabji: addonQty.sabji,
+          halwa: halwaQty,
+          halwaMode: halwaMode
         }
       };
 
@@ -2619,7 +2832,9 @@
             total: bill.total,
             pay: pay,
             utr: utr,
-            referral: referral
+            referral: referral,
+            halwaQty: halwaQty,
+            halwaMode: halwaMode
           });
           resetForm(form);
         })
