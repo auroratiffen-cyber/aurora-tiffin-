@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#7F1D1D" />
 <meta name="robots" content="noindex, nofollow" />
-<title>Owner Dashboard · Aurora Tiffin Service</title>
+<title>Owner Dashboard Â· Aurora Tiffin Service</title>
 <link rel="icon" href="logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -382,7 +382,8 @@
   .prep-title { margin: 0; font-size: .95rem; font-weight: 800; color: var(--emerald-dark); }
   .prep-date { font-size: .8rem; font-weight: 700; color: var(--muted); }
 
-  .prep-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .prep-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  @media (max-width: 900px) { .prep-tiles { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 560px) { .prep-tiles { grid-template-columns: 1fr; } }
 
   .prep-tile {
@@ -703,7 +704,7 @@
 <!-- ============ PIN GATE ============ -->
 <div id="pin-gate" role="dialog" aria-modal="true" aria-labelledby="pin-title">
   <div class="pin-card">
-    <div class="lock-emoji" aria-hidden="true">🔐</div>
+    <div class="lock-emoji" aria-hidden="true">ðŸ”</div>
     <h2 id="pin-title">Owner Access Only</h2>
     <p>Enter your 4-digit PIN to open the Aurora Tiffin owner dashboard.</p>
     <input class="pin-input" id="pin-input" type="password" inputmode="numeric"
@@ -724,13 +725,13 @@
       </div>
       <div class="brand-text">
         <h1>Owner Dashboard</h1>
-        <p class="tagline">Aurora Tiffin Service • Lucknow</p>
+        <p class="tagline">Aurora Tiffin Service â€¢ Lucknow</p>
       </div>
     </div>
     <div class="header-actions">
-      <button class="btn-lock" id="btn-refresh" type="button" title="Re-fetch the live sheet now">↻ Refresh Data</button>
-      <button class="btn-lock" id="btn-lock" type="button">🔒 Lock</button>
-      <span style="opacity:.7;margin:0 6px;">·</span>
+      <button class="btn-lock" id="btn-refresh" type="button" title="Re-fetch the live sheet now">â†» Refresh Data</button>
+      <button class="btn-lock" id="btn-lock" type="button">ðŸ”’ Lock</button>
+      <span style="opacity:.7;margin:0 6px;">Â·</span>
       <a class="inline-link" href="index.html" style="color:#FDE68A;">View public site</a>
     </div>
   </header>
@@ -740,13 +741,13 @@
 
     <div class="loader" id="loader">
       <div class="spinner" aria-hidden="true"></div>
-      <span>Fetching live data…</span>
+      <span>Fetching live dataâ€¦</span>
     </div>
 
     <section class="panel">
 
-      <h2 class="section-title"><span class="emoji">📦</span> Tiffin Box Inventory &amp; Collection Tracker</h2>
-      <p class="section-sub">Track Aurora's steel tiffin boxes — how many are out with customers, available in the kitchen, and waiting for pickup.</p>
+      <h2 class="section-title"><span class="emoji">ðŸ“¦</span> Tiffin Box Inventory &amp; Collection Tracker</h2>
+      <p class="section-sub">Track Aurora's steel tiffin boxes â€” how many are out with customers, available in the kitchen, and waiting for pickup.</p>
 
       <div class="box-tracker">
         <div class="box-tracker-head">
@@ -776,27 +777,31 @@
         </div>
 
         <div class="box-tracker-actions">
-          <button type="button" class="btn btn-ghost" id="btn-box-filter">📦 Show Box Pickups Only</button>
+          <button type="button" class="btn btn-ghost" id="btn-box-filter">ðŸ“¦ Show Box Pickups Only</button>
           <span class="box-tracker-note" id="box-filter-note">Showing all customers.</span>
         </div>
       </div>
 
-      <h2 class="section-title"><span class="emoji">🍳</span> Kitchen Prep Counter</h2>
-      <p class="section-sub">Today's exact packing breakdown — active orders only, paused customers and skipped days excluded.</p>
+      <h2 class="section-title"><span class="emoji">ðŸ³</span> Kitchen Prep Counter</h2>
+      <p class="section-sub">Today's exact packing breakdown â€” active orders only, paused customers and skipped days excluded.</p>
 
       <div class="prep-card">
         <div class="prep-head">
           <p class="prep-title">Packing for today</p>
           <span class="prep-date" id="prep-date">—</span>
         </div>
-        <div class="prep-tiles">
+        <div class="prep-tiles" style="grid-template-columns: repeat(4, 1fr);">
           <div class="prep-tile medium">
-            <div class="label">🟡 Medium Thalis</div>
-            <div class="value" id="prep-medium">0</div>
+            <div class="label">Regular Thalis <span style="opacity:.82;font-size:.65rem">(incl. Medium)</span></div>
+            <div class="value" id="prep-regular">0</div>
           </div>
           <div class="prep-tile large">
-            <div class="label">🔴 Large Thalis</div>
-            <div class="value" id="prep-large">0</div>
+            <div class="label">Deluxe Thalis <span style="opacity:.82;font-size:.65rem">(incl. Large)</span></div>
+            <div class="value" id="prep-deluxe">0</div>
+          </div>
+          <div class="prep-tile" style="background: linear-gradient(135deg, #C2410C, #9A3412);">
+            <div class="label">Rajma / Chole Combos</div>
+            <div class="value" id="prep-combos">0</div>
           </div>
           <div class="prep-tile addons">
             <div class="label">Combined Extra Add-Ons</div>
@@ -807,22 +812,22 @@
         <p class="prep-note" id="prep-note">Loading…</p>
       </div>
 
-      <h2 class="section-title"><span class="emoji">👋</span> Inactive Customers (2+ Days) — Re-Order Reminder</h2>
+      <h2 class="section-title"><span class="emoji">ðŸ‘‹</span> Inactive Customers (2+ Days) â€” Re-Order Reminder</h2>
       <p class="section-sub">Customers whose last plan end date was 2 or more days ago. Send a warm comeback reminder on WhatsApp in one tap.</p>
 
       <div class="inactive-card">
         <div id="inactive-list" class="inactive-list" aria-live="polite"></div>
       </div>
 
-      <h2 class="section-title"><span class="emoji">📢</span> WhatsApp Broadcast</h2>
+      <h2 class="section-title"><span class="emoji">ðŸ“¢</span> WhatsApp Broadcast</h2>
       <div class="broadcast-bar">
         <p>Copy today's fresh menu in one tap, then paste it straight into your customer WhatsApp
           broadcasts, groups or status.</p>
-        <button type="button" class="btn btn-whatsapp" id="btn-copy-menu">📋 Copy Today's Menu for WhatsApp Broadcast</button>
+        <button type="button" class="btn btn-whatsapp" id="btn-copy-menu">ðŸ“‹ Copy Today's Menu for WhatsApp Broadcast</button>
       </div>
       <div id="broadcast-alert" class="alert" role="status" aria-live="polite"></div>
 
-      <h2 class="section-title"><span class="emoji">📅</span> Pack for a Day</h2>
+      <h2 class="section-title"><span class="emoji">ðŸ“…</span> Pack for a Day</h2>
       <p class="section-sub">Pick any date to see exactly how many Lunch &amp; Dinner tiffins to pack.
         Monthly subscribers count every day of their plan minus skipped days.</p>
 
@@ -860,47 +865,47 @@
           <div class="pack-card lunch">
             <div class="label">Lunch to Pack</div>
             <div class="value" id="pack-lunch">0</div>
-            <div class="sub">12:30 PM – 2:00 PM</div>
+            <div class="sub">12:30 PM â€“ 2:00 PM</div>
           </div>
           <div class="pack-card dinner">
             <div class="label">Dinner to Pack</div>
             <div class="value" id="pack-dinner">0</div>
-            <div class="sub">7:30 PM – 9:00 PM</div>
+            <div class="sub">7:30 PM â€“ 9:00 PM</div>
           </div>
           <div class="pack-card total">
             <div class="label">Total Tiffins</div>
             <div class="value" id="pack-total">0</div>
-            <div class="sub" id="pack-range">—</div>
+            <div class="sub" id="pack-range">â€”</div>
           </div>
         </div>
 
-        <p class="filter-note" id="filter-note">Loading…</p>
+        <p class="filter-note" id="filter-note">Loadingâ€¦</p>
       </div>
 
-      <h2 class="section-title"><span class="emoji">📈</span> Business Summary</h2>
+      <h2 class="section-title"><span class="emoji">ðŸ“ˆ</span> Business Summary</h2>
       <div class="summary-grid">
         <div class="summary-card green">
           <div class="label">Active Tiffins to Pack</div>
-          <div class="value" id="sum-active">–</div>
+          <div class="value" id="sum-active">â€“</div>
         </div>
         <div class="summary-card orange">
           <div class="label">Total Pending Balance</div>
-          <div class="value" id="sum-balance">–</div>
+          <div class="value" id="sum-balance">â€“</div>
         </div>
         <div class="summary-card amber">
           <div class="label">Pending Tasks</div>
-          <div class="value" id="sum-tasks">–</div>
+          <div class="value" id="sum-tasks">â€“</div>
         </div>
       </div>
 
-      <h2 class="section-title"><span class="emoji">👥</span> All Customers</h2>
+      <h2 class="section-title"><span class="emoji">ðŸ‘¥</span> All Customers</h2>
       <div id="owner-alert" class="alert" role="status" aria-live="polite"></div>
       <div id="customers-list" aria-live="polite"></div>
 
-      <h2 class="section-title"><span class="emoji">✅</span> Pending Tasks</h2>
+      <h2 class="section-title"><span class="emoji">âœ…</span> Pending Tasks</h2>
       <div id="tasks-list" aria-live="polite"></div>
 
-      <h2 class="section-title"><span class="emoji">⭐</span> Recent Customer Feedback</h2>
+      <h2 class="section-title"><span class="emoji">â­</span> Recent Customer Feedback</h2>
       <p class="section-sub">Latest ratings and comments submitted from the public website.</p>
       <div id="feedback-admin-list" class="feedback-admin-list" aria-live="polite"></div>
 
@@ -908,8 +913,8 @@
   </main>
 
   <footer class="site-footer">
-    <strong>Aurora Tiffin Service</strong> · Owner Dashboard · Lucknow<br />
-    <a class="inline-link" href="index.html">← Back to public website</a>
+    <strong>Aurora Tiffin Service</strong> Â· Owner Dashboard Â· Lucknow<br />
+    <a class="inline-link" href="index.html">â† Back to public website</a>
   </footer>
 </div>
 
@@ -918,7 +923,7 @@
   "use strict";
 
   /* ======================================================================
-     🔑 OWNER PIN — change this string to any 4 digits you like.
+     ðŸ”‘ OWNER PIN â€” change this string to any 4 digits you like.
      (It is the FIRST line of the script so it is easy to find and edit.)
      ====================================================================== */
   var OWNER_PIN = "2580";
@@ -1140,7 +1145,7 @@
       return isNaN(d.getTime()) ? null : d;
     }
 
-    // Full ISO timestamp (UTC or with offset) — convert to IST calendar date.
+    // Full ISO timestamp (UTC or with offset) â€” convert to IST calendar date.
     // e.g. 2026-12-14T18:30:00.000Z -> IST is +5:30 => 2026-12-15 00:00:00 IST
     if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
       var dt = new Date(s);
@@ -1192,7 +1197,7 @@
   }
 
   // Format any single date value (YYYY-MM-DD or full ISO timestamp) to a clean
-  // readable IST date like "15 Dec 2026". Returns "—" for empty/unparseable.
+  // readable IST date like "15 Dec 2026". Returns "â€”" for empty/unparseable.
   function formatDateValue(value) {
     var d = parseDateIST(value);
     return d ? formatShort(d) : (String(value || "").trim() || "\u2014");
@@ -1241,7 +1246,7 @@
   }
 
   /* ======================================================================
-     ORDER ROW SCHEMA (Ultron_Tiffin_Manager → Orders tab, A1:M1)
+     ORDER ROW SCHEMA (Ultron_Tiffin_Manager â†’ Orders tab, A1:M1)
      0  Customer Name      7  Order Type
      1  Phone              8  End Date
      2  Plan               9  Skipped Dates
@@ -1340,7 +1345,7 @@
 
     var type = orderTypeOf(row);
 
-    // Monthly: active window from start → end date, minus skipped days.
+    // Monthly: active window from start â†’ end date, minus skipped days.
     if (type === "Monthly") {
       var start = startDateOf(row);   // clean IST YYYY-MM-DD
       var end = endDateISOOf(row);    // clean IST YYYY-MM-DD
@@ -1481,12 +1486,12 @@
     var tomorrow = addDays(todayDate(), 1);
     var rangeLabel;
     if (isWeek) {
-      rangeLabel = "Next 7 Days · " + formatShort(todayDate()) + " – " +
+      rangeLabel = "Next 7 Days Â· " + formatShort(todayDate()) + " â€“ " +
                    formatShort(addDays(todayDate(), 6));
     } else if (toISO(day) === toISO(todayDate())) {
-      rangeLabel = "Today · " + formatShort(day);
+      rangeLabel = "Today Â· " + formatShort(day);
     } else if (toISO(day) === toISO(tomorrow)) {
-      rangeLabel = "Tomorrow · " + formatShort(day);
+      rangeLabel = "Tomorrow Â· " + formatShort(day);
     } else {
       rangeLabel = formatFriendly(day);
     }
@@ -1507,7 +1512,7 @@
              (state.orders.length > 0
                ? " (" + state.orders.length + " customer" +
                  (state.orders.length === 1 ? " has" : "s have") +
-                 " no delivery days on file — use \u201CShow All\u201D.)"
+                 " no delivery days on file â€” use \u201CShow All\u201D.)"
                : "");
     } else {
       note = counts.lunch + " Lunch + " + counts.dinner + " Dinner = " +
@@ -1541,7 +1546,7 @@
 
   function renderPrepCounter() {
     var iso = toISO(todayDate());
-    var medium = 0, large = 0, customers = 0, meals = 0;
+    var regular = 0, deluxe = 0, rajmaCombo = 0, choleCombo = 0, customers = 0, meals = 0;
     var addons = { roti: 0, rice: 0, sweet: 0, raita: 0, sabji: 0 };
 
     state.orders.forEach(function (row) {
@@ -1553,8 +1558,21 @@
       var count = (m.lunch ? 1 : 0) + (m.dinner ? 1 : 0);
       if (count === 0) count = 1;
 
-      if (/large/i.test(thaliOf(row))) large += count;
-      else medium += count;
+      var t = String(thaliOf(row) || "").toLowerCase();
+      if (t.indexOf("rajma") !== -1 && t.indexOf("combo") !== -1) {
+        rajmaCombo += count;
+      } else if (t.indexOf("chole") !== -1 && t.indexOf("combo") !== -1) {
+        choleCombo += count;
+      } else if (t.indexOf("deluxe") !== -1 || t.indexOf("large") !== -1) {
+        deluxe += count;
+      } else if (t.indexOf("regular") !== -1 || t.indexOf("medium") !== -1) {
+        regular += count;
+      } else if (t.indexOf("combo") !== -1) {
+        // Unknown combo - count toward combo total as rajma bucket for visibility? no, just track separately
+        rajmaCombo += count; // fallback: show in combos total
+      } else {
+        regular += count; // legacy/default fallback
+      }
 
       // Add-ons are per meal, so they scale with the day's meal slots.
       var a = parseAddonQuantities(addonsOf(row));
@@ -1569,11 +1587,17 @@
     });
 
     var addonTotal = addons.roti + addons.rice + addons.sweet + addons.raita + addons.sabji;
+    var comboTotal = rajmaCombo + choleCombo;
 
-    var mNode = $("prep-medium"), lNode = $("prep-large"), aNode = $("prep-addons");
-    if (mNode) mNode.textContent = medium;
-    if (lNode) lNode.textContent = large;
+    var rNode = $("prep-regular"), dNode = $("prep-deluxe"), cNode = $("prep-combos"), aNode = $("prep-addons");
+    // Backward compat if old IDs exist
+    var mNode = $("prep-medium"), lNode = $("prep-large");
+    if (rNode) rNode.textContent = regular;
+    if (dNode) dNode.textContent = deluxe;
+    if (cNode) cNode.textContent = comboTotal;
     if (aNode) aNode.textContent = addonTotal;
+    if (mNode) mNode.textContent = regular;
+    if (lNode) lNode.textContent = deluxe;
 
     var dateNode = $("prep-date");
     if (dateNode) dateNode.textContent = formatFriendly(todayDate());
@@ -1582,12 +1606,14 @@
     if (chips) {
       chips.innerHTML = "";
       var defs = [
-        ["🫓 Extra Rotis", addons.roti],
-        ["🍚 Extra Rice", addons.rice],
-        ["🍬 Sweets", addons.sweet],
-        ["🥣 Raita", addons.raita],
-        ["🍛 Extra Sabji", addons.sabji]
+        ["Extra Rotis", addons.roti],
+        ["Extra Rice", addons.rice],
+        ["Sweets", addons.sweet],
+        ["Raita", addons.raita],
+        ["Extra Sabji", addons.sabji]
       ];
+      if (rajmaCombo > 0) defs.unshift(["Rajma Chawal Combos", rajmaCombo]);
+      if (choleCombo > 0) defs.unshift(["Chole Chawal Combos", choleCombo]);
       var any = false;
       defs.forEach(function (def) {
         if (def[1] > 0) {
@@ -1599,22 +1625,21 @@
         }
       });
       if (!any) {
-        chips.appendChild(el("span", "prep-chip none", "No extra add-ons today 🎉"));
+        chips.appendChild(el("span", "prep-chip none", "No extra add-ons today"));
       }
     }
 
-    var total = medium + large;
+    var total = regular + deluxe + comboTotal;
     var note = $("prep-note");
     if (note) {
       note.textContent = total === 0
         ? "No tiffins scheduled for today — paused customers, skipped days and non-scheduled orders are all excluded."
-        : "🟡 " + medium + " Medium + 🔴 " + large + " Large = " + total +
-          " thali" + (total === 1 ? "" : "s") + " across " + customers + " customer" +
+        : "Regular/Medium: " + regular + " + Deluxe/Large: " + deluxe + " + Combos: " + comboTotal +
+          " = " + total + " order" + (total === 1 ? "" : "s") + " across " + customers + " customer" +
           (customers === 1 ? "" : "s") + " (" + meals + " meal" + (meals === 1 ? "" : "s") +
           " to pack). Add-ons counted per meal.";
     }
   }
-
   function setQuickActive() {
     var isWeek = state.filterMode === "week";
     var iso = state.filterDate;
@@ -1722,7 +1747,7 @@
 
     var btn = $("btn-box-filter");
     if (btn) {
-      btn.textContent = state.showBoxPickupsOnly ? "📦 Showing Box Pickups Only (Clear)" : "📦 Show Box Pickups Only";
+      btn.textContent = state.showBoxPickupsOnly ? "ðŸ“¦ Showing Box Pickups Only (Clear)" : "ðŸ“¦ Show Box Pickups Only";
       btn.className = "btn " + (state.showBoxPickupsOnly ? "btn-primary" : "btn-ghost");
     }
     var note = $("box-filter-note");
@@ -1759,10 +1784,27 @@
   }
 
   /* ---------- Rendering: customers ---------- */
+  function escapeHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c];
+    });
+  }
+
   function metaChip(key, value, cls) {
     var chip = el("div", "meta-chip");
     chip.appendChild(el("span", "k", key));
-    chip.appendChild(el("span", "v" + (cls ? " " + cls : ""), value));
+    var v = el("span", "v" + (cls ? " " + cls : ""), "");
+    var raw = String(value == null ? "" : value);
+    if (/Note\s*:/i.test(raw)) {
+      // Highlight the Note: portion (and everything after it) for kitchen visibility
+      var idx = raw.search(/Note\s*:/i);
+      var before = raw.slice(0, idx);
+      var note = raw.slice(idx);
+      v.innerHTML = escapeHtml(before) + '<span style="background:#FEF3C7;color:#9A3412;padding:1px 6px;border-radius:6px;font-weight:800;">' + escapeHtml(note) + '</span>';
+    } else {
+      v.textContent = raw;
+    }
+    chip.appendChild(v);
     return chip;
   }
 
@@ -1776,7 +1818,7 @@
     }
     note.hidden = false;
     note.textContent = "\u{1F4CD} Route filter: " + areaLabel(state.areaFilter) +
-      " — showing " + shownCount + " customer" + (shownCount === 1 ? "" : "s") + ".";
+      " â€” showing " + shownCount + " customer" + (shownCount === 1 ? "" : "s") + ".";
   }
 
   function renderCustomers() {
@@ -1803,7 +1845,7 @@
 
     if (state.orders.length === 0) {
       var empty = el("div", "empty-state");
-      empty.appendChild(el("span", "big", "🌱"));
+      empty.appendChild(el("span", "big", "ðŸŒ±"));
       empty.appendChild(el("p", null, "No customers yet."));
       empty.appendChild(el("p", null, "New tiffin bookings from the public website will show up here."));
       host.appendChild(empty);
@@ -1812,7 +1854,7 @@
 
     if (visible.length === 0) {
       var none = el("div", "empty-state");
-      none.appendChild(el("span", "big", "🔍"));
+      none.appendChild(el("span", "big", "ðŸ”"));
 
       if (state.showBoxPickupsOnly) {
         none.appendChild(el("p", null, "No customers are currently holding a tiffin box or requesting pickup."));
@@ -1867,9 +1909,9 @@
       var badges = el("div", "top-badges");
       badges.appendChild(el("span", "badge " + (isActive ? "active" : "paused"), status));
       if (otype === "Monthly") {
-        badges.appendChild(el("span", "badge monthly", "🗓️ Monthly"));
+        badges.appendChild(el("span", "badge monthly", "ðŸ—“ï¸ Monthly"));
       } else if (otype === "Daily") {
-        badges.appendChild(el("span", "badge daily", "📅 Day-wise"));
+        badges.appendChild(el("span", "badge daily", "ðŸ“… Day-wise"));
       }
       var area = areaOf(row);
       if (area) {
@@ -1877,9 +1919,9 @@
       }
       var boxesHeld = boxesHeldOf(row);
       var pickupStatus = pickupStatusOf(row);
-      badges.appendChild(el("span", "badge box", "📦 Boxes Held: " + boxesHeld));
+      badges.appendChild(el("span", "badge box", "ðŸ“¦ Boxes Held: " + boxesHeld));
       badges.appendChild(el("span", "badge " + (isPickupRequested(row) ? "pickup" : "pickup-ok"),
-        "🚚 Pickup: " + (pickupStatus || (boxesHeld > 0 ? "Swap on Next Delivery" : "No Box"))));
+        "ðŸšš Pickup: " + (pickupStatus || (boxesHeld > 0 ? "Swap on Next Delivery" : "No Box"))));
       top.appendChild(badges);
       card.appendChild(top);
 
@@ -1901,7 +1943,7 @@
       var actions = el("div", "customer-actions");
 
       if (balance > 0) {
-        var paidBtn = el("button", "btn btn-paid", "✔ Mark Paid");
+        var paidBtn = el("button", "btn btn-paid", "âœ” Mark Paid");
         paidBtn.type = "button";
         paidBtn.addEventListener("click", function () {
           handleMarkPaid(phone, name, paidBtn);
@@ -1949,7 +1991,7 @@
 
     if (state.tasks.length === 0) {
       var empty = el("div", "empty-state");
-      empty.appendChild(el("span", "big", "🎉"));
+      empty.appendChild(el("span", "big", "ðŸŽ‰"));
       empty.appendChild(el("p", null, "All caught up! No pending tasks right now."));
       host.appendChild(empty);
       return;
@@ -1959,7 +2001,7 @@
       var item = el("div", "task-item");
       item.appendChild(el("span", "task-dot"));
       if (Array.isArray(task)) {
-        item.appendChild(el("span", null, task.filter(Boolean).join(" · ")));
+        item.appendChild(el("span", null, task.filter(Boolean).join(" Â· ")));
       } else {
         item.appendChild(el("span", null, task));
       }
@@ -2049,7 +2091,7 @@
 
   function buildWhatsAppLink(name, plan, addons, balance, phone) {
     var lines = [
-      "Hello " + name + ", greetings from Aurora Tiffin Service! 🍛",
+      "Hello " + name + ", greetings from Aurora Tiffin Service! ðŸ›",
       "",
       "A gentle reminder regarding your *" + plan + "* tiffin plan."
     ];
@@ -2064,11 +2106,11 @@
       lines.push("`" + UPI_ID + "`");
       lines.push("Kindly clear it at your earliest convenience.");
     } else {
-      lines.push("Your account is fully settled — no dues right now. 🙌");
+      lines.push("Your account is fully settled â€” no dues right now. ðŸ™Œ");
     }
 
     lines.push("");
-    lines.push("Thank you for being a wonderful customer! 🙏");
+    lines.push("Thank you for being a wonderful customer! ðŸ™");
 
     var number = phone ? "91" + phone : "";
     return "https://wa.me/" + number + "?text=" + encodeURIComponent(lines.join("\n"));
@@ -2133,7 +2175,7 @@
       var text = buildMenuBroadcastText();
       if (!text) {
         showAlert($("broadcast-alert"),
-          "⚠️ Today's menu hasn't been posted to the Menu sheet yet.", "error");
+          "âš ï¸ Today's menu hasn't been posted to the Menu sheet yet.", "error");
         return;
       }
 
@@ -2141,17 +2183,17 @@
       copyTextToClipboard(text)
         .then(function () {
           showAlert($("broadcast-alert"),
-            "✅ Menu copied! Paste it straight into your WhatsApp broadcast or status.", "success");
+            "âœ… Menu copied! Paste it straight into your WhatsApp broadcast or status.", "success");
         })
         .catch(function () {
           showAlert($("broadcast-alert"),
-            "❌ Could not copy automatically — please select and copy the menu manually.", "error");
+            "âŒ Could not copy automatically â€” please select and copy the menu manually.", "error");
         })
         .then(function () {
           btn.textContent = originalLabel;
         });
 
-      btn.textContent = "Copying…";
+      btn.textContent = "Copyingâ€¦";
     });
   }
 
@@ -2228,7 +2270,7 @@
   function buildComebackWhatsAppLink(item) {
     var msg = "Hi " + (item.name || "there") +
       "! We missed serving you at Aurora Tiffin Service over the last " + item.daysInactive +
-      " days 😊 Fresh ghar jaisa khana is ready whenever you need Lunch or Dinner — book anytime here: https://auroratiffen-cyber.github.io/aurora-tiffin-/";
+      " days ðŸ˜Š Fresh ghar jaisa khana is ready whenever you need Lunch or Dinner â€” book anytime here: https://auroratiffen-cyber.github.io/aurora-tiffin-/";
     return "https://wa.me/91" + item.phone + "?text=" + encodeURIComponent(msg);
   }
 
@@ -2241,7 +2283,7 @@
     if (list.length === 0) {
       var empty = el("div", "empty-state");
       empty.style.padding = "22px 16px";
-      empty.appendChild(el("span", "big", "🌼"));
+      empty.appendChild(el("span", "big", "ðŸŒ¼"));
       empty.appendChild(el("p", null, "No inactive customers right now."));
       empty.appendChild(el("p", null, "Everyone who ordered recently is still within 2 days of their last plan end date."));
       host.appendChild(empty);
@@ -2318,7 +2360,7 @@
 
     if (items.length === 0) {
       var empty = el("div", "empty-state");
-      empty.appendChild(el("span", "big", "💬"));
+      empty.appendChild(el("span", "big", "ðŸ’¬"));
       empty.appendChild(el("p", null, "No customer feedback yet."));
       empty.appendChild(el("p", null, "New reviews submitted from the public website will appear here."));
       host.appendChild(empty);
@@ -2380,7 +2422,7 @@
       if (btn.disabled) return;
       var originalLabel = btn.textContent;
       btn.disabled = true;
-      btn.textContent = "Refreshing…";
+      btn.textContent = "Refreshingâ€¦";
       hideAlert($("global-alert"));
 
       refreshData()
@@ -2412,7 +2454,7 @@
     refreshData()
       .catch(function (err) {
         showAlert($("global-alert"),
-          "⚠️ Could not load live data: " +
+          "âš ï¸ Could not load live data: " +
           (err && err.message ? err.message : "unknown error") +
           ". Please check your internet connection and refresh.", "error");
         renderAll();
@@ -2436,3 +2478,7 @@
 
 </body>
 </html>
+
+
+
+
