@@ -790,7 +790,7 @@
           <p class="prep-title">Packing for today</p>
           <span class="prep-date" id="prep-date">—</span>
         </div>
-        <div class="prep-tiles" style="grid-template-columns: repeat(4, 1fr);">
+        <div class="prep-tiles" style="grid-template-columns: repeat(3, 1fr);">
           <div class="prep-tile medium">
             <div class="label">Regular Thalis <span style="opacity:.82;font-size:.65rem">(incl. Medium)</span></div>
             <div class="value" id="prep-regular">0</div>
@@ -798,10 +798,6 @@
           <div class="prep-tile large">
             <div class="label">Deluxe Thalis <span style="opacity:.82;font-size:.65rem">(incl. Large)</span></div>
             <div class="value" id="prep-deluxe">0</div>
-          </div>
-          <div class="prep-tile" style="background: linear-gradient(135deg, #C2410C, #9A3412);">
-            <div class="label">Rajma / Chole Combos</div>
-            <div class="value" id="prep-combos">0</div>
           </div>
           <div class="prep-tile addons">
             <div class="label">Combined Extra Add-Ons</div>
@@ -1546,7 +1542,7 @@
 
   function renderPrepCounter() {
     var iso = toISO(todayDate());
-    var regular = 0, deluxe = 0, rajmaCombo = 0, choleCombo = 0, customers = 0, meals = 0;
+    var regular = 0, deluxe = 0, customers = 0, meals = 0;
     var addons = { roti: 0, rice: 0, sweet: 0, raita: 0, sabji: 0 };
 
     state.orders.forEach(function (row) {
@@ -1559,17 +1555,12 @@
       if (count === 0) count = 1;
 
       var t = String(thaliOf(row) || "").toLowerCase();
-      if (t.indexOf("rajma") !== -1 && t.indexOf("combo") !== -1) {
-        rajmaCombo += count;
-      } else if (t.indexOf("chole") !== -1 && t.indexOf("combo") !== -1) {
-        choleCombo += count;
-      } else if (t.indexOf("deluxe") !== -1 || t.indexOf("large") !== -1) {
+      if (t.indexOf("deluxe") !== -1 || t.indexOf("large") !== -1) {
         deluxe += count;
       } else if (t.indexOf("regular") !== -1 || t.indexOf("medium") !== -1) {
         regular += count;
       } else if (t.indexOf("combo") !== -1) {
-        // Unknown combo - count toward combo total as rajma bucket for visibility? no, just track separately
-        rajmaCombo += count; // fallback: show in combos total
+        // Combos removed from menu; skip legacy combo rows from thali counters.
       } else {
         regular += count; // legacy/default fallback
       }
@@ -1587,14 +1578,12 @@
     });
 
     var addonTotal = addons.roti + addons.rice + addons.sweet + addons.raita + addons.sabji;
-    var comboTotal = rajmaCombo + choleCombo;
 
-    var rNode = $("prep-regular"), dNode = $("prep-deluxe"), cNode = $("prep-combos"), aNode = $("prep-addons");
+    var rNode = $("prep-regular"), dNode = $("prep-deluxe"), aNode = $("prep-addons");
     // Backward compat if old IDs exist
     var mNode = $("prep-medium"), lNode = $("prep-large");
     if (rNode) rNode.textContent = regular;
     if (dNode) dNode.textContent = deluxe;
-    if (cNode) cNode.textContent = comboTotal;
     if (aNode) aNode.textContent = addonTotal;
     if (mNode) mNode.textContent = regular;
     if (lNode) lNode.textContent = deluxe;
@@ -1612,8 +1601,6 @@
         ["Raita", addons.raita],
         ["Extra Sabji", addons.sabji]
       ];
-      if (rajmaCombo > 0) defs.unshift(["Rajma Chawal Combos", rajmaCombo]);
-      if (choleCombo > 0) defs.unshift(["Chole Chawal Combos", choleCombo]);
       var any = false;
       defs.forEach(function (def) {
         if (def[1] > 0) {
@@ -1629,13 +1616,13 @@
       }
     }
 
-    var total = regular + deluxe + comboTotal;
+    var total = regular + deluxe;
     var note = $("prep-note");
     if (note) {
       note.textContent = total === 0
-        ? "No tiffins scheduled for today — paused customers, skipped days and non-scheduled orders are all excluded."
-        : "Regular/Medium: " + regular + " + Deluxe/Large: " + deluxe + " + Combos: " + comboTotal +
-          " = " + total + " order" + (total === 1 ? "" : "s") + " across " + customers + " customer" +
+        ? "No tiffins scheduled for today - paused customers, skipped days and non-scheduled orders are all excluded."
+        : "Regular/Medium: " + regular + " + Deluxe/Large: " + deluxe +
+          " = " + total + " thali order" + (total === 1 ? "" : "s") + " across " + customers + " customer" +
           (customers === 1 ? "" : "s") + " (" + meals + " meal" + (meals === 1 ? "" : "s") +
           " to pack). Add-ons counted per meal.";
     }
