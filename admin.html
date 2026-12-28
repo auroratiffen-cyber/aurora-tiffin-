@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#7F1D1D" />
 <meta name="robots" content="noindex, nofollow" />
-<title>Owner Dashboard Â· Aurora Tiffin Service</title>
+<title>Owner Dashboard · Aurora Tiffin Service</title>
 <link rel="icon" href="logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -731,7 +731,7 @@
     <div class="header-actions">
       <button class="btn-lock" id="btn-refresh" type="button" title="Re-fetch the live sheet now">â†» Refresh Data</button>
       <button class="btn-lock" id="btn-lock" type="button">ðŸ”’ Lock</button>
-      <span style="opacity:.7;margin:0 6px;">Â·</span>
+      <span style="opacity:.7;margin:0 6px;">·</span>
       <a class="inline-link" href="index.html" style="color:#FDE68A;">View public site</a>
     </div>
   </header>
@@ -901,7 +901,7 @@
       <h2 class="section-title"><span class="emoji">âœ…</span> Pending Tasks</h2>
       <div id="tasks-list" aria-live="polite"></div>
 
-      <h2 class="section-title"><span class="emoji">â­</span> Recent Customer Feedback</h2>
+      <h2 class="section-title"><span class="emoji">⭐</span> Recent Customer Feedback</h2>
       <p class="section-sub">Latest ratings and comments submitted from the public website.</p>
       <div id="feedback-admin-list" class="feedback-admin-list" aria-live="polite"></div>
 
@@ -909,7 +909,7 @@
   </main>
 
   <footer class="site-footer">
-    <strong>Aurora Tiffin Service</strong> Â· Owner Dashboard Â· Lucknow<br />
+    <strong>Aurora Tiffin Service</strong> · Owner Dashboard · Lucknow<br />
     <a class="inline-link" href="index.html">â† Back to public website</a>
   </footer>
 </div>
@@ -1482,12 +1482,12 @@
     var tomorrow = addDays(todayDate(), 1);
     var rangeLabel;
     if (isWeek) {
-      rangeLabel = "Next 7 Days Â· " + formatShort(todayDate()) + " â€“ " +
+      rangeLabel = "Next 7 Days · " + formatShort(todayDate()) + " â€“ " +
                    formatShort(addDays(todayDate(), 6));
     } else if (toISO(day) === toISO(todayDate())) {
-      rangeLabel = "Today Â· " + formatShort(day);
+      rangeLabel = "Today · " + formatShort(day);
     } else if (toISO(day) === toISO(tomorrow)) {
-      rangeLabel = "Tomorrow Â· " + formatShort(day);
+      rangeLabel = "Tomorrow · " + formatShort(day);
     } else {
       rangeLabel = formatFriendly(day);
     }
@@ -1896,7 +1896,7 @@
       var badges = el("div", "top-badges");
       badges.appendChild(el("span", "badge " + (isActive ? "active" : "paused"), status));
       if (otype === "Monthly") {
-        badges.appendChild(el("span", "badge monthly", "ðŸ—“ï¸ Monthly"));
+        badges.appendChild(el("span", "badge monthly", "ðŸ—“️ Monthly"));
       } else if (otype === "Daily") {
         badges.appendChild(el("span", "badge daily", "ðŸ“… Day-wise"));
       }
@@ -1988,7 +1988,7 @@
       var item = el("div", "task-item");
       item.appendChild(el("span", "task-dot"));
       if (Array.isArray(task)) {
-        item.appendChild(el("span", null, task.filter(Boolean).join(" Â· ")));
+        item.appendChild(el("span", null, task.filter(Boolean).join(" · ")));
       } else {
         item.appendChild(el("span", null, task));
       }
@@ -2162,7 +2162,7 @@
       var text = buildMenuBroadcastText();
       if (!text) {
         showAlert($("broadcast-alert"),
-          "âš ï¸ Today's menu hasn't been posted to the Menu sheet yet.", "error");
+          "âš ️ Today's menu hasn't been posted to the Menu sheet yet.", "error");
         return;
       }
 
@@ -2441,7 +2441,7 @@
     refreshData()
       .catch(function (err) {
         showAlert($("global-alert"),
-          "âš ï¸ Could not load live data: " +
+          "âš ️ Could not load live data: " +
           (err && err.message ? err.message : "unknown error") +
           ". Please check your internet connection and refresh.", "error");
         renderAll();
