@@ -140,6 +140,14 @@
   .notice{background:#FFF7ED;border:1px solid #F5D7B8;color:#7C2D12;padding:14px 16px;border-radius:14px;font-size:.84rem;line-height:1.7}
   .notice strong{color:var(--terra-deep)}
 
+  /* Holiday banner */
+  .holiday-banner{background:linear-gradient(90deg,#9A3412 0%,#C2410C 55%,#B4532A 100%);color:#FFF7ED;padding:14px 0;border-bottom:1px solid #7C2D12}
+  .holiday-banner .inner{display:flex;align-items:flex-start;gap:14px}
+  .holiday-banner .icon{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:rgba(255,251,245,.14);border:1px solid rgba(255,251,245,.22);display:flex;align-items:center;justify-content:center;font-size:1.1rem;line-height:1}
+  .holiday-banner .label{display:inline-block;font-size:.67rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#FDE6C8;margin-bottom:4px}
+  .holiday-banner p{margin:0;font-size:.92rem;line-height:1.7;color:#FFF7ED}
+  .holiday-banner p strong{color:#FFFFFF}
+
   /* Add-ons */
   .addon-card{background:#fff;border:1px solid #ECDCCB;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
   .addon-body{padding:16px}
@@ -308,6 +316,16 @@
       </nav>
     </div>
   </header>
+
+  <!-- Holiday Notice -->
+  <div class="holiday-banner" role="status" aria-live="polite">
+    <div class="container inner">
+      <div class="icon" aria-hidden="true">📅</div>
+      <div>
+        <p><strong>Holiday Notice:</strong> Aurora Tiffin Service will remain <strong>CLOSED on January 1st</strong> on account of New Year. Regular deliveries resume on <strong>January 2nd</strong>.</p>
+      </div>
+    </div>
+  </div>
 
   <!-- Hero -->
   <section class="hero" id="home">
@@ -667,13 +685,13 @@
               <div class="field" id="date-field-daily">
                 <label for="order-date">Delivery Date * <span style="font-weight:500;color:var(--muted)">(daily)</span></label>
                 <input id="order-date" type="date" required />
-                <p class="hint" id="date-hint">No delivery on Sundays.</p>
+                <p class="hint" id="date-hint">No delivery on Sundays or on January 1st (New Year closure).</p>
               </div>
 
               <div class="field" id="date-field-monthly" style="display:none;">
                 <label for="start-date">Monthly Plan Start Date *</label>
                 <input id="start-date" type="date" />
-                <p class="hint" id="monthly-end-hint">Your plan will cover 30 non-Sunday delivery days from the start date.</p>
+                <p class="hint" id="monthly-end-hint">Your plan will cover 30 delivery days from the start date (Sundays and Jan 1 New Year closure excluded).</p>
               </div>
 
               <div class="field">
@@ -778,7 +796,7 @@
           <div class="sum-row"><span class="k">Add-ons detail</span><span class="v" id="sum-addons-detail" style="font-weight:500;font-size:.78rem;max-width:60%">None</span></div>
           <div class="sum-row"><span class="k">Payment</span><span class="v" id="sum-pay">UPI</span></div>
           <div class="sum-total"><span class="k">Total</span><span class="v" id="sum-total">?0</span></div>
-          <div class="sum-note" id="sum-note">Monthly thali plans cover 30 non-Sunday delivery days. Add-ons (except 1-Week Halwa Pass) are charged per delivery day on monthly plans.</div>
+          <div class="sum-note" id="sum-note">Monthly thali plans cover 30 delivery days (Sundays and Jan 1 New Year closure excluded). Add-ons (except 1-Week Halwa Pass) are charged per delivery day on monthly plans.</div>
 
           <div class="wa-receipt" id="wa-receipt-wrap">
             <a id="wa-receipt-btn" class="btn btn-green" href="#" target="_blank" rel="noopener" style="width:100%;">Send receipt on WhatsApp</a>
@@ -850,7 +868,7 @@
             <div class="field">
               <label for="s-date">Date to Skip *</label>
               <input id="s-date" type="date" required />
-              <p class="hint" id="skip-sunday-msg">Sundays are already closed.</p>
+              <p class="hint" id="skip-sunday-msg">Sundays and January 1st (New Year) are closed.</p>
             </div>
             <div class="field" style="grid-column:1/-1;">
               <button type="submit" class="btn btn-primary" id="skip-btn">Skip This Day</button>
@@ -871,7 +889,7 @@
             <div class="field">
               <label for="p-date">Preferred Pickup Date *</label>
               <input id="p-date" type="date" required />
-              <p class="hint" id="pickup-sunday-msg">No pickups on Sundays.</p>
+              <p class="hint" id="pickup-sunday-msg">No pickups on Sundays or on January 1st (New Year closure).</p>
             </div>
             <div class="field" style="grid-column:1/-1;">
               <button type="submit" class="btn btn-primary" id="pickup-btn">Schedule Pickup</button>
@@ -1029,8 +1047,12 @@
   function toISO(d){ return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate()); }
   function fromISO(s){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||"").trim()); if(!m) return null; var d=new Date(+m[1], +m[2]-1, +m[3]); if(d.getFullYear()!=+m[1]||d.getMonth()!=+m[2]-1||d.getDate()!=+m[3]) return null; d.setHours(0,0,0,0); return d; }
   function addDays(d,n){ var x=new Date(d.getTime()); x.setDate(x.getDate()+n); return x; }
+  var NEW_YEAR_CLOSURE_ISO = "2027-01-01";
+  var NEW_YEAR_CLOSURE_MSG = "Aurora Tiffin Service is closed on January 1st on account of New Year. Please select another date.";
   function isSunday(d){ return d.getDay()===0; }
-  function alignToNonSunday(d, dir){ var x=new Date(d.getTime()); var step = dir < 0 ? -1 : 1; while(isSunday(x)) x = addDays(x, step); return x; }
+  function isNewYearClosure(d){ return !!d && toISO(d) === NEW_YEAR_CLOSURE_ISO; }
+  function isBlockedDeliveryDate(d){ return !!d && (isSunday(d) || isNewYearClosure(d)); }
+  function alignToNonSunday(d, dir){ var x=new Date(d.getTime()); var step = dir < 0 ? -1 : 1; while(isBlockedDeliveryDate(x)) x = addDays(x, step); return x; }
   function nextNonSunday(d){ return alignToNonSunday(d, 1); }
   function istToday(){
     // Build today's date in IST
@@ -1135,14 +1157,14 @@
     var minIso = toISO(minD);
     if(daily){
       daily.min = minIso;
-      if(!daily.value || daily.value < minIso || isSunday(fromISO(daily.value))){
+      if(!daily.value || daily.value < minIso || isBlockedDeliveryDate(fromISO(daily.value))){
         daily.value = minIso;
       }
     }
     if(start){
       var startMin = toISO(nextNonSunday(istToday()));
       start.min = startMin;
-      if(!start.value || start.value < startMin || isSunday(fromISO(start.value))){
+      if(!start.value || start.value < startMin || isBlockedDeliveryDate(fromISO(start.value))){
         start.value = startMin;
       }
     }
@@ -1160,6 +1182,14 @@
       if(!input.value) return;
       var d = fromISO(input.value);
       if(!d) return;
+      if(isNewYearClosure(d)){
+        input.value = "";
+        showAlert($("form-alert"), NEW_YEAR_CLOSURE_MSG, "error");
+        var hint = $("date-hint");
+        if(hint){ hint.textContent = NEW_YEAR_CLOSURE_MSG; hint.style.color = "#B91C1C"; }
+        syncSummary();
+        return;
+      }
       if(isSunday(d)){
         var fixed = nextNonSunday(addDays(d, 1));
         input.value = toISO(fixed);
@@ -1168,19 +1198,20 @@
         if(hint){ hint.textContent = "Sundays are closed — we moved your date to " + formatShort(fixed) + "."; hint.style.color = "#9A3412"; }
       } else {
         var hint = $("date-hint");
-        if(hint){ hint.textContent = "No delivery on Sundays."; hint.style.color = ""; }
+        if(hint){ hint.textContent = "No delivery on Sundays or on January 1st (New Year closure)."; hint.style.color = ""; }
+        hideAlert($("form-alert"));
       }
       syncSummary();
     });
   }
 
   function countNonSundayDays(start, count){
-    // return end date inclusive covering `count` non-Sunday delivery days
+    // return end date inclusive covering `count` delivery days (Sundays and Jan 1 New Year closure excluded)
     var d = new Date(start.getTime());
     var delivered = 0;
     var guard = 0;
-    while(delivered < count && guard < 200){
-      if(!isSunday(d)) delivered++;
+    while(delivered < count && guard < 400){
+      if(!isBlockedDeliveryDate(d)) delivered++;
       if(delivered >= count) break;
       d = addDays(d, 1);
       guard++;
@@ -1193,10 +1224,11 @@
     var start = $("start-date");
     if(!hint || !start) return;
     var d = fromISO(start.value);
-    if(!d){ hint.textContent = "Your plan will cover 30 non-Sunday delivery days from the start date."; return; }
-    if(isSunday(d)){ d = nextNonSunday(addDays(d,1)); start.value = toISO(d); }
+    if(!d){ hint.textContent = "Your plan will cover 30 delivery days from the start date (Sundays and Jan 1 New Year closure excluded)."; hint.style.color = ""; return; }
+    if(isBlockedDeliveryDate(d)){ d = nextNonSunday(addDays(d,1)); start.value = toISO(d); }
     var end = countNonSundayDays(d, MONTHLY_DAYS);
-    hint.textContent = "30 non-Sunday delivery days: " + formatShort(d) + " → " + formatShort(end) + " (Sundays excluded).";
+    hint.textContent = "30 delivery days: " + formatShort(d) + " → " + formatShort(end) + " (Sundays & Jan 1 New Year closure excluded).";
+    hint.style.color = "";
   }
 
   /* ---------- Order selection ---------- */
@@ -1385,9 +1417,9 @@
     var note = $("sum-note");
     if(state.orderType === "Monthly"){
       if(b.slotsPerDay === 2){
-        note.textContent = "Monthly Both (Lunch & Dinner) plan covers 30 non-Sunday delivery days (2 meals/day). Add-ons (except 1-Week Halwa Pass) are charged per meal.";
+        note.textContent = "Monthly Both (Lunch & Dinner) plan covers 30 delivery days (Sundays and Jan 1 New Year closure excluded, 2 meals/day). Add-ons (except 1-Week Halwa Pass) are charged per meal.";
       } else {
-        note.textContent = "Monthly thali plan covers 30 non-Sunday delivery days. Add-ons (except 1-Week Halwa Pass) are charged per delivery day.";
+        note.textContent = "Monthly thali plan covers 30 delivery days (Sundays and Jan 1 New Year closure excluded). Add-ons (except 1-Week Halwa Pass) are charged per delivery day.";
       }
     } else {
       if(b.slotsPerDay === 2){
@@ -1468,6 +1500,7 @@
       dateStr = $("order-date").value;
       var d = fromISO(dateStr);
       if(!d) return { error: "Please select a delivery date.", focus: $("order-date") };
+      if(isNewYearClosure(d)) return { error: NEW_YEAR_CLOSURE_MSG, focus: $("order-date") };
       if(isSunday(d)) return { error: "Sundays are closed. Please choose another date.", focus: $("order-date") };
       var minD = minDateForCurrentOrder();
       if(d < minD){
@@ -1480,6 +1513,7 @@
       startDateStr = $("start-date").value;
       var sd = fromISO(startDateStr);
       if(!sd) return { error: "Please select a monthly plan start date.", focus: $("start-date") };
+      if(isNewYearClosure(sd)) return { error: NEW_YEAR_CLOSURE_MSG, focus: $("start-date") };
       if(isSunday(sd)) return { error: "Start date cannot be a Sunday. Please choose another date.", focus: $("start-date") };
       var minS = nextNonSunday(istToday());
       if(sd < minS) return { error: "Start date cannot be in the past.", focus: $("start-date") };
@@ -1762,6 +1796,11 @@
     dateInput.value = toISO(nextNonSunday(addDays(istToday(), 1)));
     dateInput.addEventListener("change", function(){
       var d = fromISO(dateInput.value);
+      if(isNewYearClosure(d)){
+        dateInput.value = "";
+        showAlert($("skip-alert"), NEW_YEAR_CLOSURE_MSG, "error");
+        return;
+      }
       if(d && isSunday(d)){
         dateInput.value = toISO(nextNonSunday(addDays(d,1)));
         showAlert($("skip-alert"), "Sundays are closed. We moved your date to the next available day.", "info");
@@ -1778,6 +1817,7 @@
       if(phone.length !== 10){ showAlert($("skip-alert"), "Please enter the 10-digit phone number registered with Aurora.", "error"); $("s-phone").focus(); return; }
       if(!skipDate){ showAlert($("skip-alert"), "Please choose the date you want to skip.", "error"); dateInput.focus(); return; }
       var d = fromISO(skipDate);
+      if(isNewYearClosure(d)){ dateInput.value = ""; showAlert($("skip-alert"), NEW_YEAR_CLOSURE_MSG, "error"); return; }
       if(d && isSunday(d)){ showAlert($("skip-alert"), "Sundays are closed. Please choose Monday–Saturday.", "error"); return; }
 
       var btn = $("skip-btn"); btn.disabled = true; btn.textContent = "Skipping...";
@@ -1800,6 +1840,11 @@
     dateInput.value = toISO(nextNonSunday(addDays(istToday(), 1)));
     dateInput.addEventListener("change", function(){
       var d = fromISO(dateInput.value);
+      if(isNewYearClosure(d)){
+        dateInput.value = "";
+        showAlert($("pickup-alert"), NEW_YEAR_CLOSURE_MSG, "error");
+        return;
+      }
       if(d && isSunday(d)){
         dateInput.value = toISO(nextNonSunday(addDays(d,1)));
         showAlert($("pickup-alert"), "Sundays are closed. We moved your pickup date to the next available day.", "info");
@@ -1816,6 +1861,7 @@
       if(phone.length !== 10){ showAlert($("pickup-alert"), "Please enter the 10-digit phone number registered with Aurora.", "error"); $("p-phone").focus(); return; }
       if(!pickupDate){ showAlert($("pickup-alert"), "Please choose a preferred pickup date.", "error"); dateInput.focus(); return; }
       var d = fromISO(pickupDate);
+      if(isNewYearClosure(d)){ dateInput.value = ""; showAlert($("pickup-alert"), NEW_YEAR_CLOSURE_MSG, "error"); return; }
       if(d && isSunday(d)){ showAlert($("pickup-alert"), "Sundays are closed. Please choose Monday–Saturday.", "error"); return; }
 
       var btn = $("pickup-btn"); btn.disabled = true; btn.textContent = "Scheduling...";
@@ -2000,7 +2046,16 @@
     if(sd){
       sd.addEventListener("change", function(){
         var d = fromISO(sd.value);
+        if(isNewYearClosure(d)){
+          sd.value = "";
+          showAlert($("form-alert"), NEW_YEAR_CLOSURE_MSG, "error");
+          var mh = $("monthly-end-hint");
+          if(mh){ mh.textContent = NEW_YEAR_CLOSURE_MSG; mh.style.color = "#B91C1C"; }
+          syncSummary();
+          return;
+        }
         if(d && isSunday(d)){ sd.value = toISO(nextNonSunday(addDays(d,1))); }
+        hideAlert($("form-alert"));
         updateMonthlyEndHint();
         syncSummary();
       });
